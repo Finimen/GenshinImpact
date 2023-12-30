@@ -1,0 +1,44 @@
+using Assets.Scripts.DamageableSystem;
+using UnityEngine;
+
+namespace Assets.Scripts.CombatSystem
+{
+    public class MagicBall : AttackPart
+    {
+        [SerializeField] private float _speed = 15;
+
+        [SerializeField] private float _damage = 10;
+
+        public Vector3 TargetPoint { get; set; }
+
+        protected virtual void Update()
+        {
+            Move();
+        }
+
+        protected virtual void Move()
+        {
+            transform.position -= (transform.position - TargetPoint).normalized * _speed * Time.deltaTime;
+        }
+
+        protected virtual void OnCollisionDetected(Collider other)
+        {
+            if(other.GetComponent<AttackPart>() != null)
+            {
+                return;
+            }
+
+            if (other.GetComponent<DamageableObject>() != null)
+            {
+                other.GetComponent<DamageableObject>().GetDamage(_damage, _isHeavyDamage);
+            }
+
+            Destroy(gameObject);
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            OnCollisionDetected(other);
+        }
+    }
+}
