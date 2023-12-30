@@ -10,7 +10,7 @@ namespace Assets.Scripts.DebugSystem
 
         private void Update()
         {
-            
+            transform.position -= (transform.position - TargetPoint).normalized * _speed * Time.deltaTime;
         }
     }
 }

@@ -18,6 +18,8 @@ namespace Assets.Scripts.CharacterMovementSystem
         {
             _mover.MoveInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
 
+            _mover.RunningInput = Input.GetKey(KeyCode.LeftShift);
+
             ReadRotateInput();
         }
 
