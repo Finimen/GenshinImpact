@@ -147,8 +147,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0871fdd1a5dfbd4bbdccc83481dfbba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isHeavyDamage: 0
   _speed: 25
-  _damage: 10
+  _damage: 25
+  _staminaPrice: 15
   _delay: 1
   _hideOnAwake: 1
 --- !u!114 &-8421226204134379085

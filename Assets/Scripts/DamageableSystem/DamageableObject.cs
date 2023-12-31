@@ -71,7 +71,7 @@ namespace Assets.Scripts.DamageableSystem
             _invulnerability = value;
         }
 
-        protected void Awake()
+        protected virtual void Awake()
         {
             _maxHealth = _health;
         }

@@ -475,6 +475,7 @@ MonoBehaviour:
   _invulnerability: 0
   _onlyHeavyDamage: 0
   _health: 100
+  _stamina: 100
 --- !u!1 &112999239
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,6 +1516,9 @@ GameObject:
   - component: {fileID: 511153287}
   - component: {fileID: 511153289}
   - component: {fileID: 511153290}
+  - component: {fileID: 511153291}
+  - component: {fileID: 511153292}
+  - component: {fileID: 511153293}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1610,11 +1614,55 @@ MonoBehaviour:
   _template: {fileID: 1097290499622054840, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
   _spawnPoint: {fileID: 821698055}
+  _handler: {fileID: 511153291}
   _distance: 1000
   _layerMask:
     serializedVersion: 2
     m_Bits: 192
   _triggerInteraction: 1
+--- !u!114 &511153291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511153285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bc3f2c21fc2934a868d0bbf1aac972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _invulnerability: 0
+  _onlyHeavyDamage: 0
+  _health: 100
+  _stamina: 100
+--- !u!114 &511153292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511153285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249607064e8e8c74a9ebd2fabd1f4f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _amount: {fileID: 1754475615}
+--- !u!114 &511153293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511153285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f47886611a45394f9664688063dd3d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delay: 2.5
+  _staminaPerFrame: 5
 --- !u!1 &553021181
 GameObject:
   m_ObjectHideFlags: 0
@@ -1970,6 +2018,7 @@ MonoBehaviour:
   _invulnerability: 0
   _onlyHeavyDamage: 0
   _health: 100
+  _stamina: 100
 --- !u!1 &1052269598
 GameObject:
   m_ObjectHideFlags: 0
@@ -2705,6 +2754,7 @@ MonoBehaviour:
   _invulnerability: 0
   _onlyHeavyDamage: 0
   _health: 100
+  _stamina: 100
 --- !u!1 &1168775787
 GameObject:
   m_ObjectHideFlags: 0
@@ -3807,6 +3857,7 @@ MonoBehaviour:
   _invulnerability: 0
   _onlyHeavyDamage: 0
   _health: 100
+  _stamina: 100
 --- !u!1 &1662729406
 GameObject:
   m_ObjectHideFlags: 0

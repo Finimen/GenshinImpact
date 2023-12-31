@@ -1,4 +1,5 @@
 using Assets.Scripts.Environment;
+using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
@@ -8,6 +9,9 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private MagicBall _template;
 
         [SerializeField] private Transform _spawnPoint;
+
+        [Space(25)]
+        [SerializeField] private Unit _handler;
 
         [Space(25)]
         [SerializeField] private float _distance = 1000;
@@ -27,6 +31,11 @@ namespace Assets.Scripts.CombatSystem
 
         private void Update()
         {
+            if(_handler.Stamina < _template.StaminaPrice)
+            {
+                return;
+            }
+
             if (Input.GetKeyDown(KeyCode.Mouse0))
             {
                 StartAiming();
@@ -62,6 +71,8 @@ namespace Assets.Scripts.CombatSystem
             var newBall = Instantiate(_template, _spawnPoint.position, _spawnPoint.rotation);
 
             newBall.TargetPoint = _targetPoint;
+
+            _handler.DecreaseStamina(_template.StaminaPrice);
         }
     }
 }

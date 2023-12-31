@@ -2,7 +2,7 @@ using Assets.Scripts.DamageableSystem;
 
 namespace Assets.Scripts.UnitSystem
 {
-    public class BotUnit : DamageableObject
+    public class BotUnit : Unit
     {
 
     }
