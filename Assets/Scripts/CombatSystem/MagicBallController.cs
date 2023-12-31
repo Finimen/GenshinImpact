@@ -41,7 +41,7 @@ namespace Assets.Scripts.CombatSystem
                 StartAiming();
             }
 
-            if(Input.GetKeyUp(KeyCode.Mouse0))
+            if (Input.GetKeyUp(KeyCode.Mouse0))
             {
                 StopAiming();
 
