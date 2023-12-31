@@ -1,0 +1,64 @@
+using UnityEngine;
+
+namespace Assets.Scripts.UnitSystem
+{
+    [RequireComponent(typeof(Unit))]
+    public class UnitAnimator : MonoBehaviour
+    {
+        [SerializeField] private string _idleName = "Idle";
+        [SerializeField] private string _walkName = "Walk";
+        [SerializeField] private string _runName = "Run";
+        [SerializeField] private string _shootName = "Shoot";
+        [SerializeField] private string _gettingName = "Getting";
+        [SerializeField] private string _deathName = "Death";
+
+        [Space(25)]
+        [SerializeField] private float _walkSpeed = .001f;
+        [SerializeField] private float _runSpeed = .01f;
+
+        private Animator _animator;
+        private Unit _unit;
+
+        private void SetAnimation(string name)
+        {
+            _animator.SetBool(_runName, _runName == name);
+            _animator.SetBool(_walkName, _walkName == name);
+            _animator.SetBool(_shootName, _shootName == name);
+            _animator.SetBool(_gettingName, _gettingName == name);
+            _animator.SetBool(_deathName, _deathName == name);
+        }
+
+        private void Start()
+        {
+            _animator = GetComponentInChildren<Animator>();
+
+            _unit = GetComponent<Unit>();
+        }
+
+        private void Update()
+        {
+            var speed = _unit.MovingSpeed;
+
+            if (speed > _runSpeed)
+            {
+                SetAnimation(_runName);
+            }
+            else if (speed > _walkSpeed)
+            {
+                SetAnimation(_walkName);
+            }
+            else if (_unit.IsShooting)
+            {
+                SetAnimation(_shootName);
+            }
+            else if (_unit.IsGetting)
+            {
+                SetAnimation(_gettingName);
+            }
+            else
+            {
+                SetAnimation(_idleName);
+            }
+        }
+    }
+}

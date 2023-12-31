@@ -1,5 +1,6 @@
 using Assets.Scripts.DamageableSystem;
 using System;
+using System.Data;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
@@ -13,9 +14,15 @@ namespace Assets.Scripts.UnitSystem
         [Space(25)]
         [SerializeField] private float _stamina = 100;
 
-        public float Stamina => _stamina;
+        private float _movingSpeed;
 
         public float MaxStamina { get; private set; }
+        public float MovingSpeed { get; private set; }
+
+        public float Stamina => _stamina;
+
+        public bool IsGetting { get; protected set; }
+        public bool IsShooting { get; private set; }
 
         protected override void Awake()
         {

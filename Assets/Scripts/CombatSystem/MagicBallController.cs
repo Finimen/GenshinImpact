@@ -1,6 +1,8 @@
 using Assets.Scripts.Environment;
+using Assets.Scripts.Settings;
 using Assets.Scripts.UnitSystem;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -13,21 +15,12 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private Unit _handler;
 
-        [Space(25)]
-        [SerializeField] private float _distance = 1000;
-        [SerializeField] private LayerMask _layerMask;
-        [SerializeField] private QueryTriggerInteraction _triggerInteraction;
+        [Inject] private CombatRaycastSettings _raycastSettings;
 
-        private Camera _camera;
-        private CursorController _cursorController;
+        [Inject] private Camera _camera;
+        [Inject] private CursorController _cursorController;
 
         private Vector3 _targetPoint;
-
-        private void Start()
-        {
-            _camera = FindObjectOfType<Camera>();
-            _cursorController = FindObjectOfType<CursorController>();
-        }
 
         private void Update()
         {
@@ -58,7 +51,7 @@ namespace Assets.Scripts.CombatSystem
         {
             var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
-            if(Physics.Raycast(ray, out var hit, _distance, _layerMask, _triggerInteraction))
+            if(Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
             {
                 _targetPoint = hit.point;
             }
