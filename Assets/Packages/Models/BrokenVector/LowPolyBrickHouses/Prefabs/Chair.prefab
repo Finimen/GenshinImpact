@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4937060029079926}
   - component: {fileID: 33829261778039508}
   - component: {fileID: 23245844229263664}
-  - component: {fileID: 64351784575015416}
+  - component: {fileID: -2370446951000682980}
   m_Layer: 0
   m_Name: Chair
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64351784575015416
-MeshCollider:
+--- !u!65 &-2370446951000682980
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,7 +102,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 1c582774c98a4e049b5dcca19e619f41, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.4989206, y: 0.6047713, z: 1.3927283}
+  m_Center: {x: 0, y: 0.065631814, z: 0.69636416}
