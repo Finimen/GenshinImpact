@@ -15,6 +15,9 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private Unit _handler;
 
+        [Space(25)]
+        [SerializeField] private float _attackTime = .5f;
+
         [Inject] private CombatRaycastSettings _raycastSettings;
 
         [Inject] private Camera _camera;
@@ -66,6 +69,8 @@ namespace Assets.Scripts.CombatSystem
             newBall.TargetPoint = _targetPoint;
 
             _handler.DecreaseStamina(_template.StaminaPrice);
+
+            _handler.StartAttack(_attackTime);
         }
     }
 }
