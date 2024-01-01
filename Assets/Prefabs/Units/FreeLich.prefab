@@ -276,8 +276,8 @@ GameObject:
   - component: {fileID: 6586151193923262732}
   - component: {fileID: 8459361335984883331}
   - component: {fileID: 3182084520186540658}
-  - component: {fileID: 2757112049171728664}
   - component: {fileID: 7841312418367533203}
+  - component: {fileID: 261602403804374908}
   m_Layer: 7
   m_Name: FreeLich
   m_TagString: Untagged
@@ -369,22 +369,6 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &2757112049171728664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2147381042691201814}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9529e398ba28ee34eb5e5da6e1354e26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _invulnerability: 0
-  _onlyHeavyDamage: 0
-  _health: 175
-  _stamina: 100
 --- !u!114 &7841312418367533203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,6 +387,22 @@ MonoBehaviour:
   _background: {fileID: 6367786186360259964}
   _maxHealthColor: {r: 1, g: 0.23174071, b: 0.2216981, a: 1}
   _minHealthColor: {r: 1, g: 0.7504598, b: 0.72156864, a: 1}
+--- !u!114 &261602403804374908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147381042691201814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bc3f2c21fc2934a868d0bbf1aac972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _invulnerability: 0
+  _onlyHeavyDamage: 0
+  _health: 175
+  _stamina: 100
 --- !u!1 &2463473345450374517
 GameObject:
   m_ObjectHideFlags: 0

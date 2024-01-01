@@ -63,7 +63,7 @@ namespace Assets.Scripts.UnitSystem
 
         public void DecreaseStamina(float amount)
         {
-            if (amount < 0)
+            if (amount < 0 || _stamina - amount < 0)
             {
                 throw new ArgumentException(amount.ToString());
             }

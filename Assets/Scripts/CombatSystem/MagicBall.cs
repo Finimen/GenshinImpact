@@ -5,8 +5,8 @@ namespace Assets.Scripts.CombatSystem
 {
     public class MagicBall : AttackPart
     {
+        [Space(25)]
         [SerializeField] private float _speed = 15;
-
         [SerializeField] private float _damage = 10;
 
         [SerializeField] protected float _staminaPrice = 5;
@@ -34,7 +34,7 @@ namespace Assets.Scripts.CombatSystem
 
             if (other.GetComponent<DamageableObject>() != null)
             {
-                other.GetComponent<DamageableObject>().GetDamage(_damage, _isHeavyDamage);
+                other.GetComponent<DamageableObject>().GetDamage(_damage, false);
             }
 
             Destroy(gameObject);
