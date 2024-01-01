@@ -17,3 +17,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   <TriggerInteraction>k__BackingField: 1
+  <SceneLayer>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 64

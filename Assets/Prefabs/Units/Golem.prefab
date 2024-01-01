@@ -724,8 +724,8 @@ GameObject:
   - component: {fileID: 7613948953671733131}
   - component: {fileID: 4921906338879597585}
   - component: {fileID: 6542144253980865164}
-  - component: {fileID: 3702854115643299242}
   - component: {fileID: 1309744258440840621}
+  - component: {fileID: -5996324721074104301}
   m_Layer: 7
   m_Name: Golem
   m_TagString: Untagged
@@ -817,22 +817,6 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &3702854115643299242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8838168843066503508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9529e398ba28ee34eb5e5da6e1354e26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _invulnerability: 0
-  _onlyHeavyDamage: 0
-  _health: 1000
-  _stamina: 100
 --- !u!114 &1309744258440840621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -851,6 +835,22 @@ MonoBehaviour:
   _background: {fileID: 2081127627761780152}
   _maxHealthColor: {r: 1, g: 0.23174071, b: 0.2216981, a: 1}
   _minHealthColor: {r: 1, g: 0.7504598, b: 0.72156864, a: 1}
+--- !u!114 &-5996324721074104301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8838168843066503508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bc3f2c21fc2934a868d0bbf1aac972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _invulnerability: 0
+  _onlyHeavyDamage: 0
+  _health: 1000
+  _stamina: 100
 --- !u!1 &9091658039532430929
 GameObject:
   m_ObjectHideFlags: 0

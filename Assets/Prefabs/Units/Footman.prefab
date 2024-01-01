@@ -525,8 +525,8 @@ GameObject:
   - component: {fileID: 6354998738447953008}
   - component: {fileID: 5733615375949452580}
   - component: {fileID: 2387060372214099962}
-  - component: {fileID: 2867825700285609967}
   - component: {fileID: 761546351496377480}
+  - component: {fileID: 3555958623421478997}
   m_Layer: 7
   m_Name: Footman
   m_TagString: Untagged
@@ -618,22 +618,6 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &2867825700285609967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6329928517228387492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9529e398ba28ee34eb5e5da6e1354e26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _invulnerability: 0
-  _onlyHeavyDamage: 0
-  _health: 100
-  _stamina: 100
 --- !u!114 &761546351496377480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -652,6 +636,22 @@ MonoBehaviour:
   _background: {fileID: 169956489884410123}
   _maxHealthColor: {r: 1, g: 0.23174071, b: 0.2216981, a: 1}
   _minHealthColor: {r: 1, g: 0.7504598, b: 0.72156864, a: 1}
+--- !u!114 &3555958623421478997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6329928517228387492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bc3f2c21fc2934a868d0bbf1aac972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _invulnerability: 0
+  _onlyHeavyDamage: 0
+  _health: 100
+  _stamina: 100
 --- !u!1 &6569440054061953314
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,6 +4,11 @@ namespace Assets.Scripts.CombatSystem
 {
     public class AttackPart : MonoBehaviour
     {
-        [SerializeField] protected bool _isHeavyDamage;
+        [SerializeField] protected float _lifeTime = 10;
+
+        protected virtual void Awake()
+        {
+            Destroy(gameObject, _lifeTime);
+        }
     }
 }
