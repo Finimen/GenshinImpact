@@ -1566,6 +1566,7 @@ MonoBehaviour:
     type: 3}
   _spawnPoint: {fileID: 821698055}
   _handler: {fileID: 511153291}
+  _attackTime: 0.75
 --- !u!114 &511153291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1624,11 +1625,11 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _shootName: Shoot
+  _attackName: Attack
   _gettingName: Getting
   _deathName: Death
-  _walkSpeed: 0.001
-  _runSpeed: 0.01
+  _walkSpeed: 0.0025
+  _runSpeed: 0.03
 --- !u!1 &553021181
 GameObject:
   m_ObjectHideFlags: 0

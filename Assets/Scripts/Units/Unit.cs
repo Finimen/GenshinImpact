@@ -1,6 +1,6 @@
 using Assets.Scripts.DamageableSystem;
 using System;
-using System.Data;
+using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
@@ -14,6 +14,10 @@ namespace Assets.Scripts.UnitSystem
         [Space(25)]
         [SerializeField] private float _stamina = 100;
 
+        private Coroutine _attackCoroutine;
+
+        private Vector3 _lastPosition;
+
         private float _movingSpeed;
 
         public float MaxStamina { get; private set; }
@@ -22,13 +26,39 @@ namespace Assets.Scripts.UnitSystem
         public float Stamina => _stamina;
 
         public bool IsGetting { get; protected set; }
-        public bool IsShooting { get; private set; }
+        public bool IsAttacking { get; private set; }
 
         protected override void Awake()
         {
             base.Awake();
 
             MaxStamina = Stamina;
+        }
+
+        protected virtual void Update()
+        {
+            MovingSpeed = (transform.position - _lastPosition).magnitude;
+
+            _lastPosition = transform.position;
+        }
+
+        public void StartAttack(float time)
+        {
+            IsAttacking = true;
+
+            if (_attackCoroutine != null)
+            {
+                StopCoroutine(_attackCoroutine);
+            }
+
+            _attackCoroutine = StartCoroutine(StopAttack(time));
+        }
+
+        private IEnumerator StopAttack(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+
+            IsAttacking = false;
         }
 
         public void DecreaseStamina(float amount)
