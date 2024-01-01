@@ -19768,8 +19768,8 @@ MonoBehaviour:
   _template: {fileID: 1097290499622054840, guid: aa35695105e7bfe42b4829920b0a5586,
     type: 3}
   _ballsCount: 50
-  _maxRadius: 4.5
-  _maxSpawnTime: 4.5
+  _maxRadius: 4
+  _maxSpawnTime: 4.25
   _staminaPrice: 50
 --- !u!1 &4526389632626520471
 GameObject:

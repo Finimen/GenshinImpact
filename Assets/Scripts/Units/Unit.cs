@@ -18,8 +18,6 @@ namespace Assets.Scripts.UnitSystem
 
         private Vector3 _lastPosition;
 
-        private float _movingSpeed;
-
         public float MaxStamina { get; private set; }
         public float MovingSpeed { get; private set; }
 
