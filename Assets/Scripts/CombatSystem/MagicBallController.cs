@@ -6,7 +6,7 @@ using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallController : MonoBehaviour
+    public class MagicBallController : BaseAttackController
     {
         [SerializeField] private MagicBall _template;
 
@@ -23,13 +23,11 @@ namespace Assets.Scripts.CombatSystem
         [Inject] private Camera _camera;
         [Inject] private CursorController _cursorController;
 
-        [Inject] protected DiContainer _container;
-
         private Vector3 _targetPoint;
 
         private void Update()
         {
-            if(_handler.Stamina < _template.StaminaPrice)
+            if(_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
             {
                 return;
             }
@@ -74,6 +72,8 @@ namespace Assets.Scripts.CombatSystem
             _handler.DecreaseStamina(_template.StaminaPrice);
 
             _handler.StartAttack(_attackTime);
+
+            StartCoroutine(Reload());
         }
     }
 }

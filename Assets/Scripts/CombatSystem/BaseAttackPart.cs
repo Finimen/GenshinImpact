@@ -3,7 +3,7 @@ using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class AttackPart : MonoBehaviour
+    public class BaseAttackPart : MonoBehaviour
     {
         [SerializeField] protected float _lifeTime = 10;
 

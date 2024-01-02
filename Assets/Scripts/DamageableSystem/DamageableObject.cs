@@ -25,7 +25,7 @@ namespace Assets.Scripts.DamageableSystem
 
         public float MaxHealth => _maxHealth == 0? _health : _maxHealth;
 
-        public virtual void GetDamage(float amount, bool heavyDamage)
+        public virtual void GetDamage(float amount, bool heavyDamage = false)
         {
             if (_invulnerability)
             {

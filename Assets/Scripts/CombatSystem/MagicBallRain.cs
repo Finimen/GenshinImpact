@@ -4,7 +4,7 @@ using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallRain : AttackPart
+    public class MagicBallRain : BaseAttackPart
     {
         [Space(25)]
         [SerializeField] private Vector3 _spawnOffset = Vector3.up;

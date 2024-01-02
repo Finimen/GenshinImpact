@@ -1,11 +1,10 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
-using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBall : AttackPart
+    public class MagicBall : BaseAttackPart
     {
         [Space(25)]
         [SerializeField] private SplashDamageText _textTemplate;
@@ -16,9 +15,16 @@ namespace Assets.Scripts.CombatSystem
 
         [SerializeField] protected float _staminaPrice = 5;
 
+        private Vector3 _direction;
+
         public Vector3 TargetPoint { get; set; }
 
         public float StaminaPrice => _staminaPrice;
+
+        protected virtual void Start()
+        {
+            _direction = (transform.position - TargetPoint).normalized;
+        }
 
         protected virtual void Update()
         {
@@ -37,12 +43,12 @@ namespace Assets.Scripts.CombatSystem
 
         protected virtual void Move()
         {
-            transform.position -= (transform.position - TargetPoint).normalized * _speed * Time.deltaTime;
+            transform.position -= _direction * _speed * Time.deltaTime;
         }
 
         protected virtual void OnCollisionDetected(Collider other)
         {
-            if(other.GetComponent<AttackPart>() != null)
+            if(other.GetComponent<BaseAttackPart>() != null)
             {
                 return;
             }

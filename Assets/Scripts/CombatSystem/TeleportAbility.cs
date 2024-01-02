@@ -1,20 +1,17 @@
 using Assets.Scripts.UnitSystem;
-using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class TeleportAbility : MonoBehaviour
+    public class TeleportAbility : BaseAttackController
     {
+        [Space(25)]
         [SerializeField] private int _staminaPrice = 100;
 
         [SerializeField] private float _teleportDistance = 10;
-        [SerializeField] private float _reloadTime = 5;
 
         [Space(25)]
         [SerializeField] private Unit _handler;
-
-        private Coroutine _reloadCoroutine;
 
         private void Update()
         {
@@ -51,13 +48,6 @@ namespace Assets.Scripts.CombatSystem
             transform.position += direction * _teleportDistance + Vector3.up / 2;
 
             _reloadCoroutine = StartCoroutine(Reload());
-        }
-
-        private IEnumerator Reload()
-        {
-            yield return new WaitForSeconds(_reloadTime);
-
-            _reloadCoroutine = null;
         }
     }
 }

@@ -30,7 +30,14 @@ namespace Assets.Scripts.CombatSystem
             }
         }
 
-        private IEnumerator Start()
+        protected override void Start()
+        {
+            base.Start();
+
+            StartCoroutine(EnableMoving());
+        }
+
+        private IEnumerator EnableMoving()
         {
             yield return new WaitForSeconds(_delay);
 

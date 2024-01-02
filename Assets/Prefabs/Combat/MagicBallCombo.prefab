@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4657373504309992291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9221765388439725791}
+  - component: {fileID: 5874207148575196311}
+  m_Layer: 0
+  m_Name: MagicBallCombo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9221765388439725791
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657373504309992291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 29.34597, y: -7.997438, z: 14.675217}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5874207148575196311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657373504309992291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d845e4f59a1f77842a9744e6ac1f8506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _lifeTime: 25
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
+  _staminaPrice: 100
+  _randomOffset: 2
+  _template: {fileID: 1097290499622054840, guid: 9fb6400eb19ead942b4bcbf2714add62,
+    type: 3}
+  _maxSpawnOffset: {x: 3, y: 1.5, z: 3}
+  _fadeInTime: 4
+  _fadeInBalls: 5
+  _delay: 1.5
+  _fadedTime: 5
+  _fadedBalls: 75
