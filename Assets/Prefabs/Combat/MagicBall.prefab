@@ -9782,9 +9782,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0871fdd1a5dfbd4bbdccc83481dfbba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _isHeavyDamage: 0
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
+  _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
+    type: 3}
   _speed: 25
-  _damage: 25
+  _damage: 35
   _staminaPrice: 15
   _delay: 1
   _hideOnAwake: 1

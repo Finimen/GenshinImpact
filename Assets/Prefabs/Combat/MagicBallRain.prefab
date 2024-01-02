@@ -19749,6 +19749,7 @@ Transform:
   - {fileID: 373068500700708674}
   - {fileID: 574476498527628607}
   - {fileID: 3612722920637231143}
+  - {fileID: 4385787815535463596}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &93131691522295161
@@ -19764,12 +19765,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _lifeTime: 15
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
   _spawnOffset: {x: 0, y: 25, z: 0}
   _template: {fileID: 1097290499622054840, guid: aa35695105e7bfe42b4829920b0a5586,
     type: 3}
   _ballsCount: 50
-  _maxRadius: 4.5
-  _maxSpawnTime: 4.5
+  _maxRadius: 4
+  _maxSpawnTime: 4.25
   _staminaPrice: 50
 --- !u!1 &4526389632626520471
 GameObject:
@@ -34390,3 +34393,52 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &8087209165151056732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4385787815535463596}
+  - component: {fileID: 2982132242664946010}
+  m_Layer: 0
+  m_Name: CameraShaker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4385787815535463596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8087209165151056732}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.08742523, y: 1.6755495, z: -7.997735}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4447093527454741297}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2982132242664946010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8087209165151056732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fd7b8b40467e2a4faa02e96783896b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _magnitude: 5
+  _roughness: 3.5
+  _fadeInTime: 5
+  _fadeOutTime: 5
+  _dependByDistance: 0.1

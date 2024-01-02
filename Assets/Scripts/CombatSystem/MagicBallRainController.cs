@@ -6,8 +6,9 @@ using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallRainController : MonoBehaviour
+    public class MagicBallRainController : BaseAttackController
     {
+        [Space(25)]
         [SerializeField] private MagicBallRain _template;
 
         [Space(25)]
@@ -25,7 +26,7 @@ namespace Assets.Scripts.CombatSystem
 
         private void Update()
         {
-            if (_handler.Stamina < _template.StaminaPrice)
+            if (_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
             {
                 return;
             }
@@ -69,11 +70,14 @@ namespace Assets.Scripts.CombatSystem
 
         private void SpawnRain()
         {
-            var newRain = Instantiate(_template, _targetPoint, Quaternion.identity);
+            var newRain = _container.InstantiatePrefab(_template, _targetPoint, Quaternion.identity, null)
+                .GetComponent<MagicBallRain>();
 
             _handler.DecreaseStamina(_template.StaminaPrice);
 
             _handler.StartAttack(_attackTime);
+
+            StartCoroutine(Reload());
         }
     }
 }
