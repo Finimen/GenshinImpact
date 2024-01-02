@@ -1038,6 +1038,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1662729407}
     m_Modifications:
+    - target: {fileID: 1782800377941457190, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      propertyPath: m_text
+      value: Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 1782800377941457190, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      propertyPath: m_fontStyle
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 6542144253980865164, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
         type: 3}
       propertyPath: m_Height
@@ -1959,7 +1969,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 61ababa9fc2a5074f808af3d1091865e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2080,7 +2090,17 @@ PrefabInstance:
     - target: {fileID: 3667798468788990446, guid: 5044ec1d534fb8b4e890f7f8a85425a2,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4879350154670059881, guid: 5044ec1d534fb8b4e890f7f8a85425a2,
+        type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4879350154670059881, guid: 5044ec1d534fb8b4e890f7f8a85425a2,
+        type: 3}
+      propertyPath: lengthInSec
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7354525189274043160, guid: 5044ec1d534fb8b4e890f7f8a85425a2,
         type: 3}
@@ -3571,7 +3591,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 61ababa9fc2a5074f808af3d1091865e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4435,7 +4455,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 61ababa9fc2a5074f808af3d1091865e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
