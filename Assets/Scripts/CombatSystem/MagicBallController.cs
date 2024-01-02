@@ -23,6 +23,8 @@ namespace Assets.Scripts.CombatSystem
         [Inject] private Camera _camera;
         [Inject] private CursorController _cursorController;
 
+        [Inject] protected DiContainer _container;
+
         private Vector3 _targetPoint;
 
         private void Update()
@@ -64,7 +66,8 @@ namespace Assets.Scripts.CombatSystem
 
         private void SpawnBall()
         {
-            var newBall = Instantiate(_template, _spawnPoint.position, _spawnPoint.rotation);
+            var newBall = _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, null)
+                .GetComponent<MagicBall>();
 
             newBall.TargetPoint = _targetPoint;
 

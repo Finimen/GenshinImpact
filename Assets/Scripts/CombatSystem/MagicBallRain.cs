@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -14,8 +15,7 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private float _maxRadius;
         [SerializeField, Min(.15f)] private float _maxSpawnTime;
 
-        [SerializeField]
-        protected float _staminaPrice = 25f;
+        [SerializeField] protected float _staminaPrice = 25f;
 
         public float StaminaPrice => _staminaPrice;
 
@@ -34,7 +34,9 @@ namespace Assets.Scripts.CombatSystem
             var spawnPoint = transform.position + _spawnOffset + new Vector3(
                 Random.Range(-_maxRadius, _maxRadius), 0, Random.Range(-_maxRadius, _maxRadius));
 
-            var newBall = Instantiate(_template, spawnPoint, Quaternion.identity);
+            var newBall = _container.InstantiatePrefab(_template, spawnPoint, Quaternion.identity, null)
+                .GetComponent<MagicBall>();
+
             newBall.TargetPoint = newBall.transform.position - Vector3.up * float.MaxValue;
         }
     }

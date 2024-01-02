@@ -20,8 +20,10 @@ namespace Assets.Scripts.CombatSystem
             }
         }
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+
             if (_hideOnAwake)
             {
                 transform.localScale = Vector3.zero;

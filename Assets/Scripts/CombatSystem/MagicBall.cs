@@ -1,4 +1,5 @@
 using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.UI;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
@@ -6,8 +7,11 @@ namespace Assets.Scripts.CombatSystem
     public class MagicBall : AttackPart
     {
         [Space(25)]
+        [SerializeField] private SplashDamageText _textTemplate;
+
+        [Space(25)]
         [SerializeField] private float _speed = 15;
-        [SerializeField] private float _damage = 10;
+        [SerializeField] private int _damage = 10;
 
         [SerializeField] protected float _staminaPrice = 5;
 
@@ -18,6 +22,14 @@ namespace Assets.Scripts.CombatSystem
         protected virtual void Update()
         {
             Move();
+        }
+
+        protected void SpawnDamageText(int damage)
+        {
+            var newText = _container.InstantiatePrefab(_textTemplate, transform.position, Quaternion.identity, null)
+            .GetComponent<SplashDamageText>();
+
+            newText.SetText(damage);
         }
 
         protected virtual void Move()
@@ -34,7 +46,11 @@ namespace Assets.Scripts.CombatSystem
 
             if (other.GetComponent<DamageableObject>() != null)
             {
-                other.GetComponent<DamageableObject>().GetDamage(_damage, false);
+                var damage = (int)(_damage * _getDamageMultiplier);
+
+                other.GetComponent<DamageableObject>().GetDamage(damage, false);
+
+                SpawnDamageText(damage);
             }
 
             Destroy(gameObject);

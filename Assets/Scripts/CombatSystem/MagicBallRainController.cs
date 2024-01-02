@@ -21,6 +21,8 @@ namespace Assets.Scripts.CombatSystem
         [Inject] private Camera _camera;
         [Inject] private CursorController _cursorController;
 
+        [Inject] protected DiContainer _container;
+
         private Vector3 _targetPoint;
 
         private void Update()
@@ -69,7 +71,8 @@ namespace Assets.Scripts.CombatSystem
 
         private void SpawnRain()
         {
-            var newRain = Instantiate(_template, _targetPoint, Quaternion.identity);
+            var newRain = _container.InstantiatePrefab(_template, _targetPoint, Quaternion.identity, null)
+                .GetComponent<MagicBallRain>();
 
             _handler.DecreaseStamina(_template.StaminaPrice);
 
