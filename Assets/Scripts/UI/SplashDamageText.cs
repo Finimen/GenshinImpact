@@ -1,3 +1,5 @@
+using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.UnitSystem;
 using DG.Tweening;
 using UnityEngine;
 
@@ -18,11 +20,17 @@ namespace Assets.Scripts.UI
 
         [SerializeField] private float _scaleMultiplier = 1.5f;
 
+        private DamageableObject _damageTarget;
         private Tween _destroyTween;
 
         private Vector3 _defaultScale;
 
-        public int Damage => Mathf.Abs(int.Parse(_text.text));
+        private int _damage => Mathf.Abs(int.Parse(_text.text));
+
+        public void Initialize(DamageableObject damageTarget)
+        {
+            _damageTarget = damageTarget;
+        }
 
         public void SetText(int damage)
         {
@@ -62,9 +70,9 @@ namespace Assets.Scripts.UI
             {
                 var otherText = Level.DamageTexts[i];
 
-                if (otherText != this && otherText.Damage <= Damage)
+                if (otherText != this && _damageTarget == otherText._damageTarget && otherText._damage <= _damage)
                 {
-                    SetText(otherText.Damage + Damage);
+                    SetText(otherText._damage + _damage);
 
                     otherText.Destroy();
                 }

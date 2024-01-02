@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace Assets.Scripts.CameraSystem
 {
-    [RequireComponent(typeof(Camera))]
     public class PlayerCamera : MonoBehaviour
     {
         [SerializeField] private Transform _target;

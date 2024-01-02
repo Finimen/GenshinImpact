@@ -1,5 +1,6 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
+using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
@@ -24,10 +25,12 @@ namespace Assets.Scripts.CombatSystem
             Move();
         }
 
-        protected void SpawnDamageText(int damage)
+        protected void SpawnDamageText(int damage, DamageableObject damageTarget)
         {
             var newText = _container.InstantiatePrefab(_textTemplate, transform.position, Quaternion.identity, null)
             .GetComponent<SplashDamageText>();
+
+            newText.Initialize(damageTarget);
 
             newText.SetText(damage);
         }
@@ -48,9 +51,10 @@ namespace Assets.Scripts.CombatSystem
             {
                 var damage = (int)(_damage * _getDamageMultiplier);
 
-                other.GetComponent<DamageableObject>().GetDamage(damage, false);
+                var enemy = other.GetComponent<DamageableObject>();
+                enemy.GetDamage(damage, false);
 
-                SpawnDamageText(damage);
+                SpawnDamageText(damage, enemy);
             }
 
             Destroy(gameObject);

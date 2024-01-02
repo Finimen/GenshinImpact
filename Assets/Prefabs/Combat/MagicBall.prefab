@@ -9783,10 +9783,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
   _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
     type: 3}
   _speed: 25
-  _damage: 25
+  _damage: 35
   _staminaPrice: 15
   _delay: 1
   _hideOnAwake: 1
