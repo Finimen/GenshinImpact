@@ -1,3 +1,4 @@
+using Assets.Scripts.Settings;
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
@@ -10,10 +11,25 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] protected float _reloadTime = 5;
 
         [Inject] protected DiContainer _container;
+        [Inject] protected SceneParentsSettings _parentsSettings;
 
         protected Coroutine _reloadCoroutine;
 
         public float Progress { get; private set; } = 1;
+
+        public virtual bool UseAvailable => _reloadCoroutine == null;
+
+        public void Attack()
+        {
+            if(_reloadCoroutine != null)
+            {
+                throw new System.InvalidOperationException();
+            }
+
+            CreateAttack();
+        }
+
+        protected abstract void CreateAttack();
 
         protected IEnumerator Reload()
         {

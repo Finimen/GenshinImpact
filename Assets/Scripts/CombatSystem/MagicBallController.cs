@@ -1,12 +1,9 @@
-using Assets.Scripts.Environment;
-using Assets.Scripts.Settings;
 using Assets.Scripts.UnitSystem;
 using UnityEngine;
-using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallController : BaseAttackController
+    public class MagicBallController : BaseAttackControllerWithTarget
     {
         [SerializeField] private MagicBall _template;
 
@@ -18,53 +15,11 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private float _attackTime = .5f;
 
-        [Inject] private CombatRaycastSettings _raycastSettings;
+        public override bool UseAvailable => _reloadCoroutine == null && _handler.Stamina >= _template.StaminaPrice;
 
-        [Inject] private Camera _camera;
-        [Inject] private CursorController _cursorController;
-
-        private Vector3 _targetPoint;
-
-        private void Update()
+        protected override void CreateAttack()
         {
-            if(_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
-            {
-                return;
-            }
-
-            if (Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                StartAiming();
-            }
-
-            if (Input.GetKeyUp(KeyCode.Mouse0))
-            {
-                StopAiming();
-
-                SpawnBall();
-            }
-        }
-
-        private void StartAiming()
-        {
-            _cursorController.Enable();
-        }
-
-        private void StopAiming()
-        {
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if(Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
-            {
-                _targetPoint = hit.point;
-            }
-
-            _cursorController.Disable();
-        }
-
-        private void SpawnBall()
-        {
-            var newBall = _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, null)
+            var newBall = _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, _parentsSettings.AttacksParent)
                 .GetComponent<MagicBall>();
 
             newBall.TargetPoint = _targetPoint;

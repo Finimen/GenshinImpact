@@ -1,12 +1,9 @@
-using Assets.Scripts.Environment;
-using Assets.Scripts.Settings;
 using Assets.Scripts.UnitSystem;
 using UnityEngine;
-using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallRainController : BaseAttackController
+    public class MagicBallRainController : BaseAttackControllerWithTarget
     {
         [Space(25)]
         [SerializeField] private MagicBallRain _template;
@@ -17,60 +14,11 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private float _attackTime = 1.5f;
 
-        [Inject] private CombatRaycastSettings _raycastSettings;
+        public override bool UseAvailable => base.UseAvailable && _handler.Stamina >= _template.StaminaPrice;
 
-        [Inject] private Camera _camera;
-        [Inject] private CursorController _cursorController;
-
-        private Vector3 _targetPoint;
-
-        private void Update()
+        protected override void CreateAttack()
         {
-            if (_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
-            {
-                return;
-            }
-
-            if (Input.GetKeyDown(KeyCode.Mouse1))
-            {
-                StartAiming();
-            }
-
-            if (Input.GetKeyUp(KeyCode.Mouse1))
-            {
-                StopAiming();
-
-                SpawnRain();
-            }
-        }
-
-        private void StartAiming()
-        {
-            _cursorController.Enable();
-        }
-
-        private void StopAiming()
-        {
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
-            {
-                if(Physics.Raycast(hit.point + Vector3.up, -Vector3.up, out var groundHit, _raycastSettings.Distance, _raycastSettings.SceneLayer, _raycastSettings.TriggerInteraction))
-                {
-                    _targetPoint = groundHit.point;
-                }
-                else
-                {
-                    _targetPoint = hit.point;
-                }
-            }
-
-            _cursorController.Disable();
-        }
-
-        private void SpawnRain()
-        {
-            var newRain = _container.InstantiatePrefab(_template, _targetPoint, Quaternion.identity, null)
+            var newRain = _container.InstantiatePrefab(_template, _targetPoint, Quaternion.identity, _parentsSettings.AttacksParent)
                 .GetComponent<MagicBallRain>();
 
             _handler.DecreaseStamina(_template.StaminaPrice);

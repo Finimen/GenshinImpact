@@ -5,6 +5,8 @@ namespace Assets.Scripts.CombatSystem
 {
     public class BaseAttackPart : MonoBehaviour
     {
+        [SerializeField] protected int _staminaPrice = 100;
+
         [SerializeField] protected float _lifeTime = 10;
 
         [Space(25)]
@@ -12,6 +14,8 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private float _maxDamageMultiplier = 1.25f;
 
         [Inject] protected DiContainer _container;
+
+        public float StaminaPrice => _staminaPrice;
 
         protected float _getDamageMultiplier => Random.Range(_minDamageMultiplier, _maxDamageMultiplier);
 

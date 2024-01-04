@@ -5,8 +5,6 @@ namespace Assets.Scripts.CombatSystem
 {
     public class MagicBallCombo : BaseAttackPart
     {
-        [SerializeField] private int _staminaPrice = 100;
-
         [Space(25)]
         [SerializeField] private float _randomOffset = 1;
 
@@ -27,8 +25,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private int _fadedBalls = 50;
 
         public Vector3 TargetPoint { get; set; }
-
-        public float StaminaPrice => _staminaPrice;
 
         private IEnumerator Start()
         {

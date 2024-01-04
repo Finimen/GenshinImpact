@@ -1,14 +1,15 @@
-using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.DebugSystem
 {
     public class DamageableParticles : MonoBehaviour
     {
-        [SerializeField] private DamageableObject _target;
-
         [SerializeField] private int _damagePerHit;
+
+        [Inject] private PlayerUnit _player;
 
         private ParticleSystem _system;
 
@@ -17,6 +18,8 @@ namespace Assets.Scripts.DebugSystem
         private void Start()
         {
             _system = GetComponent<ParticleSystem>();
+
+            _system.trigger.AddCollider(_player.Collider);
         }
 
         private void OnParticleTrigger()
@@ -25,9 +28,7 @@ namespace Assets.Scripts.DebugSystem
             
             if(numEnter > 0)
             {
-                Debug.Log("Damage");
-
-                _target.GetDamage(_damagePerHit * numEnter);
+                _player.GetDamage(_damagePerHit * numEnter);
             }
         }
     }
