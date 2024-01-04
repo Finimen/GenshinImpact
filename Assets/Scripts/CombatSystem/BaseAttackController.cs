@@ -1,4 +1,4 @@
-using Assets.Scripts.UnitSystem;
+using Assets.Scripts.Settings;
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
@@ -11,6 +11,7 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] protected float _reloadTime = 5;
 
         [Inject] protected DiContainer _container;
+        [Inject] protected SceneParentsSettings _parentsSettings;
 
         protected Coroutine _reloadCoroutine;
 

@@ -12,6 +12,8 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private Unit _handler;
 
+        public override bool UseAvailable => base.UseAvailable && _handler.Stamina >= _staminaPrice;
+
         private void Update()
         {
             if(_handler.Stamina < _staminaPrice || _reloadCoroutine != null)

@@ -19,7 +19,7 @@ namespace Assets.Scripts.DebugSystem
         {
             _system = GetComponent<ParticleSystem>();
 
-            _system.trigger.AddCollider(_player);
+            _system.trigger.AddCollider(_player.Collider);
         }
 
         private void OnParticleTrigger()

@@ -4,14 +4,13 @@ namespace Assets.Scripts.UnitSystem
 {
     public class PlayerUnit : Unit
     {
-        private void OnEnable()
-        {
-            
-        }
+        public Collider Collider {get;private set;}
 
-        private void OnDisable() 
+        protected override void Awake()
         {
-        
+            base.Awake();
+
+            Collider = GetComponentInChildren<Collider>();
         }
     }
 }
