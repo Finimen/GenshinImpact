@@ -1557,7 +1557,7 @@ MonoBehaviour:
   _detectRadius: 25
   _forwardAttackDistance: 12.5
   _rangeAttackDistance: 17.5
-  _target: {fileID: 0}
+  _target: {fileID: 511153299}
 --- !u!1 &779680339
 GameObject:
   m_ObjectHideFlags: 0
