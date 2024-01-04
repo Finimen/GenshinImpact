@@ -38,11 +38,11 @@ namespace Assets.Scripts.CombatSystem
 
             if (_onlySceneLayer)
             {
-                RayToObjects(ray);
+                RayToScene(ray);
             }
             else
             {
-                RayToScene(ray);
+                RayToObjects(ray);
             }
 
             _cursorController.Disable();

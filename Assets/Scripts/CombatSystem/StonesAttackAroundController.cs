@@ -10,7 +10,7 @@ namespace Assets.Scripts.CombatSystem
 
         protected override void CreateAttack()
         {
-            Instantiate(_template, _spawnPoint.position, _spawnPoint.rotation);
+            _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, null);
 
             _reloadCoroutine = StartCoroutine(Reload());
         }
