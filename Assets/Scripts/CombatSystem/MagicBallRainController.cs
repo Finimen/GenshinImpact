@@ -24,51 +24,12 @@ namespace Assets.Scripts.CombatSystem
 
         private Vector3 _targetPoint;
 
-        private void Update()
+        public void SetTargetPoint(Vector3 targetPoint)
         {
-            if (_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
-            {
-                return;
-            }
-
-            if (Input.GetKeyDown(KeyCode.Mouse1))
-            {
-                StartAiming();
-            }
-
-            if (Input.GetKeyUp(KeyCode.Mouse1))
-            {
-                StopAiming();
-
-                SpawnRain();
-            }
+            _targetPoint = targetPoint;
         }
 
-        private void StartAiming()
-        {
-            _cursorController.Enable();
-        }
-
-        private void StopAiming()
-        {
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
-            {
-                if(Physics.Raycast(hit.point + Vector3.up, -Vector3.up, out var groundHit, _raycastSettings.Distance, _raycastSettings.SceneLayer, _raycastSettings.TriggerInteraction))
-                {
-                    _targetPoint = groundHit.point;
-                }
-                else
-                {
-                    _targetPoint = hit.point;
-                }
-            }
-
-            _cursorController.Disable();
-        }
-
-        private void SpawnRain()
+        protected override void CreateAttack()
         {
             var newRain = _container.InstantiatePrefab(_template, _targetPoint, Quaternion.identity, null)
                 .GetComponent<MagicBallRain>();

@@ -1,8 +1,5 @@
-using Assets.Scripts.Environment;
-using Assets.Scripts.Settings;
 using Assets.Scripts.UnitSystem;
 using UnityEngine;
-using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -18,51 +15,14 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private float _attackTime = .5f;
 
-        [Inject] private CombatRaycastSettings _raycastSettings;
-
-        [Inject] private Camera _camera;
-        [Inject] private CursorController _cursorController;
-
         private Vector3 _targetPoint;
 
-        private void Update()
+        public void SetTargetPoint(Vector3 targetPoint)
         {
-            if(_handler.Stamina < _template.StaminaPrice || _reloadCoroutine != null)
-            {
-                return;
-            }
-
-            if (Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                StartAiming();
-            }
-
-            if (Input.GetKeyUp(KeyCode.Mouse0))
-            {
-                StopAiming();
-
-                SpawnBall();
-            }
+            _targetPoint = targetPoint;
         }
 
-        private void StartAiming()
-        {
-            _cursorController.Enable();
-        }
-
-        private void StopAiming()
-        {
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if(Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
-            {
-                _targetPoint = hit.point;
-            }
-
-            _cursorController.Disable();
-        }
-
-        private void SpawnBall()
+        protected override void CreateAttack()
         {
             var newBall = _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, null)
                 .GetComponent<MagicBall>();

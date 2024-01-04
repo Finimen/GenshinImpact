@@ -5,7 +5,6 @@ namespace Assets.Scripts.CombatSystem
 {
     public class TeleportAbility : BaseAttackController
     {
-        [Space(25)]
         [SerializeField] private int _staminaPrice = 100;
 
         [SerializeField] private float _teleportDistance = 10;
@@ -39,6 +38,11 @@ namespace Assets.Scripts.CombatSystem
                     Teleport(-transform.right);
                 }
             }
+        }
+
+        protected override void CreateAttack()
+        {
+            throw new System.NotImplementedException();
         }
 
         private void Teleport(Vector3 direction)

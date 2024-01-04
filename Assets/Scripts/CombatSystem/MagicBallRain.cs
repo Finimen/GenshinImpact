@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using Zenject;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -14,10 +13,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private int _ballsCount;
         [SerializeField] private float _maxRadius;
         [SerializeField, Min(.15f)] private float _maxSpawnTime;
-
-        [SerializeField] protected float _staminaPrice = 25f;
-
-        public float StaminaPrice => _staminaPrice;
 
         private void Start()
         {

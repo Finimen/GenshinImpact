@@ -1,3 +1,4 @@
+using Assets.Scripts.CharacterMovementSystem;
 using Assets.Scripts.DamageableSystem;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,6 +18,14 @@ namespace Assets.Scripts.DebugSystem
         private void Start()
         {
             _system = GetComponent<ParticleSystem>();
+
+            if(_target == null)
+            {
+                Debug.Log("UnsafeCode");
+
+                _target = FindObjectOfType<PlayerCharacterInput>().GetComponent<DamageableObject>();
+                _system.trigger.AddCollider(_target.GetComponentInChildren<Collider>());
+            }
         }
 
         private void OnParticleTrigger()
@@ -25,8 +34,6 @@ namespace Assets.Scripts.DebugSystem
             
             if(numEnter > 0)
             {
-                Debug.Log("Damage");
-
                 _target.GetDamage(_damagePerHit * numEnter);
             }
         }

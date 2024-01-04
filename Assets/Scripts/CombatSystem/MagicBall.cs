@@ -13,13 +13,9 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private float _speed = 15;
         [SerializeField] private int _damage = 10;
 
-        [SerializeField] protected float _staminaPrice = 5;
-
         private Vector3 _direction;
 
         public Vector3 TargetPoint { get; set; }
-
-        public float StaminaPrice => _staminaPrice;
 
         protected virtual void Start()
         {
