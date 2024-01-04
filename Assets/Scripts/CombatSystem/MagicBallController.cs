@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallController : BaseAttackController
+    public class MagicBallController : BaseAttackControllerWithTarget
     {
         [SerializeField] private MagicBall _template;
 
@@ -14,13 +14,6 @@ namespace Assets.Scripts.CombatSystem
 
         [Space(25)]
         [SerializeField] private float _attackTime = .5f;
-
-        private Vector3 _targetPoint;
-
-        public void SetTargetPoint(Vector3 targetPoint)
-        {
-            _targetPoint = targetPoint;
-        }
 
         protected override void CreateAttack()
         {

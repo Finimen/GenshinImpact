@@ -319,11 +319,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 110529850}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bb631c229792fd438ddb648cd2c56e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e4b9e9a4d534ee42b6c01e95c527f99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _useKey: 323
   _attackController: {fileID: 110529852}
+  _useKey: 323
+  _onlySceneLayer: 0
 --- !u!1 &112999239
 GameObject:
   m_ObjectHideFlags: 0
@@ -1567,7 +1568,7 @@ GameObject:
   m_Component:
   - component: {fileID: 779680340}
   - component: {fileID: 779680341}
-  - component: {fileID: 779680342}
+  - component: {fileID: 779680343}
   m_Layer: 0
   m_Name: BallRain
   m_TagString: Untagged
@@ -1606,7 +1607,7 @@ MonoBehaviour:
   _template: {fileID: 93131691522295161, guid: 62444dd60f3dcdc43bfbb0a6fd655ac2, type: 3}
   _handler: {fileID: 511153291}
   _attackTime: 0.5
---- !u!114 &779680342
+--- !u!114 &779680343
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1615,11 +1616,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 779680339}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3421d3b140edaa54f858de901ea6f78a, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e4b9e9a4d534ee42b6c01e95c527f99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _useKey: 324
   _attackController: {fileID: 779680341}
+  _useKey: 324
+  _onlySceneLayer: 1
 --- !u!4 &807241990 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4245814451382352, guid: 74ae338682c60ab4cb3bbd884ace03af,
@@ -1667,6 +1669,7 @@ GameObject:
   m_Component:
   - component: {fileID: 838904606}
   - component: {fileID: 838904607}
+  - component: {fileID: 838904608}
   m_Layer: 0
   m_Name: Teleport
   m_TagString: Untagged
@@ -1705,6 +1708,21 @@ MonoBehaviour:
   _staminaPrice: 75
   _teleportDistance: 15
   _handler: {fileID: 511153291}
+--- !u!114 &838904608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838904605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e4b9e9a4d534ee42b6c01e95c527f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackController: {fileID: 0}
+  _useKey: 323
+  _onlySceneLayer: 0
 --- !u!1 &848136132
 GameObject:
   m_ObjectHideFlags: 0
@@ -3053,7 +3071,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1363122273}
   - component: {fileID: 1363122274}
-  - component: {fileID: 1363122275}
+  - component: {fileID: 1363122276}
   m_Layer: 0
   m_Name: BallCombo
   m_TagString: Untagged
@@ -3094,7 +3112,7 @@ MonoBehaviour:
   _spawnPoint: {fileID: 1308659138}
   _handler: {fileID: 511153291}
   _attackTime: 1.5
---- !u!114 &1363122275
+--- !u!114 &1363122276
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3103,11 +3121,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1363122272}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f41f4e8c5c93eae45bf1a95a48a2f677, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e4b9e9a4d534ee42b6c01e95c527f99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _useKey: 32
   _attackController: {fileID: 1363122274}
+  _useKey: 32
+  _onlySceneLayer: 0
 --- !u!1 &1366839570
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,11 +2,13 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallRainPlayerInput : BaseAttackPlayerInput
+    public class BaseAttackWithTargetPlayerInput : BaseAttackPlayerInput
     {
+        [SerializeField] private BaseAttackControllerWithTarget _attackController;
+
         [SerializeField] private KeyCode _useKey = KeyCode.Mouse0;
 
-        [SerializeField] private MagicBallRainController _attackController;
+        [SerializeField] private bool _onlySceneLayer;
 
         private void Update()
         {
@@ -34,6 +36,28 @@ namespace Assets.Scripts.CombatSystem
         {
             var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
+            if (_onlySceneLayer)
+            {
+                RayToObjects(ray);
+            }
+            else
+            {
+                RayToScene(ray);
+            }
+
+            _cursorController.Disable();
+        }
+
+        private void RayToObjects(Ray ray)
+        {
+            if (Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
+            {
+                _targetPoint = hit.point;
+            }
+        }
+
+        private void RayToScene(Ray ray)
+        {
             if (Physics.Raycast(ray, out var hit, _raycastSettings.Distance, _raycastSettings.LayerMask, _raycastSettings.TriggerInteraction))
             {
                 if (Physics.Raycast(hit.point + Vector3.up, -Vector3.up, out var groundHit, _raycastSettings.Distance, _raycastSettings.SceneLayer, _raycastSettings.TriggerInteraction))
@@ -45,8 +69,6 @@ namespace Assets.Scripts.CombatSystem
                     _targetPoint = hit.point;
                 }
             }
-
-            _cursorController.Disable();
         }
     }
 }

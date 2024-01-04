@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class RoundAttackController : BaseAttackController
+    public class StonesAttackForwardController : BaseAttackController
     {
         [SerializeField] private Transform _spawnPoint;
 
