@@ -10,6 +10,8 @@ namespace Assets.Scripts.CombatSystem
 
         [SerializeField] private bool _onlySceneLayer;
 
+        public bool IsAiming { get; private set; }
+
         private void Update()
         {
             if (!_attackController.UseAvailable)
@@ -20,11 +22,15 @@ namespace Assets.Scripts.CombatSystem
             if (Input.GetKeyDown(_useKey))
             {
                 StartAiming();
+
+                IsAiming = true;
             }
 
             if (Input.GetKeyUp(_useKey))
             {
                 StopAiming();
+
+                IsAiming = false;
 
                 _attackController.SetTargetPoint(_targetPoint);
 
