@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.7216981, g: 0.93394333, b: 1, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.02
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -323,7 +323,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _attackController: {fileID: 110529852}
-  _useKey: 323
+  _useAction: {fileID: 1466557997184087384, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
+  _cancelAction: {fileID: 7116879016728177858, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
   _onlySceneLayer: 0
 --- !u!1 &112999239
 GameObject:
@@ -1811,7 +1814,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _attackController: {fileID: 779680341}
-  _useKey: 324
+  _useAction: {fileID: 1655029302516153314, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
+  _cancelAction: {fileID: 7116879016728177858, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
   _onlySceneLayer: 1
 --- !u!4 &807241990 stripped
 Transform:
@@ -3412,7 +3418,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _attackController: {fileID: 1363122274}
-  _useKey: 32
+  _useAction: {fileID: -3806620665967189680, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
+  _cancelAction: {fileID: 7116879016728177858, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
   _onlySceneLayer: 0
 --- !u!1 &1366839570
 GameObject:
@@ -3459,6 +3468,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _slowedSpeed: 0.5
+  _timeAction: {fileID: -3387288797705005595, guid: 4a9283cae085bff4689999b3fff50955,
+    type: 3}
 --- !u!1 &1367473165
 GameObject:
   m_ObjectHideFlags: 0

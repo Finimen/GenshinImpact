@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4048752001833056132}
   - component: {fileID: 736584529279777769}
   - component: {fileID: 3908921828922823653}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: MainBotInfo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 2841032938294775801}
   - component: {fileID: 1401239165843369308}
   - component: {fileID: 3014957423351317577}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4774576624122834866}
   - component: {fileID: 4681428346680288866}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -256,7 +256,7 @@ GameObject:
   - component: {fileID: 2922565824823748982}
   - component: {fileID: 5376593755994350926}
   - component: {fileID: 1094016827369974088}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Level
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390,7 +390,7 @@ GameObject:
   - component: {fileID: 6360525092989752067}
   - component: {fileID: 3212630576640661551}
   - component: {fileID: 824962958226363862}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}

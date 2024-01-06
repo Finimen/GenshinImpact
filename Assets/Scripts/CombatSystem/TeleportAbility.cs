@@ -12,6 +12,8 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private Unit _handler;
 
+        private MainInput _mainInput;
+
         public override bool UseAvailable => base.UseAvailable && _handler.Stamina >= _staminaPrice;
 
         private void Update()
@@ -21,7 +23,7 @@ namespace Assets.Scripts.CombatSystem
                 return;
             }
 
-            if(Input.GetKey(KeyCode.LeftShift))
+            if(_mainInput.Gameplay.Ability.IsPressed())
             {
                 if (Input.GetKey(KeyCode.W))
                 {
@@ -54,6 +56,12 @@ namespace Assets.Scripts.CombatSystem
             transform.position += direction * _teleportDistance + Vector3.up / 2;
 
             _reloadCoroutine = StartCoroutine(Reload());
+        }
+
+        private void Start()
+        {
+            _mainInput = new MainInput();
+            _mainInput.Enable();
         }
     }
 }

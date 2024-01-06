@@ -6,19 +6,32 @@ namespace Assets.Scripts.CharacterMovementSystem
     public class PlayerCharacterInput : MonoBehaviour
     {
         [SerializeField] private float _sensitivity = .1f;
+        
+        private MainInput _input;
 
         private CharacterMover _mover;
 
-        private void Start ()
+        private void OnEnable()
+        {
+            _input = new MainInput();
+            _input.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _input.Disable();
+        }
+
+        private void Start()
         {
             _mover = GetComponent<CharacterMover>();
         }
 
         private void Update()
         {
-            _mover.MoveInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
+            _mover.MoveInput = _input.Gameplay.Movement.ReadValue<Vector2>();
 
-            _mover.RunningInput = Input.GetKey(KeyCode.LeftShift);
+            _mover.RunningInput = _input.Gameplay.Run.IsPressed();
 
             ReadRotateInput();
         }

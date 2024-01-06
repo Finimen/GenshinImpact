@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2108299695239212084}
   - component: {fileID: 518419438535363356}
   - component: {fileID: 160991306132870466}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146,7 +146,7 @@ GameObject:
   - component: {fileID: 4290994423740781505}
   - component: {fileID: 3615341888365327125}
   - component: {fileID: 4300130824363811036}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4844351682684045349}
   - component: {fileID: 2306630694277548312}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 2455352268445153104}
   - component: {fileID: 2920120535983715553}
   - component: {fileID: 4946050073861625876}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,7 +387,7 @@ GameObject:
   - component: {fileID: 248224954000003504}
   - component: {fileID: 6874359655959212563}
   - component: {fileID: 7692097879464582642}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -463,7 +463,7 @@ GameObject:
   - component: {fileID: 744292535206321864}
   - component: {fileID: 8285411246166684770}
   - component: {fileID: 4704918016099532278}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Weapon 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -558,7 +558,7 @@ GameObject:
   - component: {fileID: 6924331531233818592}
   - component: {fileID: 4221444777113543498}
   - component: {fileID: 4298734597081188789}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -648,7 +648,7 @@ GameObject:
   - component: {fileID: 968018982316257315}
   - component: {fileID: 7346861752254445691}
   - component: {fileID: 7555929603784831585}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -782,7 +782,7 @@ GameObject:
   - component: {fileID: 8891874000431192800}
   - component: {fileID: 3787848372416173812}
   - component: {fileID: 6126436163608249825}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -857,7 +857,7 @@ GameObject:
   - component: {fileID: 2727754611185357051}
   - component: {fileID: 2712094644125217639}
   - component: {fileID: 6199215566854451012}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -932,7 +932,7 @@ GameObject:
   - component: {fileID: 1508731907227038948}
   - component: {fileID: 526418085619686984}
   - component: {fileID: 2335954289057815921}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1009,7 +1009,7 @@ GameObject:
   - component: {fileID: 3659205316378923470}
   - component: {fileID: 8280375604984754730}
   - component: {fileID: 4751798738861775231}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1111,7 +1111,7 @@ GameObject:
   - component: {fileID: 2462640764510761249}
   - component: {fileID: 2170446678214985063}
   - component: {fileID: 5799721933894001929}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1246,7 +1246,7 @@ GameObject:
   - component: {fileID: 3482613180410735193}
   - component: {fileID: 2803774275724227085}
   - component: {fileID: 7249853486302648049}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Weapon 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1340,7 +1340,7 @@ GameObject:
   - component: {fileID: 562270478819512192}
   - component: {fileID: 6230177697976746300}
   - component: {fileID: 1504709602037978554}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1475,7 +1475,7 @@ GameObject:
   - component: {fileID: 3599574337172135411}
   - component: {fileID: 1427519526733225380}
   - component: {fileID: 4762455323677237179}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Weapon 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1572,7 +1572,7 @@ GameObject:
   - component: {fileID: 2315539891954765645}
   - component: {fileID: 4140174331206222815}
   - component: {fileID: 7833759764472786556}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: WeaponsInfo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1703,7 +1703,7 @@ GameObject:
   - component: {fileID: 252134114296580357}
   - component: {fileID: 7956140882127776739}
   - component: {fileID: 7721405497062466275}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
