@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6220064689445864573}
   - component: {fileID: 7296289063621873755}
   - component: {fileID: 3599590371115845361}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: MainPlayerInfo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143,7 +143,7 @@ GameObject:
   m_Component:
   - component: {fileID: 990558807665350132}
   - component: {fileID: 2721116947845928869}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 6616124809997770070}
   - component: {fileID: 1055292170785410129}
   - component: {fileID: 1115352395019682252}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +274,7 @@ GameObject:
   - component: {fileID: 9203273517642427997}
   - component: {fileID: 5776546089880373405}
   - component: {fileID: 628862353021749622}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -349,7 +349,7 @@ GameObject:
   - component: {fileID: 8912173392406446371}
   - component: {fileID: 7061482203022756188}
   - component: {fileID: 8250354568889772209}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,7 +424,7 @@ GameObject:
   - component: {fileID: 2189561786911536645}
   - component: {fileID: 174590069781368201}
   - component: {fileID: 6619254782369125831}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Stamina
   m_TagString: Untagged
   m_Icon: {fileID: 0}

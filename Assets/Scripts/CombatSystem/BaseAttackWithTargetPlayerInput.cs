@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -6,34 +7,67 @@ namespace Assets.Scripts.CombatSystem
     {
         [SerializeField] private BaseAttackControllerWithTarget _attackController;
 
-        [SerializeField] private KeyCode _useKey = KeyCode.Mouse0;
+        [SerializeField] private InputActionReference _useAction;
+        [SerializeField] private InputActionReference _cancelAction;
 
         [SerializeField] private bool _onlySceneLayer;
 
-        private void Update()
+        private bool _canceled;
+
+        public bool IsAiming { get; private set; }
+
+        private void OnEnable()
         {
-            if (!_attackController.UseAvailable)
+            _useAction.action.Enable();
+
+            _useAction.action.started += OnStarted;
+            _useAction.action.canceled += OnCanceled;
+
+            _cancelAction.action.Enable();
+            _cancelAction.action.performed += (context) => Cancel();
+        }
+
+        private void OnStarted(InputAction.CallbackContext context)
+        {
+            StartAiming();
+        }
+
+        private void OnCanceled(InputAction.CallbackContext context)
+        {
+            StopAiming();
+
+            _attackController.SetTargetPoint(_targetPoint);
+
+            if (_attackController.UseAvailable && !_canceled)
             {
-                return;
-            }
-
-            if (Input.GetKeyDown(_useKey))
-            {
-                StartAiming();
-            }
-
-            if (Input.GetKeyUp(_useKey))
-            {
-                StopAiming();
-
-                _attackController.SetTargetPoint(_targetPoint);
-
                 _attackController.Attack();
             }
+
+            _canceled = false;
+        }
+
+        private void OnDisable()
+        {
+            _useAction.action.Disable();
+            _cancelAction.action.Disable();
+
+            _useAction.action.started -= OnStarted;
+            _useAction.action.canceled -= OnCanceled;
+
+            _cancelAction.action.performed -= (context) => Cancel();
+        }
+
+        protected override void StartAiming()
+        {
+            base.StartAiming();
+
+            IsAiming = true;
         }
 
         protected override void StopAiming()
         {
+            IsAiming = false;
+
             var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
             if (_onlySceneLayer)
@@ -46,6 +80,13 @@ namespace Assets.Scripts.CombatSystem
             }
 
             _cursorController.Disable();
+        }
+
+        private void Cancel()
+        {
+            _canceled = true;
+
+            StopAiming();
         }
 
         private void RayToObjects(Ray ray)
