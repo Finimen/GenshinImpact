@@ -98,6 +98,24 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MouseHorizontal"",
+                    ""type"": ""Value"",
+                    ""id"": ""b789482d-252b-4ec5-8389-359a8c18b784"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""MouseVertical"",
+                    ""type"": ""Value"",
+                    ""id"": ""d8a7937f-95e4-40b6-8bfd-2df6af474060"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -298,6 +316,50 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""action"": ""TimeSwitch"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d7b24c50-9105-4a1c-8386-9df44c28a037"",
+                    ""path"": ""<Mouse>/delta/x"",
+                    ""interactions"": """",
+                    ""processors"": ""Scale(factor=0.5)"",
+                    ""groups"": """",
+                    ""action"": ""MouseHorizontal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""18ede2f1-dcf5-4de7-94ad-4386796d8e44"",
+                    ""path"": ""<Gamepad>/rightStick/x"",
+                    ""interactions"": """",
+                    ""processors"": ""Scale(factor=20)"",
+                    ""groups"": """",
+                    ""action"": ""MouseHorizontal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f7f2bc61-f9af-4bc0-90de-3b7fbdf289f2"",
+                    ""path"": ""<Mouse>/delta/y"",
+                    ""interactions"": """",
+                    ""processors"": ""Scale(factor=0.5)"",
+                    ""groups"": """",
+                    ""action"": ""MouseVertical"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ad5c79fa-103b-4011-8c43-77883da244d3"",
+                    ""path"": ""<Gamepad>/rightStick/y"",
+                    ""interactions"": """",
+                    ""processors"": ""Scale(factor=20)"",
+                    ""groups"": """",
+                    ""action"": ""MouseVertical"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -342,6 +404,8 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         m_Gameplay_Cancel = m_Gameplay.FindAction("Cancel", throwIfNotFound: true);
         m_Gameplay_Run = m_Gameplay.FindAction("Run", throwIfNotFound: true);
         m_Gameplay_TimeSwitch = m_Gameplay.FindAction("TimeSwitch", throwIfNotFound: true);
+        m_Gameplay_MouseHorizontal = m_Gameplay.FindAction("MouseHorizontal", throwIfNotFound: true);
+        m_Gameplay_MouseVertical = m_Gameplay.FindAction("MouseVertical", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Newaction = m_UI.FindAction("New action", throwIfNotFound: true);
@@ -414,6 +478,8 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Cancel;
     private readonly InputAction m_Gameplay_Run;
     private readonly InputAction m_Gameplay_TimeSwitch;
+    private readonly InputAction m_Gameplay_MouseHorizontal;
+    private readonly InputAction m_Gameplay_MouseVertical;
     public struct GameplayActions
     {
         private @MainInput m_Wrapper;
@@ -426,6 +492,8 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         public InputAction @Cancel => m_Wrapper.m_Gameplay_Cancel;
         public InputAction @Run => m_Wrapper.m_Gameplay_Run;
         public InputAction @TimeSwitch => m_Wrapper.m_Gameplay_TimeSwitch;
+        public InputAction @MouseHorizontal => m_Wrapper.m_Gameplay_MouseHorizontal;
+        public InputAction @MouseVertical => m_Wrapper.m_Gameplay_MouseVertical;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -459,6 +527,12 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @TimeSwitch.started += instance.OnTimeSwitch;
             @TimeSwitch.performed += instance.OnTimeSwitch;
             @TimeSwitch.canceled += instance.OnTimeSwitch;
+            @MouseHorizontal.started += instance.OnMouseHorizontal;
+            @MouseHorizontal.performed += instance.OnMouseHorizontal;
+            @MouseHorizontal.canceled += instance.OnMouseHorizontal;
+            @MouseVertical.started += instance.OnMouseVertical;
+            @MouseVertical.performed += instance.OnMouseVertical;
+            @MouseVertical.canceled += instance.OnMouseVertical;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -487,6 +561,12 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @TimeSwitch.started -= instance.OnTimeSwitch;
             @TimeSwitch.performed -= instance.OnTimeSwitch;
             @TimeSwitch.canceled -= instance.OnTimeSwitch;
+            @MouseHorizontal.started -= instance.OnMouseHorizontal;
+            @MouseHorizontal.performed -= instance.OnMouseHorizontal;
+            @MouseHorizontal.canceled -= instance.OnMouseHorizontal;
+            @MouseVertical.started -= instance.OnMouseVertical;
+            @MouseVertical.performed -= instance.OnMouseVertical;
+            @MouseVertical.canceled -= instance.OnMouseVertical;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -560,6 +640,8 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         void OnCancel(InputAction.CallbackContext context);
         void OnRun(InputAction.CallbackContext context);
         void OnTimeSwitch(InputAction.CallbackContext context);
+        void OnMouseHorizontal(InputAction.CallbackContext context);
+        void OnMouseVertical(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {

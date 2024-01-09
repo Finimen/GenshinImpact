@@ -9822,7 +9822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21449c7875f07f1468c9f13df01e23ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damagePerHit: 10
+  _damagePerHit: 15
 --- !u!1 &7096849102265053425
 GameObject:
   m_ObjectHideFlags: 0
