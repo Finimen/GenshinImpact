@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.Environment
@@ -25,7 +26,7 @@ namespace Assets.Scripts.Environment
             _input = new MainInput();
             _input.Enable();
 
-            if (!_disableOnStart)
+            if (_disableOnStart)
             {
                 Disable();
             }
