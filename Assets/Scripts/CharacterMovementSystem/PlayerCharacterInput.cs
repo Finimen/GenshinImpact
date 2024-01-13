@@ -38,7 +38,7 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         private void ReadRotateInput()
         {
-            var delta = Input.GetAxis("Mouse X") * _sensitivity;
+            var delta = _input.Gameplay.MouseHorizontal.ReadValue<float>() * _sensitivity;
 
             _mover.RotateInput = delta;
         }

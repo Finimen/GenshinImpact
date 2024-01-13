@@ -13,22 +13,19 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
     {
         public Node Parent;
 
-        protected List<Node> _children;
+        protected List<Node> _children = new List<Node>();
 
         protected NodeState _state;
 
-        private Dictionary<string, object> _dataContext;
+        private Dictionary<string, object> _dataContext = new Dictionary<string, object>();
 
         public Node() 
         {
-            
+            Parent = null;
         }
 
         public Node(List<Node> children)
         {
-            _dataContext = new Dictionary<string, object>();
-            _children = new List<Node>();
-
             foreach (var child in children)
             {
                 Attach(child);
@@ -70,6 +67,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
                 {
                     return data;
                 }
+
+                node = node.Parent;
             }
 
             return null;

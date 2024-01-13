@@ -9854,4 +9854,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21449c7875f07f1468c9f13df01e23ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damagePerHit: 15
+  _damagePerHit: 20

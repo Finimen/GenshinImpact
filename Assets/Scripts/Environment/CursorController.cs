@@ -10,13 +10,10 @@ namespace Assets.Scripts.Environment
 
         private void Start()
         {
-            if (!_disableOnStart)
+            if (_disableOnStart)
             {
-                return;
+                Disable();
             }
-
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
         }
 
         private void Update()
