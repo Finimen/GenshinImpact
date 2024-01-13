@@ -68,7 +68,7 @@ namespace Assets.Scripts.CombatSystem
         {
             IsAiming = false;
 
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            var ray = Camera.main.ScreenPointToRay(_cursorController.Position);
 
             if (_onlySceneLayer)
             {

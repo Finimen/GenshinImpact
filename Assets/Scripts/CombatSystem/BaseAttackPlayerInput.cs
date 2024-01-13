@@ -10,7 +10,7 @@ namespace Assets.Scripts.CombatSystem
         [Inject] protected CombatRaycastSettings _raycastSettings;
 
         [Inject] protected Camera _camera;
-        [Inject] protected CursorController _cursorController;
+        [Inject] protected VirtualCursorController _cursorController;
 
         protected Vector3 _targetPoint;
 
