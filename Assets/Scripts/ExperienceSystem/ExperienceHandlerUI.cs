@@ -23,7 +23,7 @@ namespace Assets.Scripts.ExperienceSystem
         {
             _handler.OnExperienceUpdated += UpdateUI;
 
-            UpdateUI();
+            UpdateUI(false);
         }
 
         private void OnDisable()
@@ -31,11 +31,21 @@ namespace Assets.Scripts.ExperienceSystem
             _handler.OnExperienceUpdated -= UpdateUI;
         }
 
-        private void UpdateUI()
+        private void UpdateUI(bool levelIncreased)
         {
             var progress = (float)_handler.TotalExperience / _handler.NextLevel.ExperienceRequirement;
-            
-            _amountBar.DOFillAmount(progress, _duration).SetEase(_ease);
+
+            if (levelIncreased)
+            {
+                DOTween.Sequence()
+                    .Append(_amountBar.DOFillAmount(1, _duration).SetEase(_ease))
+                    .Append(_amountBar.DOFillAmount(0, _duration / 2).SetEase(_ease))
+                    .Append(_amountBar.DOFillAmount(progress, _duration * 1.5f).SetEase(_ease));
+            }
+            else
+            {
+                _amountBar.DOFillAmount(progress, _duration).SetEase(_ease);
+            }
 
             _amountText.text = $"{_handler.TotalExperience} / {_handler.NextLevel.ExperienceRequirement}";
             _levelText.text = $"Level {_handler.CurrentLevel}";

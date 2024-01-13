@@ -5,7 +5,7 @@ namespace Assets.Scripts.ExperienceSystem
 {
     public class PlayerExperienceHandler : MonoBehaviour
     {
-        public event Action OnExperienceUpdated;
+        public event Action<bool> OnExperienceUpdated;
 
         [SerializeField] private ExperienceLevel[] _levels;
 
@@ -22,13 +22,15 @@ namespace Assets.Scripts.ExperienceSystem
         {
             _totalExperience += amount;
 
-            UpdateLevel();
+            var levelIncreased = UpdateLevel();
 
-            OnExperienceUpdated?.Invoke();
+            OnExperienceUpdated?.Invoke(levelIncreased);
         }
 
-        private void UpdateLevel()
+        private bool UpdateLevel()
         {
+            var last = _currentLevel;
+
             for (int i = 0; i < _levels.Length; i++)
             {
                 if (_totalExperience < _levels[i].ExperienceRequirement)
@@ -37,6 +39,8 @@ namespace Assets.Scripts.ExperienceSystem
                     break;
                 }
             }
+
+            return last < _currentLevel;
         }
     }
 }
