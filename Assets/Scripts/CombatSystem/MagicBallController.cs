@@ -5,6 +5,7 @@ namespace Assets.Scripts.CombatSystem
 {
     public class MagicBallController : BaseAttackControllerWithTarget
     {
+        [Space(25)]
         [SerializeField] private MagicBall _template;
 
         [SerializeField] private Transform _spawnPoint;

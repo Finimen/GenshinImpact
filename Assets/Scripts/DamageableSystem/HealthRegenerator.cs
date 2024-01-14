@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ namespace Assets.Scripts.DamageableSystem
     [RequireComponent(typeof(DamageableObject))]
     public class HealthRegenerator : MonoBehaviour
     {
+        public event Action OnRegenerationStarted;
+        public event Action OnRegenerationCompleted;
+
         [SerializeField] private float _delay = 1;
         [SerializeField] private float _healthPerFrame = 1f;
 
@@ -26,6 +30,8 @@ namespace Assets.Scripts.DamageableSystem
                 StopCoroutine(_regeneration);
             }
 
+            OnRegenerationStarted?.Invoke();
+
             _regeneration = StartCoroutine(Regeneration());
         }
 
@@ -39,6 +45,8 @@ namespace Assets.Scripts.DamageableSystem
 
                 yield return null;
             }
+
+            OnRegenerationCompleted.Invoke();
         }
     }
 }

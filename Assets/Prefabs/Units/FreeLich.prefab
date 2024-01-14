@@ -353,6 +353,8 @@ GameObject:
   - component: {fileID: 3182084520186540658}
   - component: {fileID: 261602403804374908}
   - component: {fileID: 1837134651093158228}
+  - component: {fileID: 959024284628740647}
+  - component: {fileID: 8993796303933460672}
   m_Layer: 7
   m_Name: FreeLich
   m_TagString: Untagged
@@ -480,6 +482,33 @@ MonoBehaviour:
   _difference: {fileID: 8889632865814875227}
   _maxHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
   _minHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
+--- !u!114 &959024284628740647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147381042691201814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d2c81f78967f943a81ef92495028b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _template: {fileID: 7402370884502488603, guid: 549ddf38957d7ac4986c0c87ff7990b3,
+    type: 3}
+--- !u!114 &8993796303933460672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147381042691201814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b36b358f1c6ef4fa9850c3f5a53499, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _amount: 25
 --- !u!1 &2463473345450374517
 GameObject:
   m_ObjectHideFlags: 0

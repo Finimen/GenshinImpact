@@ -378,6 +378,8 @@ GameObject:
   - component: {fileID: 4639640403430940646}
   - component: {fileID: -8794179233309094721}
   - component: {fileID: 7538318608452655988}
+  - component: {fileID: 6014604886808015119}
+  - component: {fileID: 3863329641934603011}
   m_Layer: 7
   m_Name: Grunt
   m_TagString: Untagged
@@ -505,6 +507,33 @@ MonoBehaviour:
   _difference: {fileID: 8372386893937332219}
   _maxHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
   _minHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
+--- !u!114 &6014604886808015119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3861950993022021678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d2c81f78967f943a81ef92495028b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _template: {fileID: 7402370884502488603, guid: 549ddf38957d7ac4986c0c87ff7990b3,
+    type: 3}
+--- !u!114 &3863329641934603011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3861950993022021678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b36b358f1c6ef4fa9850c3f5a53499, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _amount: 50
 --- !u!1 &3915740708894744431
 GameObject:
   m_ObjectHideFlags: 0
