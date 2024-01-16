@@ -12,11 +12,13 @@ namespace Assets.Scripts.ExperienceSystem
         [Space(25)]
         [SerializeField] private int _currentLevel;
         [SerializeField] private int _totalExperience;
+        [SerializeField] private int _experiencePoints;
 
         public ExperienceLevel NextLevel => _levels[_currentLevel + 1];
 
         public int CurrentLevel => _currentLevel;
         public int TotalExperience => _totalExperience;
+        public int ExperiencePoints => _experiencePoints;
 
         public void GiveReward(int amount)
         {

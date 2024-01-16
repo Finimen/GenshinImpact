@@ -30,8 +30,6 @@ namespace Assets.Scripts.DamageableSystem
                 StopCoroutine(_regeneration);
             }
 
-            OnRegenerationStarted?.Invoke();
-
             _regeneration = StartCoroutine(Regeneration());
         }
 
@@ -39,7 +37,9 @@ namespace Assets.Scripts.DamageableSystem
         {
             yield return new WaitForSeconds(_delay);
 
-            while(_damageableObject.Health < _damageableObject.MaxHealth)
+            OnRegenerationStarted?.Invoke();
+
+            while (_damageableObject.Health < _damageableObject.MaxHealth)
             {
                 _damageableObject.Regenerate(_healthPerFrame * Time.deltaTime);
 
