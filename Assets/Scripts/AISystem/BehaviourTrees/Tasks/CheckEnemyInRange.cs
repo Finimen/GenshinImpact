@@ -17,6 +17,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         public override NodeState Evaluate()
         {
+            Debug.Log(nameof(CheckEnemyInRange));
+
             var target = (Transform)GetData("target");
 
             if(target == null)

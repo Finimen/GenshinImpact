@@ -19,6 +19,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Dictionary<string, object> _dataContext = new Dictionary<string, object>();
 
+        public NodeState State => _state;
+
         public Node() 
         {
             Parent = null;

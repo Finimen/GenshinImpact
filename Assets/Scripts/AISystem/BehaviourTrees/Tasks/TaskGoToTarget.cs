@@ -18,6 +18,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         public override NodeState Evaluate()
         {
+            Debug.Log(nameof(TaskGoToTarget));
+
             var target = (Transform)GetData("target");
 
             if(target == null)

@@ -28,6 +28,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         public override NodeState Evaluate()
         {
+            Debug.Log(nameof(TaskPatrol));
+
             if (_waiting)
             {
                 _waitCounter += Time.deltaTime;
