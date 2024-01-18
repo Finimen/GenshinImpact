@@ -17,6 +17,7 @@ namespace Assets.Scripts.UnitSystem
 
         [Space(25)]
         [SerializeField] private float _stamina = 100;
+        [SerializeField] private bool _infinityStamina;
 
         private Coroutine _attackCoroutine;
 
@@ -72,6 +73,11 @@ namespace Assets.Scripts.UnitSystem
             if (amount < 0 || _stamina - amount < 0)
             {
                 throw new ArgumentException(amount.ToString());
+            }
+
+            if (_infinityStamina)
+            {
+                return;
             }
 
             _stamina -= amount;

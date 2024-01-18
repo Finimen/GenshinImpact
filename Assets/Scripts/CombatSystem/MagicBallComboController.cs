@@ -19,7 +19,7 @@ namespace Assets.Scripts.CombatSystem
 
             _handler.DecreaseStamina(_template.StaminaPrice);
 
-            StartCoroutine(Reload());
+            _reloadCoroutine = StartCoroutine(Reload());
         }
     }
 }

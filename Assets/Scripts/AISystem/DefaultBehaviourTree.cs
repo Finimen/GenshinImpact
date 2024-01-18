@@ -1,7 +1,6 @@
 using Assets.Scripts.AISystem.BehaviourTrees.Tasks;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.UnitSystem;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,13 +10,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class DefaultBehaviourTree : Tree
     {
-        [Serializable]
-        private struct AttackSettings
-        {
-            public BaseAttackController AttackController;
-            public float AttackDistance;
-        }
-
         [SerializeField] private float _detectDistance = 25;
 
         [Space(25)]
@@ -81,7 +73,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
-            var attack = new AttackWhithBaseAttackController(ref _dataContext, attackController);
+            var attack = new AttackWithBaseAttackController(ref _dataContext, attackController);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
             {

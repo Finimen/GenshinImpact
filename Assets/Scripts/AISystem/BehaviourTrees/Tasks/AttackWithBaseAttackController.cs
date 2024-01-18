@@ -2,15 +2,14 @@
 using Assets.Scripts.DamageableSystem;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 {
-    public class AttackWhithBaseAttackController : Node
+    public class AttackWithBaseAttackController : Node
     {
         private BaseAttackController _attackController;
 
-        public AttackWhithBaseAttackController(ref Dictionary<string, object> dataContext,
+        public AttackWithBaseAttackController(ref Dictionary<string, object> dataContext,
             BaseAttackController attackController) : base(ref dataContext)
         {
             _attackController = attackController;

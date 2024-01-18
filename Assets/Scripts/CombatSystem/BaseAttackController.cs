@@ -29,7 +29,7 @@ namespace Assets.Scripts.CombatSystem
 
         public void Attack()
         {
-            if(_reloadCoroutine != null || !UseAvailable)
+            if(_reloadCoroutine != null)
             {
                 throw new System.InvalidOperationException();
             }

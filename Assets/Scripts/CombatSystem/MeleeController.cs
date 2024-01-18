@@ -8,11 +8,17 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private DamageZone[] _damageZones = new DamageZone[0];
 
+        [SerializeField] private int _staminaPrice = 5;
+
         private Coroutine _coroutine;
+
+        public override bool UseAvailable => _reloadCoroutine == null && _handler.Stamina >= _staminaPrice;
 
         protected override void CreateAttack()
         {
-            if(_coroutine != null)
+            _handler.DecreaseStamina(_staminaPrice);
+
+            if (_coroutine != null)
             {
                 StopCoroutine(_coroutine);
             }
