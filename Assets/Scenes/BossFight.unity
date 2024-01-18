@@ -35115,8 +35115,10 @@ MonoBehaviour:
   _target: {fileID: 511153286}
   _positionOffset: {x: 0, y: 3.5, z: -10}
   _rotationOffset: {x: 7.5, y: 0, z: 0}
-  _moveSpeed: 5
+  _moveSpeed: 2.5
   _rotateSpeed: 5
+  _settings: {fileID: 11400000, guid: 908267d3e9b1c874ba5b5611371dfea5, type: 2}
+  _camera: {fileID: 112999242}
 --- !u!1001 &944813879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54664,8 +54666,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.3072609
-  m_Height: 1.882848
+  m_Radius: 0.55
+  m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.98, z: 0}
 --- !u!1 &1502260804

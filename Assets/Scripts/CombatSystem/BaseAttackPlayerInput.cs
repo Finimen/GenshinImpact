@@ -7,7 +7,7 @@ namespace Assets.Scripts.CombatSystem
 {
     public abstract class BaseAttackPlayerInput : MonoBehaviour
     {
-        [Inject] protected CombatRaycastSettings _raycastSettings;
+        [Inject] protected RaycastSettings _raycastSettings;
 
         [Inject] protected Camera _camera;
         [Inject] protected VirtualCursorController _cursorController;
