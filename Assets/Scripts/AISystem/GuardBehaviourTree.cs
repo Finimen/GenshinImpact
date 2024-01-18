@@ -17,7 +17,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             var taskPatrol = new TaskPatrol(ref _dataContext, transform, _waypoints, _speed);
 
-            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, transform, _attackRange);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _attackRange);
             var taskGoToTarget = new TaskGoToTarget(ref _dataContext, transform, _speed);
 
             var sequence = new Sequence(ref _dataContext, new List<Node>

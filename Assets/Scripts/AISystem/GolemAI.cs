@@ -6,7 +6,7 @@ using UnityEngine.AI;
 namespace Assets.Scripts.AISystem
 {
     [DisallowMultipleComponent]
-    public class GolemAI : BaseAI
+    public class GolemAI : MonoBehaviour
     {
         [SerializeField] private BaseAttackController _forwardAttack;
         [SerializeField] private BaseAttackController _rangeAttack;

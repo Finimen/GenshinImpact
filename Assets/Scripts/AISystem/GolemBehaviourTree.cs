@@ -1,5 +1,5 @@
+using Assets.Scripts.AISystem.BehaviourTrees.Tasks;
 using Assets.Scripts.UnitSystem;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -28,18 +28,35 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             _root = SetupTree();
         }
 
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+
+            Gizmos.DrawWireSphere(transform.position, _attackRange);
+        }
+
         private void SetupContext()
         {
             SetData("Player", _player);
+            SetData("Transform", transform);
         }
 
         protected override Node SetupTree()
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, transform, _agent);
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _attackRange);
+            var meleeAttack = new MeleeAttack(ref _dataContext);
+
+            var sequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                goToTarget,
+                checkEnemyInRange,
+                meleeAttack,
+            });
 
             var distanceMoreSelector = new Selector(ref _dataContext, new List<Node>()
             {
-                goToTarget,
+                sequence,
             });
 
             var distanceRangeAttackSelector = new Selector(ref _dataContext, new List<Node>()

@@ -21,16 +21,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         public override NodeState Evaluate()
         {
-            Debug.Log(nameof(TaskGoToTarget));
-
             var target = ((DamageableObject)GetData("Player")).transform;
-
-            if(target == null)
-            {
-                Debug.Log("null");
-                
-                target = MonoBehaviour.FindObjectOfType<PlayerUnit>().transform;
-            }
 
             if (Vector3.Distance(_transform.position, target.position) > _minDistance)
             {

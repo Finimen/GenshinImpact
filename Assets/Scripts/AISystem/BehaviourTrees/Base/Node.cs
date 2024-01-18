@@ -18,7 +18,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected NodeState _state;
 
-        private Dictionary<string, object> _dataContext;
+        private readonly Dictionary<string, object> _dataContext;
 
         public NodeState State => _state;
 
