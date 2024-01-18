@@ -1,3 +1,4 @@
+using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
 using System;
 using System.Collections;
@@ -27,7 +28,7 @@ namespace Assets.Scripts.UnitSystem
         public float Stamina => _stamina;
 
         public bool IsGetting { get; protected set; }
-        public bool IsAttacking { get; private set; }
+        public AttackState AttackingState { get; private set; }
 
         protected override void Awake()
         {
@@ -43,9 +44,9 @@ namespace Assets.Scripts.UnitSystem
             _lastPosition = transform.position;
         }
 
-        public void StartAttack(float time)
+        public void StartAttack(float time, AttackState state = AttackState.Default)
         {
-            IsAttacking = true;
+            AttackingState = state;
 
             if (_attackCoroutine != null)
             {
@@ -61,7 +62,7 @@ namespace Assets.Scripts.UnitSystem
 
             yield return new WaitForSeconds(delay);
 
-            IsAttacking = false;
+            AttackingState = AttackState.None;
 
             OnAttackCompleted?.Invoke();
         }

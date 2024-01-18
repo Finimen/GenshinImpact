@@ -8,7 +8,8 @@ namespace Assets.Scripts.UnitSystem
         [SerializeField] private string _idleName = "Idle";
         [SerializeField] private string _walkName = "Walk";
         [SerializeField] private string _runName = "Run";
-        [SerializeField] private string _attackName = "Attack";
+        [SerializeField] private string _attackDefaultName = "Attack";
+        [SerializeField] private string _attackSupportName = "Attack";
         [SerializeField] private string _gettingName = "Getting";
         [SerializeField] private string _deathName = "Death";
 
@@ -23,7 +24,8 @@ namespace Assets.Scripts.UnitSystem
         {
             _animator.SetBool(_runName, _runName == name);
             _animator.SetBool(_walkName, _walkName == name);
-            _animator.SetBool(_attackName, _attackName == name);
+            _animator.SetBool(_attackDefaultName, _attackDefaultName == name);
+            _animator.SetBool(_attackSupportName, _attackSupportName == name);
             _animator.SetBool(_gettingName, _gettingName == name);
             _animator.SetBool(_deathName, _deathName == name);
         }
@@ -47,9 +49,13 @@ namespace Assets.Scripts.UnitSystem
             {
                 SetAnimation(_walkName);
             }
-            else if (_unit.IsAttacking)
+            else if (_unit.AttackingState == CombatSystem.AttackState.Default)
             {
-                SetAnimation(_attackName);
+                SetAnimation(_attackDefaultName);
+            }
+            else if (_unit.AttackingState == CombatSystem.AttackState.Support)
+            {
+                SetAnimation(_attackSupportName);
             }
             else if (_unit.IsGetting)
             {

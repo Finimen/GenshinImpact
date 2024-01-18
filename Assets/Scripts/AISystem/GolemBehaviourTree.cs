@@ -13,13 +13,14 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         [SerializeField] private float _speed = 2f;
 
         [Space(25)]
-        [SerializeField] private BaseAttackController _forwardAttack;
+        [SerializeField] private BaseAttackController _meleeAttack;
         [SerializeField] private BaseAttackController _rangeAttack;
+        [SerializeField] private BaseAttackController _forwardAttack;
 
         [Space(25)]
         [SerializeField] private float _forwardAttackDistance = 5;
         [SerializeField] private float _rangeAttackDistance = 15;
-        [SerializeField] private float _meleeAttack = 15;
+        [SerializeField] private float _meleeAttackDistance = 2.5f;
 
         [Space(25)]
         [SerializeField] private List<DebugNode> _debugNodes;
@@ -39,13 +40,12 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, _meleeAttack);
-
             Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(transform.position, _meleeAttackDistance);
+
+            Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, _rangeAttackDistance);
 
-            Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, _forwardAttackDistance);
         }
 
@@ -57,8 +57,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected override Node SetupTree()
         {
-            var playerChasing = SetupPlayerChasing();
-            
             var meleeAttack = SetupMeleeAttack();
             var rangeAttack = SetupRangeAttack();
             
@@ -90,8 +88,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         private Node SetupMeleeAttack()
         {
             var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
-            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _meleeAttack);
-            var meleeAttack = new MeleeAttack(ref _dataContext);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _meleeAttackDistance);
+            var meleeAttack = new AttackWhithBaseAttackController(ref _dataContext, _meleeAttack);
 
             var meleeAttackSequence = new Sequence(ref _dataContext, new List<Node>()
             {

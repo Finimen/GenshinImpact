@@ -1,4 +1,3 @@
-using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
@@ -16,8 +15,6 @@ namespace Assets.Scripts.CombatSystem
                 .GetComponent<MagicBallRain>();
 
             _handler.DecreaseStamina(_template.StaminaPrice);
-
-            _handler.StartAttack(_attackTime);
 
             StartCoroutine(Reload());
         }
