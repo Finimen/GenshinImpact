@@ -305,11 +305,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 0.35
+  _handler: {fileID: 511153299}
+  _attackTime: 0.75
   _template: {fileID: 1097290499622054840, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
   _spawnPoint: {fileID: 821698055}
-  _handler: {fileID: 511153299}
-  _attackTime: 0.75
 --- !u!114 &110529853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,6 +528,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 5
+  _handler: {fileID: 578855462}
+  _attackTime: 0.5
   _spawnPoint: {fileID: 79538274}
   _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
@@ -1259,6 +1261,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 578855466}
+    - targetCorrespondingSourceObject: {fileID: 8838168843066503508, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 578855467}
   m_SourcePrefab: {fileID: 100100000, guid: ac67bb89a4fd1154b8d6aaffe8e40983, type: 3}
 --- !u!4 &487987885 stripped
 Transform:
@@ -1286,6 +1292,7 @@ GameObject:
   - component: {fileID: 511153298}
   - component: {fileID: 511153300}
   - component: {fileID: 511153301}
+  - component: {fileID: 511153302}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1495,6 +1502,20 @@ MonoBehaviour:
   _currentLevel: 0
   _totalExperience: 0
   _experiencePoints: 0
+--- !u!114 &511153302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511153285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e43e1b58c6b1c904291f88e2d15d3c35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _mover: {fileID: 511153287}
+  _agent: {fileID: 0}
 --- !u!1 &523296050 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6329928517228387492, guid: 38e47d3758f35bf4e845c49c8911d639,
@@ -1572,6 +1593,24 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 487987884}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &578855462 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5996324721074104301, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+    type: 3}
+  m_PrefabInstance: {fileID: 487987884}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578855446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bc3f2c21fc2934a868d0bbf1aac972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!195 &578855464 stripped
+NavMeshAgent:
+  m_CorrespondingSourceObject: {fileID: 4921906338879597585, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+    type: 3}
+  m_PrefabInstance: {fileID: 487987884}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &578855466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1591,6 +1630,20 @@ MonoBehaviour:
   _rangeAttackDistance: 12.5
   _meleeAttack: 5
   _debugNodes: []
+--- !u!114 &578855467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578855446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e43e1b58c6b1c904291f88e2d15d3c35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _mover: {fileID: 0}
+  _agent: {fileID: 578855464}
 --- !u!1 &753714724
 GameObject:
   m_ObjectHideFlags: 0
@@ -1720,9 +1773,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 1.5
-  _template: {fileID: 93131691522295161, guid: 62444dd60f3dcdc43bfbb0a6fd655ac2, type: 3}
   _handler: {fileID: 511153299}
   _attackTime: 0.5
+  _template: {fileID: 93131691522295161, guid: 62444dd60f3dcdc43bfbb0a6fd655ac2, type: 3}
 --- !u!114 &779680343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1823,9 +1876,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 25
+  _handler: {fileID: 511153299}
+  _attackTime: 0.5
   _staminaPrice: 75
   _teleportDistance: 15
-  _handler: {fileID: 511153299}
 --- !u!1 &848136132
 GameObject:
   m_ObjectHideFlags: 0
@@ -3256,11 +3310,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 60
+  _handler: {fileID: 511153299}
+  _attackTime: 1.5
   _template: {fileID: 5874207148575196311, guid: ecfd73d3a486ea04b909007529e5aa7f,
     type: 3}
   _spawnPoint: {fileID: 1308659138}
-  _handler: {fileID: 511153299}
-  _attackTime: 1.5
 --- !u!114 &1363122276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5076,6 +5130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadTime: 10
+  _handler: {fileID: 578855462}
+  _attackTime: 0.5
   _spawnPoint: {fileID: 374674029}
   _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}

@@ -55,25 +55,17 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         protected override Node SetupTree()
         {
             var playerChasing = SetupPlayerChasing();
+            
             var meleeAttack = SetupMeleeAttack();
             var rangeAttack = SetupRangeAttack();
-
-            var distanceForwardAttackSelector = new Selector(ref _dataContext, new List<Node>()
-            {
-
-            });
-
-            var distanceMeleeAttackSelector = new Selector(ref _dataContext, new List<Node>()
-            {
-
-            });
+            
+            var forwardAttack = SetupForwardAttack();
 
             var root = new Selector(ref _dataContext, new List<Node>
             {
                 meleeAttack,
-                rangeAttack, 
-                distanceForwardAttackSelector, 
-                distanceMeleeAttackSelector,
+                rangeAttack,
+                forwardAttack,
             });
             return root;
         }
@@ -112,13 +104,29 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _rangeAttackDistance);
-            var rangeAttack = new ParticlesAttack(ref _dataContext, _rangeAttack);
+            var rangeAttack = new AttackWhithBaseAttackController(ref _dataContext, _rangeAttack);
 
             var rangeAttackSequence = new Sequence(ref _dataContext, new List<Node>()
             {
                 goToTarget,
                 checkEnemyInRange,
                 rangeAttack,
+            });
+
+            return rangeAttackSequence;
+        }
+
+        private Node SetupForwardAttack()
+        {
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _forwardAttackDistance);
+            var forwardAttack = new AttackWhithBaseAttackController(ref _dataContext, _forwardAttack);
+
+            var rangeAttackSequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                goToTarget,
+                checkEnemyInRange,
+                forwardAttack,
             });
 
             return rangeAttackSequence;

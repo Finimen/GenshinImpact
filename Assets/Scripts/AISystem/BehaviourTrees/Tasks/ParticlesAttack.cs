@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 {
-    public class ParticlesAttack : Node
+    public class AttackWhithBaseAttackController : Node
     {
         private BaseAttackController _attackController;
 
-        public ParticlesAttack(ref Dictionary<string, object> dataContext,
+        public AttackWhithBaseAttackController(ref Dictionary<string, object> dataContext,
             BaseAttackController attackController) : base(ref dataContext)
         {
             _attackController = attackController;

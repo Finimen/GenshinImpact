@@ -25,6 +25,11 @@ namespace Assets.Scripts.CharacterMovementSystem
             _rigidBody = GetComponent<Rigidbody>();
         }
 
+        private void OnDisable()
+        {
+            _rigidBody.velocity = Vector3.zero;
+        }
+
         private void FixedUpdate()
         {
             var input = new Vector3(MoveInput.x, 0, MoveInput.y);
