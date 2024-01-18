@@ -85,7 +85,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Node SetupAttack(BaseAttackController attackController, float attackDistance)
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
+            var goToTarget = new TaskGoToTarget(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackController(ref _dataContext, attackController);
 
@@ -101,7 +101,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance)
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
+            var goToTarget = new TaskGoToTarget(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness);
 

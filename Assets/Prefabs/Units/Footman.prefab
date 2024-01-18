@@ -941,7 +941,7 @@ MonoBehaviour:
   _attackSupportName: Attack
   _gettingName: Getting
   _walkSpeed: 0.001
-  _runSpeed: 0.01
+  _runSpeed: 10
 --- !u!114 &358055412754331776
 MonoBehaviour:
   m_ObjectHideFlags: 0
