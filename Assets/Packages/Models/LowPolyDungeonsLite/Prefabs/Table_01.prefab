@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 459946563757014840}
   - component: {fileID: 4185367528880364671}
   - component: {fileID: 4018143052376737469}
+  - component: {fileID: 6461290775182792191}
   m_Layer: 0
   m_Name: Table_01
   m_TagString: Untagged
@@ -136,3 +137,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.5418472, y: 1.5592695, z: 2.1726332}
   m_Center: {x: -0.00073575974, y: 0.7796348, z: 0.02531147}
+--- !u!208 &6461290775182792191
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014036971784306386}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.771, y: 0.78000003, z: 1.0860001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.001, y: 0.78000003, z: 0.025}
+  m_TimeToStationary: 0.5

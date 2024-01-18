@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    [DisallowMultipleComponent]
     public abstract class Tree : MonoBehaviour
     {
         protected Node _root = null;

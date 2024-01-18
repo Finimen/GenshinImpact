@@ -5,7 +5,8 @@ namespace Assets.Scripts.CombatSystem
 {
     public class MeleeController : BaseAttackController
     {
-        [SerializeField] private DamageZone _damageZone;
+        [Space(25)]
+        [SerializeField] private DamageZone[] _damageZones = new DamageZone[0];
 
         private Coroutine _coroutine;
 
@@ -21,11 +22,17 @@ namespace Assets.Scripts.CombatSystem
 
         private IEnumerator DisableZone()
         {
-            _damageZone.DamageEnabled = true;
+            foreach(var zone in _damageZones)
+            {
+                zone.DamageEnabled = true;
+            }
 
             yield return new WaitForSeconds(_reloadTime);
 
-            _damageZone.DamageEnabled = false;
+            foreach (var zone in _damageZones)
+            {
+                zone.DamageEnabled = false;
+            }
         }
     }
 }

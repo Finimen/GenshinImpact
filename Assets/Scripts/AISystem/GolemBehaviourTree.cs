@@ -53,6 +53,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             SetData("Player", _player);
             SetData("Transform", transform);
+            SetData("NavMeshAgent", _agent);
         }
 
         protected override Node SetupTree()
@@ -72,7 +73,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Node SetupMeleeAttack()
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _meleeAttackDistance);
             var meleeAttack = new AttackWhithBaseAttackController(ref _dataContext, _meleeAttack);
 
@@ -88,7 +89,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Node SetupRangeAttack()
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _rangeAttackDistance);
             var rangeAttack = new AttackWhithBaseAttackController(ref _dataContext, _rangeAttack);
 
@@ -104,7 +105,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private Node SetupForwardAttack()
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _forwardAttackDistance);
             var forwardAttack = new AttackWhithBaseAttackController(ref _dataContext, _forwardAttack);
 

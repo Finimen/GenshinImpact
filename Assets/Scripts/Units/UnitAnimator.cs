@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Assets.Scripts.UnitSystem
 {
     [RequireComponent(typeof(Unit))]
+    [DisallowMultipleComponent]
     public class UnitAnimator : MonoBehaviour
     {
         [SerializeField] private string _idleName = "Idle";
@@ -11,7 +12,6 @@ namespace Assets.Scripts.UnitSystem
         [SerializeField] private string _attackDefaultName = "Attack";
         [SerializeField] private string _attackSupportName = "Attack";
         [SerializeField] private string _gettingName = "Getting";
-        [SerializeField] private string _deathName = "Death";
 
         [Space(25)]
         [SerializeField] private float _walkSpeed = .001f;
@@ -27,7 +27,6 @@ namespace Assets.Scripts.UnitSystem
             _animator.SetBool(_attackDefaultName, _attackDefaultName == name);
             _animator.SetBool(_attackSupportName, _attackSupportName == name);
             _animator.SetBool(_gettingName, _gettingName == name);
-            _animator.SetBool(_deathName, _deathName == name);
         }
 
         private void Start()

@@ -5,6 +5,7 @@ using UnityEngine.AI;
 namespace Assets.Scripts.UnitSystem
 {
     [RequireComponent(typeof(Unit))]
+    [DisallowMultipleComponent]
     public class UnitMovement : MonoBehaviour
     {
         [SerializeField] private CharacterMover _mover;

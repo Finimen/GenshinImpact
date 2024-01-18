@@ -2,6 +2,7 @@
 using Assets.Scripts.DamageableSystem;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 {
