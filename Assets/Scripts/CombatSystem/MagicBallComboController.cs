@@ -9,12 +9,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private MagicBallCombo _template;
         [SerializeField] private Transform _spawnPoint;
 
-        [Space(25)]
-        [SerializeField] private Unit _handler;
-
-        [Space(25)]
-        [SerializeField] private float _attackTime = 1.5f;
-
         public override bool UseAvailable => base.UseAvailable && _handler.Stamina >= _template.StaminaPrice;
 
         protected override void CreateAttack()

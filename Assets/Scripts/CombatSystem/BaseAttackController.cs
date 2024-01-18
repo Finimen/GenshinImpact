@@ -1,4 +1,5 @@
 using Assets.Scripts.Settings;
+using Assets.Scripts.UnitSystem;
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
@@ -9,6 +10,12 @@ namespace Assets.Scripts.CombatSystem
     public abstract class BaseAttackController : MonoBehaviour
     {
         [SerializeField] protected float _reloadTime = 5;
+
+        [Space(25)]
+        [SerializeField] protected Unit _handler;
+
+        [Space(25)]
+        [SerializeField] protected float _attackTime = .5f;
 
         [Inject] protected DiContainer _container;
         [Inject] protected SceneParentsSettings _parentsSettings;

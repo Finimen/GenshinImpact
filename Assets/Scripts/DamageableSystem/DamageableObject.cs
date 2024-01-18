@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Assets.Scripts.DamageableSystem
 {
-    [DisallowMultipleComponent]
     public class DamageableObject : MonoBehaviour
     {
         public virtual event Action<float> OnHealthChanged;

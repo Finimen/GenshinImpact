@@ -7,6 +7,9 @@ namespace Assets.Scripts.UnitSystem
 {
     public class Unit : DamageableObject
     {
+        public event Action OnAttackStarted;
+        public event Action OnAttackCompleted;
+
         public event Action<float> OnStaminaDecreased;
         public event Action<float> OnStaminaIncreased;
         public event Action<float> OnStaminaChanged;
@@ -54,9 +57,13 @@ namespace Assets.Scripts.UnitSystem
 
         private IEnumerator StopAttack(float delay)
         {
+            OnAttackStarted?.Invoke();
+
             yield return new WaitForSeconds(delay);
 
             IsAttacking = false;
+
+            OnAttackCompleted?.Invoke();
         }
 
         public void DecreaseStamina(float amount)

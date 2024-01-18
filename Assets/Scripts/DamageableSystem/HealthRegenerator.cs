@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ namespace Assets.Scripts.DamageableSystem
     [RequireComponent(typeof(DamageableObject))]
     public class HealthRegenerator : MonoBehaviour
     {
+        public event Action OnRegenerationStarted;
+        public event Action OnRegenerationCompleted;
+
         [SerializeField] private float _delay = 1;
         [SerializeField] private float _healthPerFrame = 1f;
 
@@ -33,12 +37,16 @@ namespace Assets.Scripts.DamageableSystem
         {
             yield return new WaitForSeconds(_delay);
 
-            while(_damageableObject.Health < _damageableObject.MaxHealth)
+            OnRegenerationStarted?.Invoke();
+
+            while (_damageableObject.Health < _damageableObject.MaxHealth)
             {
                 _damageableObject.Regenerate(_healthPerFrame * Time.deltaTime);
 
                 yield return null;
             }
+
+            OnRegenerationCompleted?.Invoke();
         }
     }
 }

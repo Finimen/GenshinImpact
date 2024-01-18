@@ -1,4 +1,3 @@
-using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
@@ -8,9 +7,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private int _staminaPrice = 100;
 
         [SerializeField] private float _teleportDistance = 10;
-
-        [Space(25)]
-        [SerializeField] private Unit _handler;
 
         private MainInput _mainInput;
 
