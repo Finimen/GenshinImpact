@@ -9902,7 +9902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _magnitude: 25
-  _roughness: 17.5
+  _roughness: 15
   _fadeInTime: 1
   _fadeOutTime: 1.5
   _dependByDistance: 0.25

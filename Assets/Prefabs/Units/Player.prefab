@@ -182,7 +182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _reloadTime: 25
   _handler: {fileID: 1609496001997838619}
-  _attackTime: 0.5
+  _attackTime: 0
   _attackState: 1
   _staminaPrice: 75
   _teleportDistance: 15
@@ -233,7 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _reloadTime: 0.35
   _handler: {fileID: 1609496001997838619}
-  _attackTime: 0.75
+  _attackTime: 0.5
   _attackState: 1
   _template: {fileID: 1097290499622054840, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
@@ -370,8 +370,6 @@ GameObject:
   - component: {fileID: 1609496001997838619}
   - component: {fileID: 5231927642348008563}
   - component: {fileID: 2513983136405063121}
-  - component: {fileID: 6693368243118025143}
-  - component: {fileID: 8684837921454796127}
   - component: {fileID: 608987129000803769}
   - component: {fileID: 8492639426548333601}
   - component: {fileID: 1472955987576002536}
@@ -512,37 +510,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _delay: 2.5
   _staminaPerFrame: 5
---- !u!114 &6693368243118025143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9142464394083250644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 249607064e8e8c74a9ebd2fabd1f4f1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _amount: {fileID: 0}
---- !u!114 &8684837921454796127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9142464394083250644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48e33ddd9046f6a42881998363997802, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _dontHide: 1
-  _duration: 0.25
-  _amount: {fileID: 0}
-  _background: {fileID: 0}
-  _maxHealthColor: {r: 0, g: 0.78431374, b: 0.7058824, a: 1}
-  _minHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
 --- !u!114 &608987129000803769
 MonoBehaviour:
   m_ObjectHideFlags: 0

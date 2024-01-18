@@ -3,16 +3,14 @@ using UnityEngine.UI;
 
 namespace Assets.Scripts.UnitSystem
 {
-    [RequireComponent(typeof(Unit))]
     public class UnitStaminaBarUI : MonoBehaviour
     {
-        [SerializeField] private Image _amount;
+        [SerializeField] private Unit _handler;
 
-        private Unit _handler;
+        [SerializeField] private Image _amount;
 
         private void Start()
         {
-            _handler = GetComponent<Unit>();
             _handler.OnStaminaChanged += UpdateBar;
         }
 

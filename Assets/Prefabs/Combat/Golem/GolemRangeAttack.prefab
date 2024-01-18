@@ -4965,7 +4965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _magnitude: 25
-  _roughness: 17.5
+  _roughness: 12.5
   _fadeInTime: 2.5
   _fadeOutTime: 2.5
   _dependByDistance: 0.15
