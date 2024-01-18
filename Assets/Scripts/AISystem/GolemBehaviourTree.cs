@@ -1,4 +1,5 @@
 using Assets.Scripts.AISystem.BehaviourTrees.Tasks;
+using Assets.Scripts.CombatSystem;
 using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +11,15 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
     public class GolemBehaviourTree : Tree
     {
         [SerializeField] private float _speed = 2f;
-        [SerializeField] private float _attackRange = 10f;
+
+        [Space(25)]
+        [SerializeField] private BaseAttackController _forwardAttack;
+        [SerializeField] private BaseAttackController _rangeAttack;
+
+        [Space(25)]
+        [SerializeField] private float _forwardAttackDistance = 5;
+        [SerializeField] private float _rangeAttackDistance = 15;
+        [SerializeField] private float _meleeAttack = 15;
 
         [Space(25)]
         [SerializeField] private List<DebugNode> _debugNodes;
@@ -31,8 +40,10 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, _meleeAttack);
 
-            Gizmos.DrawWireSphere(transform.position, _attackRange);
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(transform.position, _rangeAttackDistance);
         }
 
         private void SetupContext()
@@ -43,26 +54,9 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected override Node SetupTree()
         {
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
-            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _attackRange);
-            var meleeAttack = new MeleeAttack(ref _dataContext);
-
-            var sequence = new Sequence(ref _dataContext, new List<Node>()
-            {
-                goToTarget,
-                checkEnemyInRange,
-                meleeAttack,
-            });
-
-            var distanceMoreSelector = new Selector(ref _dataContext, new List<Node>()
-            {
-                sequence,
-            });
-
-            var distanceRangeAttackSelector = new Selector(ref _dataContext, new List<Node>()
-            {
-
-            });
+            var playerChasing = SetupPlayerChasing();
+            var meleeAttack = SetupMeleeAttack();
+            var rangeAttack = SetupRangeAttack();
 
             var distanceForwardAttackSelector = new Selector(ref _dataContext, new List<Node>()
             {
@@ -76,24 +70,58 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             var root = new Selector(ref _dataContext, new List<Node>
             {
-                distanceMoreSelector,
-                distanceRangeAttackSelector, 
+                meleeAttack,
+                rangeAttack, 
                 distanceForwardAttackSelector, 
                 distanceMeleeAttackSelector,
             });
-
-            _debugNodes.Add(new DebugNode(root, nameof(root)));
-
-            _debugNodes.Add(new DebugNode(distanceMoreSelector, nameof(distanceMoreSelector)));
-            _debugNodes.Add(new DebugNode(goToTarget, nameof(goToTarget)));
-
-            _debugNodes.Add(new DebugNode(distanceRangeAttackSelector, nameof(distanceRangeAttackSelector)));
-            
-            _debugNodes.Add(new DebugNode(distanceForwardAttackSelector, nameof(distanceForwardAttackSelector)));
-            
-            _debugNodes.Add(new DebugNode(distanceMeleeAttackSelector, nameof(distanceMeleeAttackSelector)));
-
             return root;
+        }
+
+        private Node SetupPlayerChasing()
+        {
+            var checkEnemyOutRange = new CheckEnemyOutRange(ref _dataContext, _rangeAttackDistance);
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+
+            var movementSequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                checkEnemyOutRange,
+                goToTarget,
+            });
+
+            return movementSequence;
+        }
+
+        private Node SetupMeleeAttack()
+        {
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _meleeAttack);
+            var meleeAttack = new MeleeAttack(ref _dataContext);
+
+            var meleeAttackSequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                goToTarget,
+                checkEnemyInRange,
+                meleeAttack,
+            });
+
+            return meleeAttackSequence;
+        }
+
+        private Node SetupRangeAttack()
+        {
+            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, _rangeAttackDistance);
+            var rangeAttack = new ParticlesAttack(ref _dataContext, _rangeAttack);
+
+            var rangeAttackSequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                goToTarget,
+                checkEnemyInRange,
+                rangeAttack,
+            });
+
+            return rangeAttackSequence;
         }
     }
 }

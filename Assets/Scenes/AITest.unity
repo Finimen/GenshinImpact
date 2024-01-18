@@ -1585,7 +1585,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _speed: 2
-  _attackRange: 10
+  _forwardAttack: {fileID: 185995538}
+  _rangeAttack: {fileID: 2036554660}
+  _forwardAttackDistance: 5
+  _rangeAttackDistance: 12.5
+  _meleeAttack: 5
   _debugNodes: []
 --- !u!1 &753714724
 GameObject:

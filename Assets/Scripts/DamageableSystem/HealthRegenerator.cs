@@ -46,7 +46,7 @@ namespace Assets.Scripts.DamageableSystem
                 yield return null;
             }
 
-            OnRegenerationCompleted.Invoke();
+            OnRegenerationCompleted?.Invoke();
         }
     }
 }

@@ -6,12 +6,12 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class CheckEnemyInRange : Node
     {
-        private float _attackRange = 10;
+        private float _range = 10;
 
         public CheckEnemyInRange(ref Dictionary<string, object> dataContext,
-            float attackRange) : base(ref dataContext)
+            float range) : base(ref dataContext)
         {
-            _attackRange = attackRange;
+            _range = range;
         }
 
         public override NodeState Evaluate()
@@ -19,7 +19,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             var target = ((DamageableObject)GetData("Player")).transform;
             var transform = (Transform)GetData("Transform");
 
-            if (Vector3.Distance(transform.position, target.position) <= _attackRange)
+            if (Vector3.Distance(transform.position, target.position) <= _range)
             {
                 _state = NodeState.Success;
                 return _state;
