@@ -15,18 +15,18 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected override Node SetupTree()
         {
-            var taskPatrol = new TaskPatrol(transform, _waypoints, _speed);
+            var taskPatrol = new TaskPatrol(ref _dataContext, transform, _waypoints, _speed);
 
-            var checkEnemyInRange = new CheckEnemyInRange(transform, _attackRange);
-            var taskGoToTarget = new TaskGoToTarget(transform, _speed);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, transform, _attackRange);
+            var taskGoToTarget = new TaskGoToTarget(ref _dataContext, transform, _speed);
 
-            var sequence = new Sequence(new List<Node>
+            var sequence = new Sequence(ref _dataContext, new List<Node>
                 {
                     checkEnemyInRange,
                     taskGoToTarget,
                 });
 
-            var root = new Selector(new List<Node>
+            var root = new Selector(ref _dataContext, new List<Node>
             {
                 sequence,
                 taskPatrol,

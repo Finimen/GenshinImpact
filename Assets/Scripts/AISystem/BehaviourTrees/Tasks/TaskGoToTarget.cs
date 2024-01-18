@@ -1,4 +1,6 @@
+using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UnitSystem;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
@@ -10,7 +12,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         private float _minDistance = .1f;
         private float _speed;
 
-        public TaskGoToTarget(Transform transform, float speed = .5f)
+        public TaskGoToTarget(ref Dictionary<string, object> dataContext, 
+            Transform transform, float speed = .5f) : base(ref dataContext)
         {
             _transform = transform;
             _speed = speed;
@@ -20,7 +23,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             Debug.Log(nameof(TaskGoToTarget));
 
-            var target = (Transform)GetData("target");
+            var target = ((DamageableObject)GetData("Player")).transform;
 
             if(target == null)
             {

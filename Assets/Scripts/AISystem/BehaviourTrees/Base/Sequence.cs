@@ -5,7 +5,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class Sequence : Node
     {
-        public Sequence(List<Node> children) : base(children) 
+        public Sequence(ref Dictionary<string, object> dataContext, List<Node> children) 
+            : base(children, ref dataContext) 
         {
         
         }

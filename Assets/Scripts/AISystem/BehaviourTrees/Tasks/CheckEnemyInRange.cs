@@ -1,4 +1,6 @@
+using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UnitSystem;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
@@ -9,7 +11,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private float _attackRange = 10;
 
-        public CheckEnemyInRange(Transform transform, float attackRange)
+        public CheckEnemyInRange(ref Dictionary<string, object> dataContext,
+            Transform transform, float attackRange) : base(ref dataContext)
         {
             _transform = transform;
             _attackRange = attackRange;
@@ -19,14 +22,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             Debug.Log(nameof(CheckEnemyInRange));
 
-            var target = (Transform)GetData("target");
-
-            if(target == null)
-            {
-                target = MonoBehaviour.FindObjectOfType<PlayerUnit>().transform;
-                Debug.Log("dataSetted");
-                SetData("target", target);
-            }
+            var target = ((DamageableObject)GetData("Player")).transform;
 
             if (Vector3.Distance(_transform.position, target.position) <= _attackRange)
             {

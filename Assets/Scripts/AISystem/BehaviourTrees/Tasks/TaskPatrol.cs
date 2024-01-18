@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
@@ -18,7 +19,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         private bool _waiting = false;
 
-        public TaskPatrol(Transform transform, Transform[] waypoints, float speed = .5f) 
+        public TaskPatrol(ref Dictionary<string, object> dataContext,
+            Transform transform, Transform[] waypoints, float speed = .5f) : base(ref dataContext)
         {
             _transform = transform;
             _waypoints = waypoints;

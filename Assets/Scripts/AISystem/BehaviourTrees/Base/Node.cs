@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees 
 {
@@ -17,21 +18,25 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected NodeState _state;
 
-        private Dictionary<string, object> _dataContext = new Dictionary<string, object>();
+        private Dictionary<string, object> _dataContext;
 
         public NodeState State => _state;
 
-        public Node() 
+        public Node(ref Dictionary<string, object> dataContext)
         {
             Parent = null;
+
+            _dataContext = dataContext;
         }
 
-        public Node(List<Node> children)
+        public Node(List<Node> children, ref Dictionary<string, object> dataContext)
         {
             foreach (var child in children)
             {
                 Attach(child);
             }
+
+            _dataContext = dataContext;
         }
 
         public virtual NodeState Evaluate()
@@ -45,11 +50,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             _children.Add(node);
         }
 
-        public void SetData(string key, object value)
-        {
-            _dataContext[key] = value;
-        }
-
         public object GetData(string key)
         {
             object data = null;
@@ -59,21 +59,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
                 return data;
             }
 
-            var node = Parent;
-
-            while(node != null)
-            {
-                data = node.GetData(key);
-
-                if(data != null)
-                {
-                    return data;
-                }
-
-                node = node.Parent;
-            }
-
-            return null;
+            throw new System.InvalidOperationException($"KEY NOT FOUND {key}");
         }
 
         public bool ClearData(string key)
@@ -85,18 +71,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
                 _dataContext.Remove(key);
 
                 return true;
-            }
-
-            var node = Parent;
-
-            while (node != null)
-            {
-                if (node.ClearData(key))
-                {
-                    return true;
-                }
-
-                node = node.Parent;
             }
 
             return false;

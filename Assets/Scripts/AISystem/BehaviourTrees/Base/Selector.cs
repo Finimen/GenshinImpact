@@ -5,7 +5,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class Selector : Node
     {
-        public Selector(List<Node> children) : base(children)
+        public Selector(ref Dictionary<string, object> dataContext, List<Node> children) 
+            : base(children, ref dataContext)
         {
 
         }

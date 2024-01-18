@@ -1,12 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
+    [DisallowMultipleComponent]
     public abstract class Tree : MonoBehaviour
     {
-        private Node _root = null;
+        protected Node _root = null;
 
-        protected void Start ()
+        protected Dictionary<string, object> _dataContext = new Dictionary<string, object>();
+
+        protected virtual void Start()
         {
             _root = SetupTree();
         }
@@ -17,6 +21,11 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             {
                 _root.Evaluate();
             }
+        }
+
+        protected void SetData(string key, object value)
+        {
+            _dataContext.Add(key, value);
         }
 
         protected abstract Node SetupTree();
