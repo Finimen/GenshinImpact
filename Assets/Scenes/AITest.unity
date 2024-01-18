@@ -529,7 +529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _reloadTime: 5
   _handler: {fileID: 578855462}
-  _attackTime: 0.5
+  _attackTime: 1.5
   _spawnPoint: {fileID: 79538274}
   _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
@@ -1239,6 +1239,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7613948953671733131, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d7b8c5da9fb744c4690e48d2886a99e3, type: 2}
     - target: {fileID: 8838168843066503508, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
         type: 3}
       propertyPath: m_Name
@@ -1265,6 +1270,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 578855467}
+    - targetCorrespondingSourceObject: {fileID: 8838168843066503508, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 578855468}
   m_SourcePrefab: {fileID: 100100000, guid: ac67bb89a4fd1154b8d6aaffe8e40983, type: 3}
 --- !u!4 &487987885 stripped
 Transform:
@@ -1626,9 +1635,9 @@ MonoBehaviour:
   _speed: 2
   _forwardAttack: {fileID: 185995538}
   _rangeAttack: {fileID: 2036554660}
-  _forwardAttackDistance: 5
+  _forwardAttackDistance: 5.5
   _rangeAttackDistance: 12.5
-  _meleeAttack: 5
+  _meleeAttack: 2.5
   _debugNodes: []
 --- !u!114 &578855467
 MonoBehaviour:
@@ -1644,6 +1653,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _mover: {fileID: 0}
   _agent: {fileID: 578855464}
+--- !u!114 &578855468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578855446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c39b3697d8a3f44cb53d4e890aed089, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _idleName: Idle
+  _walkName: Walk
+  _runName: Run
+  _attackName: Attack
+  _gettingName: Getting
+  _deathName: Death
+  _walkSpeed: 0.001
+  _runSpeed: 100
 --- !u!1 &753714724
 GameObject:
   m_ObjectHideFlags: 0
@@ -5131,7 +5160,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _reloadTime: 10
   _handler: {fileID: 578855462}
-  _attackTime: 0.5
+  _attackTime: 3.5
   _spawnPoint: {fileID: 374674029}
   _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}

@@ -44,6 +44,9 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, _rangeAttackDistance);
+
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, _forwardAttackDistance);
         }
 
         private void SetupContext()
@@ -64,8 +67,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             var root = new Selector(ref _dataContext, new List<Node>
             {
                 meleeAttack,
-                rangeAttack,
                 forwardAttack,
+                rangeAttack,
             });
             return root;
         }

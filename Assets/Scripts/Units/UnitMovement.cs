@@ -35,7 +35,7 @@ namespace Assets.Scripts.UnitSystem
 
             if(_agent != null)
             {
-                _agent.enabled = true;
+                _agent.isStopped = false;
             }
         }
 
@@ -48,7 +48,7 @@ namespace Assets.Scripts.UnitSystem
 
             if (_agent != null)
             {
-                _agent.enabled = false;
+                _agent.isStopped = true;
             }
         }
     }

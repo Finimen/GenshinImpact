@@ -15,8 +15,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
         {
             var target = ((DamageableObject)GetData("Player")).transform;
 
-            Debug.Log("Rin");
-            
             _state = NodeState.Running;
             return _state;
         }
