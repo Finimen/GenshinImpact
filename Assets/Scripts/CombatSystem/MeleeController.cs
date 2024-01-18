@@ -7,15 +7,22 @@ namespace Assets.Scripts.CombatSystem
     {
         [SerializeField] private DamageZone _damageZone;
 
+        private Coroutine _coroutine;
+
         protected override void CreateAttack()
         {
-            _damageZone.DamageEnabled = true;
+            if(_coroutine != null)
+            {
+                StopCoroutine(_coroutine);
+            }
 
-            StartCoroutine(DisableZone());
+            _coroutine = StartCoroutine(DisableZone());
         }
 
         private IEnumerator DisableZone()
         {
+            _damageZone.DamageEnabled = true;
+
             yield return new WaitForSeconds(_reloadTime);
 
             _damageZone.DamageEnabled = false;

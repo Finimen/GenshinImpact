@@ -5,7 +5,7 @@ namespace Assets.Scripts.CombatSystem
 {
     public class DamageZone : MonoBehaviour
     {
-        [SerializeField] private int _damage = 15;
+        [SerializeField] private int _damage = 50;
 
         [field:SerializeField] public bool DamageEnabled { get; set; } = true;
 
