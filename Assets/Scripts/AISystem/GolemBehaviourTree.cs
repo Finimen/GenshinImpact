@@ -59,7 +59,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             var meleeAttack = SetupMeleeAttack();
             var rangeAttack = SetupRangeAttack();
-            
             var forwardAttack = SetupForwardAttack();
 
             var root = new Selector(ref _dataContext, new List<Node>
@@ -69,20 +68,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
                 rangeAttack,
             });
             return root;
-        }
-
-        private Node SetupPlayerChasing()
-        {
-            var checkEnemyOutRange = new CheckEnemyOutRange(ref _dataContext, _rangeAttackDistance);
-            var goToTarget = new TaskGoToTargetAgent(ref _dataContext, _agent);
-
-            var movementSequence = new Sequence(ref _dataContext, new List<Node>()
-            {
-                checkEnemyOutRange,
-                goToTarget,
-            });
-
-            return movementSequence;
         }
 
         private Node SetupMeleeAttack()
