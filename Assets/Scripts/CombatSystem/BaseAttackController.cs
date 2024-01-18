@@ -34,7 +34,7 @@ namespace Assets.Scripts.CombatSystem
                 throw new System.InvalidOperationException();
             }
 
-            _handler.StartAttack(_reloadTime, _attackState);
+            _handler.StartAttack(_attackTime, _attackState);
 
             CreateAttack();
         }
