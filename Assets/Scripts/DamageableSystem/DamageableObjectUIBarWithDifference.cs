@@ -4,9 +4,11 @@ using UnityEngine.UI;
 
 namespace Assets.Scripts.DamageableSystem
 {
-    [RequireComponent(typeof(DamageableObject))]
     public class DamageableObjectUIBarWithDifference : MonoBehaviour
     {
+        [SerializeField] private DamageableObject _damageableObject;
+
+        [Space(25)]
         [SerializeField] private bool _dontHide;
         [SerializeField] private float _duration = .25f;
         [SerializeField] private float _differenceShowedTime = .5f;
@@ -24,8 +26,6 @@ namespace Assets.Scripts.DamageableSystem
         private Tween _tweenAmount;
         private Tween _tweenDifference;
 
-        private DamageableObject _damageableObject;
-
         private float _maxHealth;
 
         private void Reset()
@@ -36,9 +36,8 @@ namespace Assets.Scripts.DamageableSystem
 
         private void OnEnable()
         {
-            _damageableObject = GetComponent<DamageableObject>();
-
             _damageableObject.OnHealthChanged += UpdateIU;
+
             _maxHealth = _damageableObject.Health;
             UpdateIU(_damageableObject.MaxHealth);
         }

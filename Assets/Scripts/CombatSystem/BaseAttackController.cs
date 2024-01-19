@@ -16,6 +16,7 @@ namespace Assets.Scripts.CombatSystem
 
         [Space(25)]
         [SerializeField] protected float _attackTime = .5f;
+        [SerializeField] protected AttackState _attackState = AttackState.Default;
 
         [Inject] protected DiContainer _container;
         [Inject] protected SceneParentsSettings _parentsSettings;
@@ -32,6 +33,8 @@ namespace Assets.Scripts.CombatSystem
             {
                 throw new System.InvalidOperationException();
             }
+
+            _handler.StartAttack(_attackTime, _attackState);
 
             CreateAttack();
         }

@@ -49,11 +49,11 @@ namespace Assets.Scripts.CombatSystem
                 return;
             }
 
-            if (other.GetComponent<DamageableObject>() != null)
+            if (other.GetComponentInParent<DamageableObject>() != null)
             {
                 var damage = (int)(_damage * _getDamageMultiplier);
 
-                var enemy = other.GetComponent<DamageableObject>();
+                var enemy = other.GetComponentInParent<DamageableObject>();
                 enemy.GetDamage(damage, false);
 
                 SpawnDamageText(damage, enemy);

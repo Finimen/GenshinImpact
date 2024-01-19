@@ -6,12 +6,12 @@ namespace Assets.Scripts.ZenjectInstallers
 {
     public class CombatRaycastSettingsInstaller : MonoInstaller
     {
-        [SerializeField] private CombatRaycastSettings _main;
+        [SerializeField] private RaycastSettings _main;
 
         public override void InstallBindings()
         {
             Container
-                .Bind<CombatRaycastSettings>()
+                .Bind<RaycastSettings>()
                 .FromInstance(_main)
                 .AsSingle()
                 .NonLazy();

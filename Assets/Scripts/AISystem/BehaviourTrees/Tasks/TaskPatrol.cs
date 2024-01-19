@@ -1,42 +1,38 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+using Assets.Scripts.AISystem.WaypointSystem;
 
-namespace Assets.Scripts.AISystem.BehaviourTrees
+namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 {
     public class TaskPatrol : Node
     {
-        private Transform _transform;
-        private Transform[] _waypoints;
+        private Waypoint[] _waypoints;
 
         private int _currentWaypoint;
 
-        private float _minDistance = 1;
+        private float _minDistance = 2.5f;
 
         private float _waitTime = 1;
         private float _waitCounter;
 
-        private float _speed = .5f;
-
         private bool _waiting = false;
 
-        public TaskPatrol(ref Dictionary<string, object> dataContext,
-            Transform transform, Transform[] waypoints, float speed = .5f) : base(ref dataContext)
+        public TaskPatrol(ref Dictionary<string, object> dataContext, Waypoint[] waypoints) : base(ref dataContext)
         {
-            _transform = transform;
             _waypoints = waypoints;
-
-            _speed = speed;
         }
 
         public override NodeState Evaluate()
         {
-            Debug.Log(nameof(TaskPatrol));
+            var agent = (NavMeshAgent)GetData("NavMeshAgent");
+            var transform = (Transform)GetData("Transform");
 
             if (_waiting)
             {
                 _waitCounter += Time.deltaTime;
 
-                if(_waitCounter < _waitTime)
+                if (_waitCounter < _waitTime)
                 {
                     return _state;
                 }
@@ -46,18 +42,17 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             var waypoint = _waypoints[_currentWaypoint];
 
-            if(Vector3.Distance(_transform.position, waypoint.position) < _minDistance)
+            if (Vector3.Distance(transform.position, waypoint.transform.position) < _minDistance)
             {
                 _waiting = true;
-                
+
                 _waitCounter = 0;
 
                 _currentWaypoint = (_currentWaypoint + 1) % _waypoints.Length;
             }
             else
             {
-                _transform.position = Vector3.MoveTowards(_transform.position, waypoint.position, _speed * Time.deltaTime);
-                _transform.LookAt(waypoint.position);
+                agent.SetDestination(waypoint.transform.position);
             }
 
             _state = NodeState.Running;

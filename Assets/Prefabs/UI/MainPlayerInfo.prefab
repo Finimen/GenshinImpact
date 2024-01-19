@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 6220064689445864573}
   - component: {fileID: 7296289063621873755}
   - component: {fileID: 3599590371115845361}
+  - component: {fileID: 723680697665165998}
+  - component: {fileID: 2501562331338917415}
   m_Layer: 5
   m_Name: MainPlayerInfo
   m_TagString: Untagged
@@ -133,6 +135,39 @@ MonoBehaviour:
   _offset: {x: 0, y: 1, z: -0.5}
   _moveSpeed: 5
   _rotateSpeed: 1
+--- !u!114 &723680697665165998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349216986818031365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e33ddd9046f6a42881998363997802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageableObject: {fileID: 0}
+  _dontHide: 1
+  _duration: 0.25
+  _amount: {fileID: 8250354568889772209}
+  _background: {fileID: 1115352395019682252}
+  _maxHealthColor: {r: 0, g: 0.78431374, b: 0.7058824, a: 1}
+  _minHealthColor: {r: 1, g: 0.39846793, b: 0.3915094, a: 1}
+--- !u!114 &2501562331338917415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349216986818031365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249607064e8e8c74a9ebd2fabd1f4f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _handler: {fileID: 0}
+  _amount: {fileID: 628862353021749622}
 --- !u!1 &1688508425905565385
 GameObject:
   m_ObjectHideFlags: 0

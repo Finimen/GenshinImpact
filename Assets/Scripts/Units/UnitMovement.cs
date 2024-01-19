@@ -5,6 +5,7 @@ using UnityEngine.AI;
 namespace Assets.Scripts.UnitSystem
 {
     [RequireComponent(typeof(Unit))]
+    [DisallowMultipleComponent]
     public class UnitMovement : MonoBehaviour
     {
         [SerializeField] private CharacterMover _mover;
@@ -35,7 +36,7 @@ namespace Assets.Scripts.UnitSystem
 
             if(_agent != null)
             {
-                _agent.enabled = true;
+                _agent.isStopped = false;
             }
         }
 
@@ -48,7 +49,7 @@ namespace Assets.Scripts.UnitSystem
 
             if (_agent != null)
             {
-                _agent.enabled = false;
+                _agent.isStopped = true;
             }
         }
     }

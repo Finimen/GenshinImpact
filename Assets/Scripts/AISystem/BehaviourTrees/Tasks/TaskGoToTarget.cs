@@ -1,33 +1,35 @@
 using Assets.Scripts.DamageableSystem;
-using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class TaskGoToTarget : Node
     {
-        private Transform _transform;
-
         private float _minDistance = .1f;
-        private float _speed;
 
-        public TaskGoToTarget(ref Dictionary<string, object> dataContext, 
-            Transform transform, float speed = .5f) : base(ref dataContext)
+        public TaskGoToTarget(ref Dictionary<string, object> dataContext,
+              float minDistance = .1f) : base(ref dataContext)
         {
-            _transform = transform;
-            _speed = speed;
+            _minDistance = minDistance;
         }
 
         public override NodeState Evaluate()
         {
             var target = ((DamageableObject)GetData("Player")).transform;
+            
+            var transform = (Transform)GetData("Transform");
+            var agent = (NavMeshAgent)GetData("NavMeshAgent");
 
-            if (Vector3.Distance(_transform.position, target.position) > _minDistance)
+            if (Vector3.Distance(transform.position, target.position) > _minDistance)
             {
-                _transform.position = Vector3.MoveTowards(_transform.position, target.position + Vector3.up,
-                    _speed * Time.deltaTime);
-                _transform.LookAt(target.position);
+                agent.SetDestination(target.position);
+            }
+            else
+            {
+                _state = NodeState.Success;
+                return _state;
             }
 
             _state = NodeState.Running;
