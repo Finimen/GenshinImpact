@@ -228,6 +228,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5257836}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &397913420 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7295850920498129966, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
+    type: 3}
+  m_PrefabInstance: {fileID: 2086959801}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569d2b6bce57fa4f8daaee5c1e87652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &398426204
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,6 +716,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Golem
       objectReference: {fileID: 0}
+    - target: {fileID: 8838168843066503508, guid: ac67bb89a4fd1154b8d6aaffe8e40983,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -830,6 +847,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FreeLich
+      objectReference: {fileID: 0}
+    - target: {fileID: 2147381042691201814, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2530756671184250776, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
         type: 3}
@@ -1268,6 +1290,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1052269598}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1085553451 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2227042531708199840, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
+    type: 3}
+  m_PrefabInstance: {fileID: 2086959801}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6df1fd2b569c85c47afe2dac9fb23c74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1092747148
 GameObject:
   m_ObjectHideFlags: 0
@@ -1744,6 +1778,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Grunt
+      objectReference: {fileID: 0}
+    - target: {fileID: 3861950993022021678, guid: a11e619f818e93e408d330b69428732c,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3986066852128388950, guid: a11e619f818e93e408d330b69428732c,
         type: 3}
@@ -3775,7 +3814,7 @@ PrefabInstance:
     - target: {fileID: 2147381042691201814, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
         type: 3}
       propertyPath: m_Name
-      value: FreeLich (1)
+      value: FreeLichPatrol
       objectReference: {fileID: 0}
     - target: {fileID: 2530756671184250776, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
         type: 3}
@@ -3829,12 +3868,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6125051443572121589, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5, type: 3}
+    - {fileID: 8735110129325085477, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2147381042691201814, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
         type: 3}
-      insertIndex: -1
+      insertIndex: 7
       addedObject: {fileID: 2086959804}
   m_SourcePrefab: {fileID: 100100000, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5, type: 3}
 --- !u!4 &2086959802 stripped
@@ -3862,12 +3902,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _detectDistance: 25
+  _randomness: 0.5
+  _attacks: []
+  _attacksWithTarget:
+  - AttackController: {fileID: 397913420}
+    AttackDistance: 12.5
+  - AttackController: {fileID: 1085553451}
+    AttackDistance: 17.5
   _waypoints:
   - {fileID: 398426206}
   - {fileID: 1259101260}
   - {fileID: 635300823}
   - {fileID: 1948091916}
-  _attacks: []
 --- !u!1 &1241662281700897252 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1241662281190827583, guid: 7269ff9d7c8cfbe4cb8991a2dccb68f6,

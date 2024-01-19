@@ -10,14 +10,16 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     public class DefaultBehaviourTree : Tree
     {
-        [SerializeField] private float _detectDistance = 25;
+        [SerializeField] protected float _detectDistance = 25;
+        [SerializeField] protected float _randomness = 1;
 
         [Space(25)]
-        [SerializeField] private AttackSettings[] _attacks = new AttackSettings[0];
+        [SerializeField] protected AttackSettings[] _attacks = new AttackSettings[0];
+        [SerializeField] protected AttackWithTargetSettings[] _attacksWithTarget = new AttackWithTargetSettings[0];
 
-        [Inject] private PlayerUnit _player;
+        [Inject] protected PlayerUnit _player;
 
-        private NavMeshAgent _agent;
+        protected NavMeshAgent _agent;
 
         protected override void Start()
         {
@@ -31,18 +33,25 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;
-            
-            foreach(var attack in  _attacks)
+
+            foreach (var attack in _attacks)
+            {
+                Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
+            }
+
+            Gizmos.color = Color.yellow;
+
+            foreach (var attack in _attacksWithTarget)
             {
                 Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
             }
 
             Gizmos.color = Color.blue;
-         
+
             Gizmos.DrawWireSphere(transform.position, _detectDistance);
         }
 
-        private void SetupContext()
+        protected virtual void SetupContext()
         {
             SetData("Player", _player);
             SetData("Transform", transform);
@@ -53,7 +62,12 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         {
             var attackNodes = new List<Node>();
 
-            foreach(var attack in _attacks)
+            foreach (var attack in _attacksWithTarget)
+            {
+                attackNodes.Add(SetupAttackWithTargets(attack.AttackController, attack.AttackDistance));
+            }
+
+            foreach (var attack in _attacks)
             {
                 attackNodes.Add(SetupAttack(attack.AttackController, attack.AttackDistance));
             }
@@ -61,7 +75,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             var attackSelector = new Selector(ref _dataContext, attackNodes);
 
             var root = new Sequence(ref _dataContext, new List<Node>()
-            { 
+            {
                 new CheckEnemyInRange(ref _dataContext, _detectDistance),
                 attackSelector
             });
@@ -69,11 +83,27 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             return root;
         }
 
-        private Node SetupAttack(BaseAttackController attackController, float attackDistance)
+        protected Node SetupAttack(BaseAttackController attackController, float attackDistance)
         {
             var goToTarget = new TaskGoToTarget(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackController(ref _dataContext, attackController);
+
+            var attackSequence = new Sequence(ref _dataContext, new List<Node>()
+            {
+                goToTarget,
+                checkEnemyInRange,
+                attack,
+            });
+
+            return attackSequence;
+        }
+
+        protected Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance)
+        {
+            var goToTarget = new TaskGoToTarget(ref _dataContext);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
+            var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
             {
