@@ -1,12 +1,13 @@
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.Units;
 using System;
 using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
 {
-    public class Unit : DamageableObject
+    public class Unit : DamageableObject, IStaminaHandler
     {
         public event Action OnAttackStarted;
         public event Action OnAttackCompleted;
@@ -38,7 +39,7 @@ namespace Assets.Scripts.UnitSystem
             MaxStamina = Stamina;
         }
 
-        protected virtual void Update()
+        private void FixedUpdate()
         {
             MovingSpeed = (transform.position - _lastPosition).magnitude;
 
@@ -97,6 +98,13 @@ namespace Assets.Scripts.UnitSystem
 
             OnStaminaIncreased?.Invoke(_stamina);
             OnStaminaChanged?.Invoke(_stamina);
+        }
+
+        public void IncreaseMaxStamina(float amount)
+        {
+            MaxStamina += amount;
+
+            IncreaseStamina(amount);
         }
     }
 }

@@ -620,8 +620,10 @@ MonoBehaviour:
   _attacksWithTarget:
   - AttackController: {fileID: 7295850920498129966}
     AttackDistance: 12.5
+    UpOffset: 1
   - AttackController: {fileID: 2227042531708199840}
     AttackDistance: 17.5
+    UpOffset: 0
 --- !u!114 &3252355467979220002
 MonoBehaviour:
   m_ObjectHideFlags: 0

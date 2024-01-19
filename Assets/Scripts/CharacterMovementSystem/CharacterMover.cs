@@ -1,3 +1,4 @@
+using Assets.Scripts.Units;
 using UnityEngine;
 
 namespace Assets.Scripts.CharacterMovementSystem
@@ -13,6 +14,11 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         [Space(25)]
         [SerializeField, Range(.5f, 1)] private float _lateralSpeedMultiplier = .75f;
+        
+        [Space(25)]        
+        [SerializeField] protected float _staminaRunPrice = .01f;
+        
+        private IStaminaHandler _staminaHandler;
 
         private Rigidbody _rigidBody;
 
@@ -23,6 +29,8 @@ namespace Assets.Scripts.CharacterMovementSystem
         private void Start()
         {
             _rigidBody = GetComponent<Rigidbody>();
+
+            _staminaHandler = GetComponent<IStaminaHandler>();
         }
 
         private void OnDisable()
@@ -40,9 +48,11 @@ namespace Assets.Scripts.CharacterMovementSystem
             {
                 currentSpeed *= _lateralSpeedMultiplier;
             }
-            else if (RunningInput)
+            else if (RunningInput  && _staminaHandler.Stamina >= _staminaRunPrice)
             {
                 currentSpeed = _runSpeed;
+
+                _staminaHandler.DecreaseStamina(_staminaRunPrice);
             }
 
             _rigidBody.velocity = transform.TransformDirection(input * currentSpeed);

@@ -487,6 +487,7 @@ MonoBehaviour:
   _attackState: 1
   _damageZones:
   - {fileID: 8459762162096439496}
+  _staminaPrice: 5
 --- !u!1 &2035889909568964118
 GameObject:
   m_ObjectHideFlags: 0
@@ -1398,8 +1399,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _invulnerability: 0
   _onlyHeavyDamage: 0
-  _health: 1500
+  _health: 2500
   _stamina: 100
+  _infinityStamina: 0
 --- !u!114 &3516984587726220559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1447,6 +1449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _detectDistance: 25
+  _randomness: 1
   _attacks:
   - AttackController: {fileID: 853237104021339977}
     AttackDistance: 3.75
@@ -1454,6 +1457,7 @@ MonoBehaviour:
     AttackDistance: 6.25
   - AttackController: {fileID: 2006138540372651350}
     AttackDistance: 12.5
+  _attacksWithTarget: []
 --- !u!114 &122022390622157150
 MonoBehaviour:
   m_ObjectHideFlags: 0

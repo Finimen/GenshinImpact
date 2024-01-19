@@ -10,8 +10,6 @@ namespace Assets.Scripts.DamageableSystem
 
         public virtual event Action OnDestroyed;
 
-        public event Action OnMedicBagUsed;
-
         [SerializeField] private bool _invulnerability;
         [SerializeField] private bool _onlyHeavyDamage;
 
@@ -54,11 +52,6 @@ namespace Assets.Scripts.DamageableSystem
             _health += amount;
 
             OnHealthChanged?.Invoke(_health);
-
-            if(amount > 25)
-            {
-                OnMedicBagUsed?.Invoke();
-            }
         }
 
         protected virtual void DestroyObject()
@@ -69,6 +62,13 @@ namespace Assets.Scripts.DamageableSystem
         public void SetInvulnerability(bool value)
         {
             _invulnerability = value;
+        }
+
+        public void IncreaseMaxHealth(float amount)
+        {
+            _maxHealth += amount;
+
+            Regenerate(amount);
         }
 
         protected virtual void Awake()
