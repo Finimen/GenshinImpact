@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49021ae7ddee2bd4e81fd75a3bf32442, type: 3}
   m_Name: Level1StaminaUpgrade
   m_EditorClassIdentifier: 
-  _amount: 25
+  _amount: 12.5

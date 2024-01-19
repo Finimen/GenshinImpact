@@ -4,15 +4,16 @@ using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.ExperienceSystem.Upgrades
 {
     public class UpgradesUI : MonoBehaviour
     {
-        [SerializeField] private PlayerExperienceHandler _handler;
-
         [SerializeField] private UIAnimator _canvas;
         [SerializeField] private TMP_Text _rewards;
+
+        [Inject] private PlayerExperienceHandler _handler;
 
         private void Start()
         {
@@ -21,8 +22,6 @@ namespace Assets.Scripts.ExperienceSystem.Upgrades
 
         private void UpdateUI(List<ExperienceLevel> completedLevels)
         {
-            Debug.Log(completedLevels.Count);
-
             for (int i = 0; i < completedLevels.Count; i++)
             {
                 var result = GetUpgradesText(completedLevels[i]);

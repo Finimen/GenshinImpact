@@ -10,7 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c9de3ab11492a546ad20df403bf8c2e, type: 3}
-  m_Name: Level0
+  m_Name: Level 3
   m_EditorClassIdentifier: 
-  <ExperienceRequirement>k__BackingField: 0
-  <Upgrades>k__BackingField: []
+  <ExperienceRequirement>k__BackingField: 250
+  <Upgrades>k__BackingField:
+  - {fileID: 11400000, guid: e63c59cef2fc2a44bb02983aa9b5609d, type: 2}
+  - {fileID: 11400000, guid: b4158197af1ad8044979444bce7dac44, type: 2}

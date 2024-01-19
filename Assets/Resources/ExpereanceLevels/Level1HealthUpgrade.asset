@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dba7391a9942b3a4b83e7bbce904914c, type: 3}
   m_Name: Level1HealthUpgrade
   m_EditorClassIdentifier: 
-  _amount: 25
+  _amount: 12.5

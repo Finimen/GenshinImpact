@@ -510,7 +510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _delay: 2.5
-  _staminaPerFrame: 5
+  _staminaPerFrame: 7.5
 --- !u!114 &608987129000803769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,9 +557,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9de54a35fa1979b42a58e2214dcabf8a, type: 2}
   - {fileID: 11400000, guid: 81ec2bdacdc95ce49a31027566ea68fa, type: 2}
   - {fileID: 11400000, guid: 13a91dfede8ab7f4aa1edaa34d99ca69, type: 2}
+  - {fileID: 11400000, guid: 17a35e0b2377a2041becec9cb6b7b752, type: 2}
+  - {fileID: 11400000, guid: 1c5789f60baa61643ba6de45a19ad7db, type: 2}
+  - {fileID: 11400000, guid: 5a9919553990a5b498aacf07aba4ce7c, type: 2}
+  - {fileID: 11400000, guid: 0a80d319ed29b3741aea2d263d73b732, type: 2}
+  - {fileID: 11400000, guid: 66e4234346cb0c747b018c9de208b039, type: 2}
+  - {fileID: 11400000, guid: 37708edd240af7647b698ba164462d75, type: 2}
   _currentLevel: 0
   _totalExperience: 0
   _experiencePoints: 0
+  _alreadyCompletedLevels: []
 --- !u!114 &7644098327838041820
 MonoBehaviour:
   m_ObjectHideFlags: 0

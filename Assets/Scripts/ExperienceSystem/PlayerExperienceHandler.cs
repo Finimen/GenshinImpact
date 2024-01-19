@@ -22,7 +22,8 @@ namespace Assets.Scripts.ExperienceSystem
 
         public ExperienceLevel NextLevel => _levels[_currentLevel + 1];
 
-        private List<ExperienceLevel> _completedLevels;
+        private List<ExperienceLevel> _completedLevels = new List<ExperienceLevel>();
+        [SerializeField] private List<ExperienceLevel> _alreadyCompletedLevels = new List<ExperienceLevel>();
 
         public int CurrentLevel => _currentLevel;
         public int TotalExperience => _totalExperience;
@@ -46,7 +47,7 @@ namespace Assets.Scripts.ExperienceSystem
 
         private bool UpdateLevel()
         {
-            _completedLevels = new List<ExperienceLevel>();
+            _completedLevels.Clear();
 
             var last = _currentLevel;
 
@@ -58,10 +59,13 @@ namespace Assets.Scripts.ExperienceSystem
 
                     break;
                 }
+                else if (i > _alreadyCompletedLevels.Count - 1)
+                {
+                    _experiencePoints += _levels[i].ExperiencePoints;
 
-                _experiencePoints += _levels[i].ExperiencePoints;
-
-                _completedLevels.Add(_levels[_currentLevel]);
+                    _completedLevels.Add(_levels[i]);
+                    _alreadyCompletedLevels.Add(_levels[i]);
+                }
             }
 
             return last < _currentLevel;
