@@ -1045,7 +1045,7 @@ MonoBehaviour:
   _randomness: 1
   _attacks:
   - AttackController: {fileID: 1048666070702090047}
-    AttackDistance: 3.5
+    AttackDistance: 3
   _attacksWithTarget: []
 --- !u!114 &3019185695430971309
 MonoBehaviour:

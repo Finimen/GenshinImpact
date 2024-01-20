@@ -19,7 +19,7 @@ namespace Assets.Scripts.Environment
 
         public Vector3 Position => _cursor.position;
 
-        private void Start()
+        private void OnEnable()
         {
             _defaultPosition = new Vector3(Screen.width, Screen.height, 0) / 2;
 
@@ -30,6 +30,11 @@ namespace Assets.Scripts.Environment
             {
                 Disable();
             }
+        }
+
+        private void OnDisable()
+        {
+            Disable();
         }
 
         private void Update()

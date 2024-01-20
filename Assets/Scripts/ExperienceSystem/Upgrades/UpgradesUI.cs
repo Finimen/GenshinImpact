@@ -15,9 +15,14 @@ namespace Assets.Scripts.ExperienceSystem.Upgrades
 
         [Inject] private PlayerExperienceHandler _handler;
 
-        private void Start()
+        private void OnEnable()
         {
             _handler.OnExperienceLevelIncreased += UpdateUI;
+        }
+
+        private void OnDisable()
+        {
+            _handler.OnExperienceLevelIncreased -= UpdateUI;
         }
 
         private void UpdateUI(List<ExperienceLevel> completedLevels)
