@@ -116,6 +116,15 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""ImprovementCanvas"",
+                    ""type"": ""Button"",
+                    ""id"": ""43c7fb6b-ebe5-48bd-8f2b-091cc5404875"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -375,7 +384,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""06868629-a3e6-429d-a82c-93b73bf792e5"",
-                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""path"": ""<Gamepad>/buttonWest"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -426,6 +435,28 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""action"": ""MouseVertical"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""968ba5ec-2372-45b8-81be-0f80a9741ac4"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ImprovementCanvas"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""931e874d-58da-4051-b190-a40a4b1a0382"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ImprovementCanvas"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -472,6 +503,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         m_Gameplay_TimeSwitch = m_Gameplay.FindAction("TimeSwitch", throwIfNotFound: true);
         m_Gameplay_MouseHorizontal = m_Gameplay.FindAction("MouseHorizontal", throwIfNotFound: true);
         m_Gameplay_MouseVertical = m_Gameplay.FindAction("MouseVertical", throwIfNotFound: true);
+        m_Gameplay_ImprovementCanvas = m_Gameplay.FindAction("ImprovementCanvas", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Newaction = m_UI.FindAction("New action", throwIfNotFound: true);
@@ -546,6 +578,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_TimeSwitch;
     private readonly InputAction m_Gameplay_MouseHorizontal;
     private readonly InputAction m_Gameplay_MouseVertical;
+    private readonly InputAction m_Gameplay_ImprovementCanvas;
     public struct GameplayActions
     {
         private @MainInput m_Wrapper;
@@ -560,6 +593,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         public InputAction @TimeSwitch => m_Wrapper.m_Gameplay_TimeSwitch;
         public InputAction @MouseHorizontal => m_Wrapper.m_Gameplay_MouseHorizontal;
         public InputAction @MouseVertical => m_Wrapper.m_Gameplay_MouseVertical;
+        public InputAction @ImprovementCanvas => m_Wrapper.m_Gameplay_ImprovementCanvas;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -599,6 +633,9 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @MouseVertical.started += instance.OnMouseVertical;
             @MouseVertical.performed += instance.OnMouseVertical;
             @MouseVertical.canceled += instance.OnMouseVertical;
+            @ImprovementCanvas.started += instance.OnImprovementCanvas;
+            @ImprovementCanvas.performed += instance.OnImprovementCanvas;
+            @ImprovementCanvas.canceled += instance.OnImprovementCanvas;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -633,6 +670,9 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @MouseVertical.started -= instance.OnMouseVertical;
             @MouseVertical.performed -= instance.OnMouseVertical;
             @MouseVertical.canceled -= instance.OnMouseVertical;
+            @ImprovementCanvas.started -= instance.OnImprovementCanvas;
+            @ImprovementCanvas.performed -= instance.OnImprovementCanvas;
+            @ImprovementCanvas.canceled -= instance.OnImprovementCanvas;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -708,6 +748,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         void OnTimeSwitch(InputAction.CallbackContext context);
         void OnMouseHorizontal(InputAction.CallbackContext context);
         void OnMouseVertical(InputAction.CallbackContext context);
+        void OnImprovementCanvas(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {

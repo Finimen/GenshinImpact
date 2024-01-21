@@ -20,6 +20,7 @@ namespace Assets.Scripts.Environment
         private void OnDisable()
         {
             _timeAction.action.Disable();
+            _timeAction.action.performed -= ChangeTime;
         }
 
         private void ChangeTime(InputAction.CallbackContext context)
