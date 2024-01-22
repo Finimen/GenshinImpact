@@ -19,6 +19,11 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
                 attackNodes.Add(SetupAttack(attack.AttackController, attack.AttackDistance));
             }
 
+            foreach (var attack in _attacksWithTarget)
+            {
+                attackNodes.Add(SetupAttackWithTargets(attack.AttackController, attack.AttackDistance, attack.UpOffset));
+            }
+
             var attackSelector = new Selector(ref _dataContext, attackNodes);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()

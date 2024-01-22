@@ -64,7 +64,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             foreach (var attack in _attacksWithTarget)
             {
-                attackNodes.Add(SetupAttackWithTargets(attack.AttackController, attack.AttackDistance));
+                attackNodes.Add(SetupAttackWithTargets(attack.AttackController, attack.AttackDistance, attack.UpOffset));
             }
 
             foreach (var attack in _attacks)
@@ -99,11 +99,11 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             return attackSequence;
         }
 
-        protected Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance)
+        protected Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance, float upOffset)
         {
             var goToTarget = new TaskGoToTarget(ref _dataContext);
             var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
-            var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness);
+            var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness, upOffset);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
             {

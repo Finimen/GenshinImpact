@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
+    [RequireComponent(typeof(NavMeshAgent))]
     public abstract class Tree : MonoBehaviour
     {
         protected Node _root = null;

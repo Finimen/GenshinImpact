@@ -52,7 +52,7 @@ MonoBehaviour:
   _randomOffset: 3
   _template: {fileID: 1097290499622054840, guid: 9fb6400eb19ead942b4bcbf2714add62,
     type: 3}
-  _maxSpawnOffset: {x: 3, y: 1.5, z: 3}
+  _maxSpawnOffset: {x: 3, y: 1.25, z: 3}
   _fadeInTime: 4
   _fadeInBalls: 5
   _delay: 1.5

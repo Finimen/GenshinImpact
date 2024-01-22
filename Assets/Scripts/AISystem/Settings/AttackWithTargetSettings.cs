@@ -8,5 +8,6 @@ namespace Assets.Scripts.AISystem
     {
         public BaseAttackControllerWithTarget AttackController;
         public float AttackDistance;
+        public float UpOffset;
     }
 }

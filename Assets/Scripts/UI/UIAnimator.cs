@@ -13,6 +13,8 @@ namespace Assets.Scripts.UI
 
         private Tween _last;
 
+        public float Duration => _duration;
+
         public void SetActive(bool active)
         {
             _active = active;

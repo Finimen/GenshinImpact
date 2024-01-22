@@ -10,12 +10,15 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
         private BaseAttackControllerWithTarget _attackController;
 
         private float _randomness;
+        protected float _upOffset;
 
         public AttackWithBaseAttackControllerWithTarget(ref Dictionary<string, object> dataContext,
-            BaseAttackControllerWithTarget attackController, float randomness = 1f) : base(ref dataContext)
+            BaseAttackControllerWithTarget attackController, float randomness = 1f, float upOffset = 1) : base(ref dataContext)
         {
             _attackController = attackController;
+
             _randomness = randomness;
+            _upOffset = upOffset;
         }
 
         public override NodeState Evaluate()
@@ -27,7 +30,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
             {
                 transform.LookAt(target.position);
 
-                var targetPoint = target.position + new Vector3(Random.Range(-_randomness, _randomness), 
+                var targetPoint = target.position + Vector3.up * _upOffset + new Vector3(Random.Range(-_randomness, _randomness), 
                     Random.Range(-_randomness, _randomness) / 2, Random.Range(-_randomness, _randomness));
 
                 _attackController.SetTargetPoint(targetPoint);

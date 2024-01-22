@@ -9,9 +9,14 @@ namespace Assets.Scripts.UnitSystem
 
         [SerializeField] private Image _amount;
 
-        private void Start()
+        private void OnEnable()
         {
             _handler.OnStaminaChanged += UpdateBar;
+        }
+
+        private void OnDisable()
+        {
+            _handler.OnStaminaChanged -= UpdateBar;
         }
 
         private void UpdateBar(float amount)
