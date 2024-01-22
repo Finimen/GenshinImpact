@@ -6,18 +6,24 @@ namespace Assets.Scripts.UI
     [RequireComponent(typeof(Button))]
     public class ImprovementNode : MonoBehaviour
     {
-        [SerializeField] private UIAnimator _template;
+        [SerializeField] private Transform _parent;
 
         [SerializeField] private Vector3 _spawnOffset;
+
+        private ImprovementPanel _panel;
 
         private void Start()
         {
             GetComponent<Button>().onClick.AddListener(SpawnImprovementCanvas);
+
+            _panel = FindObjectOfType<ImprovementPanel>(true);
         }
 
         private void SpawnImprovementCanvas()
         {
-            Instantiate(_template, transform.position + _spawnOffset, Quaternion.identity, transform);
+            _panel.transform.parent = _parent;
+            _panel.transform.SetAsLastSibling();
+            _panel.SetActive(true);
         }
     }
 }

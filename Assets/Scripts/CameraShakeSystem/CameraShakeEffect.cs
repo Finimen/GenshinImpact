@@ -13,7 +13,7 @@ namespace Assets.Scripts.CameraSystem
         [Space(25)]
         [SerializeField] private float _dependByDistance = 0;
 
-        private void OnEnable()
+        private void Start()
         {
             var distance = Vector3.Distance(transform.position, CameraShaker.Instance.transform.position);
 

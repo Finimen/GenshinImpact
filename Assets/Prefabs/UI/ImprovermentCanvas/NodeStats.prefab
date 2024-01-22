@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 3325696979034846054}
   - component: {fileID: 3289581175432780495}
   - component: {fileID: 8842028246964916452}
-  - component: {fileID: -32181802805296537}
+  - component: {fileID: 6998333674164567915}
   m_Layer: 0
   m_Name: NodeStats
   m_TagString: Untagged
@@ -203,7 +203,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 5
---- !u!114 &-32181802805296537
+--- !u!114 &6998333674164567915
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -212,7 +212,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 811757333796919999}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b21b17578b3128449b6f72df23486d51, type: 3}
+  m_Script: {fileID: 11500000, guid: e1af2704d2407cd4b8016aa46bbda6ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _duration: 0.5
@@ -1217,4 +1217,16 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3562849803551632369}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6998333674164567915}
+        m_TargetAssemblyTypeName: Assets.Scripts.UI.UIAnimator, Assembly-CSharp
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
