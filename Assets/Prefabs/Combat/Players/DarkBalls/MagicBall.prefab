@@ -9696,6 +9696,7 @@ GameObject:
   - component: {fileID: 1097290499622054840}
   - component: {fileID: -8421226204134379085}
   - component: {fileID: 8474456312695203127}
+  - component: {fileID: 4785487639093667291}
   m_Layer: 0
   m_Name: MagicBall
   m_TagString: Untagged
@@ -9782,13 +9783,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0871fdd1a5dfbd4bbdccc83481dfbba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _staminaPrice: 15
+  _staminaPrice: 10
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
   _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
     type: 3}
-  _speed: 25
+  _speed: 37.5
   _damage: 35
   _delay: 1
   _hideOnAwake: 1
@@ -9823,6 +9824,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _template: {fileID: 1767121561221893691, guid: 8ca5067c67cace04fa433e1d4997f0a9,
     type: 3}
+--- !u!114 &4785487639093667291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3682298331472676035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d7d42ef5d48bd4b835bfb6874bacf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _current: 0
+  _levels:
+  - Speed: 32.5
+    Damage: 25
+  - Speed: 35
+    Damage: 30
+  - Speed: 37.5
+    Damage: 35
 --- !u!1 &4571920685609207332
 GameObject:
   m_ObjectHideFlags: 0

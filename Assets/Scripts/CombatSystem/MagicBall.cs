@@ -1,6 +1,7 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
 using UnityEngine;
+using static Assets.Scripts.ImprovementSystem.MagicBallImprovement;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -11,7 +12,7 @@ namespace Assets.Scripts.CombatSystem
 
         [Space(25)]
         [SerializeField] private float _speed = 15;
-        [SerializeField] private int _damage = 10;
+        [SerializeField] private float _damage = 10;
 
         private Vector3 _direction;
 
@@ -25,6 +26,19 @@ namespace Assets.Scripts.CombatSystem
         protected virtual void Update()
         {
             Move();
+        }
+
+        public void SetParameters(MagicBallLevel level)
+        {
+            _damage = level.Damage;
+            _speed = level.Speed;
+        }
+
+        public override string ToString()
+        {
+            return $"Damage: {_damage}\n" +
+                $"Stamina: {_staminaPrice}" +
+                $"Reloading: 0.75s";
         }
 
         protected void SpawnDamageText(int damage, DamageableObject damageTarget)

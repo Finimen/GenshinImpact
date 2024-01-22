@@ -1,9 +1,10 @@
 using Assets.Scripts.Environment;
+using Assets.Scripts.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace Assets.Scripts.UI
+namespace Assets.Scripts.ImprovementSystem
 {
     public class ImprovementController : MonoBehaviour
     {
