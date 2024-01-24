@@ -27,7 +27,6 @@ namespace Assets.Scripts.ImprovementSystem
             _name.text = _current.Name;
 
             _parameters.text = _current.GetParameters();
-
         }
 
         private void ImproveCurrent()

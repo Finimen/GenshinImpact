@@ -37,7 +37,7 @@ namespace Assets.Scripts.CombatSystem
         public override string ToString()
         {
             return $"Damage: {_damage}\n" +
-                $"Stamina: {_staminaPrice}" +
+                $"Stamina: {_staminaPrice}\n" +
                 $"Reloading: 0.75s";
         }
 

@@ -1,7 +1,6 @@
 using Assets.Scripts.CombatSystem;
 using System;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Assets.Scripts.ImprovementSystem 
 {
