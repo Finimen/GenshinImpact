@@ -27,6 +27,17 @@ namespace Assets.Scripts.CombatSystem
             _cancelAction.action.performed += (context) => Cancel();
         }
 
+        private void OnDisable()
+        {
+            _useAction.action.Disable();
+            _cancelAction.action.Disable();
+
+            _useAction.action.started -= OnStarted;
+            _useAction.action.canceled -= OnCanceled;
+
+            _cancelAction.action.performed -= (context) => Cancel();
+        }
+
         private void OnStarted(InputAction.CallbackContext context)
         {
             StartAiming();
@@ -44,17 +55,6 @@ namespace Assets.Scripts.CombatSystem
             }
 
             _canceled = false;
-        }
-
-        private void OnDisable()
-        {
-            _useAction.action.Disable();
-            _cancelAction.action.Disable();
-
-            _useAction.action.started -= OnStarted;
-            _useAction.action.canceled -= OnCanceled;
-
-            _cancelAction.action.performed -= (context) => Cancel();
         }
 
         protected override void StartAiming()
