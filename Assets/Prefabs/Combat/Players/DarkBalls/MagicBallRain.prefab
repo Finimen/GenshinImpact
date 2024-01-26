@@ -19769,7 +19769,7 @@ MonoBehaviour:
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
   _spawnOffset: {x: 0, y: 25, z: 0}
-  _template: {fileID: 1097290499622054840, guid: 6e303c769e4e95341abd50632a2079e3,
+  _template: {fileID: 1097290499622054840, guid: aa35695105e7bfe42b4829920b0a5586,
     type: 3}
   _ballsCount: 50
   _maxRadius: 4
