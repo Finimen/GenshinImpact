@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class BaseAttackWithTargetPlayerInput : BaseAttackPlayerInput
+    public class BaseAttackWithTargetPlayerInput : BaseAttackPlayerInput, IUseActionInput
     {
         [SerializeField] private BaseAttackControllerWithTarget _attackController;
 
@@ -15,6 +15,11 @@ namespace Assets.Scripts.CombatSystem
         private bool _canceled;
 
         public bool IsAiming { get; private set; }
+
+        void IUseActionInput.SetAction(InputActionReference useAction)
+        {
+            _useAction = useAction;
+        }
 
         private void OnEnable()
         {

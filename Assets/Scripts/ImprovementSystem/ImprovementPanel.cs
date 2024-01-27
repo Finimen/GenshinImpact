@@ -1,7 +1,9 @@
+using Assets.Scripts.ExperienceSystem;
 using Assets.Scripts.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Assets.Scripts.ImprovementSystem
 {
@@ -15,11 +17,14 @@ namespace Assets.Scripts.ImprovementSystem
 
         [Space(25)]
         [SerializeField] private Button _selectOrBuyButton;
+        [SerializeField] private TMP_Text _selectOrBuyText;
         [SerializeField] private Button _improveButton;
 
-        private ImprovementData _current;
+        [Inject] private CurrentImprovementPanel _panel;
+        [Inject] private PlayerExperienceHandler _experienceHandler;
+        [Inject] private PlayerImprovementChanger _changer;
 
-        private CurrentImprovementPanel _panel;
+        private ImprovementData _current;
 
         public void Render(ImprovementData data)
         {
@@ -30,10 +35,24 @@ namespace Assets.Scripts.ImprovementSystem
 
             _parameters.text = _current.GetParameters();
 
-            BindButtonActions();
+            _selectOrBuyButton.interactable = true;
+
+            if (_changer.IsAlreadySelected(_current))
+            {
+                _selectOrBuyButton.interactable = false;
+                _selectOrBuyText.text = "Selected";
+            }
+            else if (_current.IsPurchased)
+            {
+                _selectOrBuyText.text = "Select";
+            }
+            else
+            {
+                _selectOrBuyText.text = "Buy";
+            }
         }
 
-        private void BindButtonActions()
+            private void BindButtonActions()
         {
             _selectOrBuyButton.onClick.AddListener(SelectOrBuyImprovement);
             _improveButton.onClick.AddListener(ImproveCurrent);
@@ -43,11 +62,16 @@ namespace Assets.Scripts.ImprovementSystem
         {
             if (_current.IsPurchased)
             {
+                _panel.SetActive(true);
                 _panel.RenderForReplace(_current);
             }
-            else
+            else if (_experienceHandler.ExperiencePoints >= _current.ExperiencePointsPrice)
             {
+                _experienceHandler.ChangeExperiencePoints(-_current.ExperiencePointsPrice);
 
+                _current.Buy();
+
+                _selectOrBuyText.text = "Select";
             }
         }
 
@@ -58,7 +82,7 @@ namespace Assets.Scripts.ImprovementSystem
 
         private void Start()
         {
-            _panel = FindObjectOfType<CurrentImprovementPanel>();
+            BindButtonActions();
         }
     }
 }

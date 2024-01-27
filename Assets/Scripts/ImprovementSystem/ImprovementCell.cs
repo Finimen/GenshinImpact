@@ -47,8 +47,6 @@ namespace Assets.Scripts.ImprovementSystem
             }
 
             _replace.onClick.AddListener(() => replaceAction.Invoke());
-
-            _replace.gameObject.SetActive(false);
         }
     }
 }

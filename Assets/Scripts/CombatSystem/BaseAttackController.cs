@@ -27,6 +27,11 @@ namespace Assets.Scripts.CombatSystem
 
         public virtual bool UseAvailable => _reloadCoroutine == null;
 
+        public void Initialize(Unit handler)
+        {
+            _handler = handler;
+        }
+
         public void Attack()
         {
             if(_reloadCoroutine != null)

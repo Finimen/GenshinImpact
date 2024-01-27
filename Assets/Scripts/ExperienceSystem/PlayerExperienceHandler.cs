@@ -29,6 +29,11 @@ namespace Assets.Scripts.ExperienceSystem
         public int TotalExperience => _totalExperience;
         public int ExperiencePoints => _experiencePoints;
 
+        public void ChangeExperiencePoints(int amount)
+        {
+            _experiencePoints += amount;
+        }
+
         public void GiveReward(int amount)
         {
             _totalExperience += amount;

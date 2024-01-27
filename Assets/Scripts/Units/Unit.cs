@@ -9,6 +9,13 @@ namespace Assets.Scripts.UnitSystem
 {
     public class Unit : DamageableObject, IStaminaHandler
     {
+        [Serializable]
+        private struct AttackSpawnPoint
+        {
+            public AttackSpawnType Type;
+            public Transform Point;
+        }
+
         public event Action OnAttackStarted;
         public event Action OnAttackCompleted;
 
@@ -19,6 +26,9 @@ namespace Assets.Scripts.UnitSystem
         [Space(25)]
         [SerializeField] private float _stamina = 100;
         [SerializeField] private bool _infinityStamina;
+
+        [Space(25)]
+        [SerializeField] private AttackSpawnPoint[] _spawnPoints;
 
         private Coroutine _attackCoroutine;
 
@@ -105,6 +115,19 @@ namespace Assets.Scripts.UnitSystem
             MaxStamina += amount;
 
             IncreaseStamina(amount);
+        }
+
+        public Transform GetSpawnPoint(AttackSpawnType type)
+        {
+            foreach (var spawnPoint in _spawnPoints)
+            {
+                if (spawnPoint.Type == type)
+                {
+                    return spawnPoint.Point;
+                }
+            }
+
+            throw new NullReferenceException(type.ToString());
         }
     }
 }

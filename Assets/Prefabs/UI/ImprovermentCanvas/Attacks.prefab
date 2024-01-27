@@ -257,7 +257,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3402566289047247091}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Assets.Scripts.UI.UIAnimator, Assembly-CSharp
         m_MethodName: SetActive
         m_Mode: 6
@@ -281,7 +281,6 @@ GameObject:
   - component: {fileID: 6598917809223397422}
   - component: {fileID: 16193802161456941}
   - component: {fileID: 4762333740839165219}
-  - component: {fileID: 3402566289047247091}
   m_Layer: 0
   m_Name: Attacks
   m_TagString: Untagged
@@ -361,22 +360,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 475065f06a8d5ae49b9490e23be58b54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _template: {fileID: 7763308950385713596, guid: 170e314e744f0e54ba475406697500da,
-    type: 3}
-  _parent: {fileID: 8197577531994531608}
---- !u!114 &3402566289047247091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6477562597054711298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b21b17578b3128449b6f72df23486d51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   _duration: 0.25
   _ease: 4
   _active: 0
-  _playOnAwake: 1
+  _playOnAwake: 0
+  _template: {fileID: 7763308950385713596, guid: 170e314e744f0e54ba475406697500da,
+    type: 3}
+  _parent: {fileID: 8197577531994531608}

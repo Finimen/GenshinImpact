@@ -1,11 +1,13 @@
+using Assets.Scripts.UI;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
 namespace Assets.Scripts.ImprovementSystem
 {
-    public class CurrentImprovementPanel : MonoBehaviour
+    public class CurrentImprovementPanel : UIAnimator
     {
+        [Space(25)]
         [SerializeField] private ImprovementCell _template;
 
         [SerializeField] private Transform _parent;
@@ -21,7 +23,17 @@ namespace Assets.Scripts.ImprovementSystem
             foreach (var current in _improvementChanger.GetCurrentImprovements())
             {
                 var newCell = Instantiate(_template, _parent);
-                newCell.RenderForReplace(current, () => _improvementChanger.ChangeNewImprovement(current.ImprovementData, newImprovement));
+
+                _spawnedCells.Add(newCell);
+
+                newCell.RenderForReplace(current, () =>
+                {
+                    _improvementChanger.ChangeNewImprovement(current.ImprovementData, newImprovement);
+                    
+                    SetActive(false);
+                    
+                    RenderCurrents();
+                });
             }
         }
 
@@ -48,6 +60,8 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 var newCell = Instantiate(_template, _parent);
                 newCell.RenderInfo(improvement);
+
+                _spawnedCells.Add(newCell);
             }
         }
     }
