@@ -42,43 +42,6 @@ namespace Assets.Scripts.UnitSystem
         public bool IsGetting { get; protected set; }
         public AttackState AttackingState { get; private set; }
 
-        protected override void Awake()
-        {
-            base.Awake();
-
-            MaxStamina = Stamina;
-        }
-
-        private void FixedUpdate()
-        {
-            MovingSpeed = (transform.position - _lastPosition).magnitude;
-
-            _lastPosition = transform.position;
-        }
-
-        public void StartAttack(float time, AttackState state = AttackState.Default)
-        {
-            AttackingState = state;
-
-            if (_attackCoroutine != null)
-            {
-                StopCoroutine(_attackCoroutine);
-            }
-
-            _attackCoroutine = StartCoroutine(StopAttack(time));
-        }
-
-        private IEnumerator StopAttack(float delay)
-        {
-            OnAttackStarted?.Invoke();
-
-            yield return new WaitForSeconds(delay);
-
-            AttackingState = AttackState.None;
-
-            OnAttackCompleted?.Invoke();
-        }
-
         public void DecreaseStamina(float amount)
         {
             if (amount < 0 || _stamina - amount < 0)
@@ -110,6 +73,18 @@ namespace Assets.Scripts.UnitSystem
             OnStaminaChanged?.Invoke(_stamina);
         }
 
+        public void StartAttack(float time, AttackState state = AttackState.Default)
+        {
+            AttackingState = state;
+
+            if (_attackCoroutine != null)
+            {
+                StopCoroutine(_attackCoroutine);
+            }
+
+            _attackCoroutine = StartCoroutine(StopAttack(time));
+        }
+
         public void IncreaseMaxStamina(float amount)
         {
             MaxStamina += amount;
@@ -128,6 +103,31 @@ namespace Assets.Scripts.UnitSystem
             }
 
             throw new NullReferenceException(type.ToString());
+        }
+
+        private IEnumerator StopAttack(float delay)
+        {
+            OnAttackStarted?.Invoke();
+
+            yield return new WaitForSeconds(delay);
+
+            AttackingState = AttackState.None;
+
+            OnAttackCompleted?.Invoke();
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            MaxStamina = Stamina;
+        }
+
+        private void FixedUpdate()
+        {
+            MovingSpeed = (transform.position - _lastPosition).magnitude;
+
+            _lastPosition = transform.position;
         }
     }
 }

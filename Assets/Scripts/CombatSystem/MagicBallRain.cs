@@ -14,14 +14,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private float _maxRadius;
         [SerializeField, Min(.15f)] private float _maxSpawnTime;
 
-        private void Start()
-        {
-            for (int i = 0; i < _ballsCount; i++)
-            {
-                StartCoroutine(SpawnBall());
-            }
-        }
-
         private IEnumerator SpawnBall()
         {
             yield return new WaitForSeconds(Random.Range(0, _maxSpawnTime));
@@ -33,6 +25,14 @@ namespace Assets.Scripts.CombatSystem
                 .GetComponent<MagicBall>();
 
             newBall.TargetPoint = newBall.transform.position - Vector3.up * float.MaxValue;
+        }
+
+        private void Start()
+        {
+            for (int i = 0; i < _ballsCount; i++)
+            {
+                StartCoroutine(SpawnBall());
+            }
         }
     }
 }

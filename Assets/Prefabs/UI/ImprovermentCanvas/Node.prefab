@@ -182,7 +182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _colorSettings: {fileID: 11400000, guid: 86452dde46cc79a4a8beffbe32ccf02b, type: 2}
   _improvement: {fileID: 11400000, guid: bc13c18f4bc236f47aed14075b2b96a0, type: 2}
-  _state: {fileID: 708533323525432733}
+  _status: {fileID: 708533323525432733}
   _links: []
   _next: []
   _parent: {fileID: 0}

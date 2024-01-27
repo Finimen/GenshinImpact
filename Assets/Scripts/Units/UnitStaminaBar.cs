@@ -9,6 +9,11 @@ namespace Assets.Scripts.UnitSystem
 
         [SerializeField] private Image _amount;
 
+        private void UpdateBar(float amount)
+        {
+            _amount.fillAmount = amount / _handler.MaxStamina;
+        }
+
         private void OnEnable()
         {
             _handler.OnStaminaChanged += UpdateBar;
@@ -17,11 +22,6 @@ namespace Assets.Scripts.UnitSystem
         private void OnDisable()
         {
             _handler.OnStaminaChanged -= UpdateBar;
-        }
-
-        private void UpdateBar(float amount)
-        {
-            _amount.fillAmount = amount / _handler.MaxStamina;
         }
     }
 }

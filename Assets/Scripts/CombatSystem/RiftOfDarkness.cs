@@ -1,6 +1,7 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
 using UnityEngine;
+using static Assets.Scripts.ImprovementSystem.RiftOfDarknessImprovement;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -17,14 +18,10 @@ namespace Assets.Scripts.CombatSystem
 
         public Vector3 TargetPoint { get; set; }
 
-        protected virtual void Start()
+        public void SetParameters(DamageAndSpeedLevel level)
         {
-            _direction = (transform.position - TargetPoint).normalized;
-        }
-
-        protected virtual void Update()
-        {
-            MoveAndRotate();
+            _damage = level.Damage;
+            _speed = level.Speed;
         }
 
         protected void SpawnDamageText(int damage, DamageableObject damageTarget)
@@ -54,6 +51,16 @@ namespace Assets.Scripts.CombatSystem
 
                 SpawnDamageText(damage, enemy);
             }
+        }
+
+        protected virtual void Start()
+        {
+            _direction = (transform.position - TargetPoint).normalized;
+        }
+
+        protected virtual void Update()
+        {
+            MoveAndRotate();
         }
 
         private void OnTriggerEnter(Collider other)

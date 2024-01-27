@@ -9,6 +9,14 @@ namespace Assets.Scripts.CombatSystem
 
         [SerializeField] private InputActionReference _useAction;
 
+        private void Attack(InputAction.CallbackContext context)
+        {
+            if (_attackController.UseAvailable)
+            {
+                _attackController.Attack();
+            }
+        }
+
         private void OnEnable()
         {
             _useAction.action.Enable();
@@ -21,14 +29,6 @@ namespace Assets.Scripts.CombatSystem
             _useAction.action.Disable();
 
             _useAction.action.started -= Attack;
-        }
-
-        private void Attack(InputAction.CallbackContext context)
-        {
-            if (_attackController.UseAvailable)
-            {
-                _attackController.Attack();
-            }
         }
     }
 }

@@ -7,16 +7,9 @@ namespace Assets.Scripts.ImprovementSystem
     [RequireComponent(typeof(MagicBall))]
     public class MagicBallImprovement : AttackImprovement
     {
-        [Serializable]
-        public struct MagicBallLevel
-        {
-            public float Speed;
-            public float Damage;
-        }
-
         [SerializeField] private int _current; 
 
-        [SerializeField] private MagicBallLevel[] _levels = new MagicBallLevel[0];
+        [SerializeField] private DamageAndSpeedLevel[] _levels = new DamageAndSpeedLevel[0];
 
         public override int Levels => _levels.Length;
 

@@ -517,11 +517,6 @@ PrefabInstance:
       propertyPath: _handler
       value: 
       objectReference: {fileID: 1609496001997838619}
-    - target: {fileID: 1460479803691231436, guid: 63e6bbcb580f52d47afee323371698a3,
-        type: 3}
-      propertyPath: _spawnPoint
-      value: 
-      objectReference: {fileID: 4480843088888836049}
     - target: {fileID: 3487293054988468713, guid: 63e6bbcb580f52d47afee323371698a3,
         type: 3}
       propertyPath: m_Name
@@ -902,11 +897,6 @@ PrefabInstance:
       propertyPath: _handler
       value: 
       objectReference: {fileID: 1609496001997838619}
-    - target: {fileID: 3561534355409516065, guid: 7acf4749ee7e88649b225877f37387b5,
-        type: 3}
-      propertyPath: _spawnPoint
-      value: 
-      objectReference: {fileID: 5110261863385163325}
     - target: {fileID: 5816051293855214529, guid: 7acf4749ee7e88649b225877f37387b5,
         type: 3}
       propertyPath: m_LocalPosition.x

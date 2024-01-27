@@ -12,6 +12,13 @@ namespace Assets.Scripts.CombatSystem
 
         private bool _movingEnabled;
 
+        private IEnumerator EnableMoving()
+        {
+            yield return new WaitForSeconds(_delay);
+
+            _movingEnabled = true;
+        }
+
         protected override void Update()
         {
             if(_movingEnabled)
@@ -35,13 +42,6 @@ namespace Assets.Scripts.CombatSystem
             base.Start();
 
             StartCoroutine(EnableMoving());
-        }
-
-        private IEnumerator EnableMoving()
-        {
-            yield return new WaitForSeconds(_delay);
-
-            _movingEnabled = true;
         }
     }
 }

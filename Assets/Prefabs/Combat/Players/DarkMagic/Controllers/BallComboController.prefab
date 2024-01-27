@@ -51,7 +51,7 @@ MonoBehaviour:
   _attackState: 2
   _template: {fileID: 5874207148575196311, guid: ecfd73d3a486ea04b909007529e5aa7f,
     type: 3}
-  _spawnPoint: {fileID: 0}
+  _spawnType: 2
 --- !u!114 &4307242473491168367
 MonoBehaviour:
   m_ObjectHideFlags: 0

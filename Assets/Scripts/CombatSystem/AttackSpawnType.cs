@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Assets.Scripts.CombatSystem
 {
     public enum AttackSpawnType

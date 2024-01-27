@@ -8,20 +8,6 @@ namespace Assets.Scripts.DamageableSystem
 
         [SerializeField] private ParticleSystem[] _particles;
 
-        private void OnEnable()
-        {
-            _healthRegenerator.OnRegenerationStarted += EnableParticles;
-            _healthRegenerator.OnRegenerationCompleted += DisableParticles;
-
-            DisableParticles();
-        }
-
-        private void OnDisable()
-        {
-            _healthRegenerator.OnRegenerationStarted -= EnableParticles;
-            _healthRegenerator.OnRegenerationCompleted -= DisableParticles;
-        }
-
         private void EnableParticles()
         {
             foreach (var particle in _particles)
@@ -36,6 +22,20 @@ namespace Assets.Scripts.DamageableSystem
             {
                 particle.enableEmission = false;
             }
+        }
+
+        private void OnEnable()
+        {
+            _healthRegenerator.OnRegenerationStarted += EnableParticles;
+            _healthRegenerator.OnRegenerationCompleted += DisableParticles;
+
+            DisableParticles();
+        }
+
+        private void OnDisable()
+        {
+            _healthRegenerator.OnRegenerationStarted -= EnableParticles;
+            _healthRegenerator.OnRegenerationCompleted -= DisableParticles;
         }
     }
 }

@@ -1,4 +1,5 @@
 using Assets.Scripts.CombatSystem;
+using System;
 using UnityEngine;
 
 namespace Assets.Scripts.ImprovementSystem
@@ -6,7 +7,9 @@ namespace Assets.Scripts.ImprovementSystem
     [CreateAssetMenu(menuName = "Improvements/Data")]
     public class ImprovementData : ScriptableObject
     {
-        [field: SerializeField] public bool IsPurchased { get; private set; }
+        public event Action OnUpdated;
+
+        [field: SerializeField] public ImprovementState State { get; private set; }
         [field: SerializeField, Space(25)] public int ExperiencePointsPrice { get; private set; } = 1;
 
         [field: SerializeField] public AttackImprovement AttackImprovement { get; private set; }
@@ -22,7 +25,14 @@ namespace Assets.Scripts.ImprovementSystem
 
         public void Buy()
         {
-            IsPurchased = true;
+            if(State != ImprovementState.AbleToBuy)
+            {
+                throw new Exception();
+            }
+
+            State = ImprovementState.Purchased;
+
+            OnUpdated?.Invoke();
         }
     }
 }

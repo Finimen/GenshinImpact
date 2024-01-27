@@ -19,18 +19,6 @@ namespace Assets.Scripts.ExperienceSystem
         [SerializeField] private float _duration;
         [SerializeField] private Ease _ease;
 
-        private void OnEnable()
-        {
-            _handler.OnExperienceUpdated += UpdateUI;
-
-            UpdateUI(false);
-        }
-
-        private void OnDisable()
-        {
-            _handler.OnExperienceUpdated -= UpdateUI;
-        }
-
         private void UpdateUI(bool levelIncreased)
         {
             var progress = (float)_handler.TotalExperience / _handler.NextLevel.ExperienceRequirement;
@@ -49,6 +37,18 @@ namespace Assets.Scripts.ExperienceSystem
 
             _amountText.text = $"{_handler.TotalExperience} / {_handler.NextLevel.ExperienceRequirement}";
             _levelText.text = $"Level {_handler.CurrentLevel}";
+        }
+
+        private void OnEnable()
+        {
+            _handler.OnExperienceUpdated += UpdateUI;
+
+            UpdateUI(false);
+        }
+
+        private void OnDisable()
+        {
+            _handler.OnExperienceUpdated -= UpdateUI;
         }
     }
 }

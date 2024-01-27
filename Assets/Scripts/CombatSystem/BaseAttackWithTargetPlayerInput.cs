@@ -21,28 +21,6 @@ namespace Assets.Scripts.CombatSystem
             _useAction = useAction;
         }
 
-        private void OnEnable()
-        {
-            _useAction.action.Enable();
-
-            _useAction.action.started += OnStarted;
-            _useAction.action.canceled += OnCanceled;
-
-            _cancelAction.action.Enable();
-            _cancelAction.action.performed += (context) => Cancel();
-        }
-
-        private void OnDisable()
-        {
-            _useAction.action.Disable();
-            _cancelAction.action.Disable();
-
-            _useAction.action.started -= OnStarted;
-            _useAction.action.canceled -= OnCanceled;
-
-            _cancelAction.action.performed -= (context) => Cancel();
-        }
-
         private void OnStarted(InputAction.CallbackContext context)
         {
             StartAiming();
@@ -115,6 +93,28 @@ namespace Assets.Scripts.CombatSystem
                     _targetPoint = hit.point;
                 }
             }
+        }
+
+        private void OnEnable()
+        {
+            _useAction.action.Enable();
+
+            _useAction.action.started += OnStarted;
+            _useAction.action.canceled += OnCanceled;
+
+            _cancelAction.action.Enable();
+            _cancelAction.action.performed += (context) => Cancel();
+        }
+
+        private void OnDisable()
+        {
+            _useAction.action.Disable();
+            _cancelAction.action.Disable();
+
+            _useAction.action.started -= OnStarted;
+            _useAction.action.canceled -= OnCanceled;
+
+            _cancelAction.action.performed -= (context) => Cancel();
         }
     }
 }

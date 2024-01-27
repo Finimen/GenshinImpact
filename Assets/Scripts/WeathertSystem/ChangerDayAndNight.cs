@@ -15,10 +15,6 @@ namespace Assets.Scripts.WeatherSystem
 
         [SerializeField] private Light _directional;
 
-        [SerializeField] private Cubemap _cubemap;
-
-        [SerializeField] private float rotationSpeed = 1.0f;
-
         private Vector3 _defaultAngels;
 
         public float TimeSpeed { get; private set; } = 1;
@@ -81,8 +77,6 @@ namespace Assets.Scripts.WeatherSystem
             RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, _fog.Evaluate(_timeProgress), .01f);
 
             _directional.transform.localEulerAngles = new Vector3(Mathf.Clamp(360f * _timeProgress - 90, 0, 180), _defaultAngels.x, _defaultAngels.y);
-
-            RenderSettings.skybox.SetFloat("_Rotation", Time.time * rotationSpeed);
         }
     }
 }

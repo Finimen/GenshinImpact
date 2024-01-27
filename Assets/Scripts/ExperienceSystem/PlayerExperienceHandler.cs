@@ -8,6 +8,8 @@ namespace Assets.Scripts.ExperienceSystem
 {
     public class PlayerExperienceHandler : MonoBehaviour
     {
+        public event Action OnExperiencePointsChanged;
+
         public event Action<bool> OnExperienceUpdated;
         public event Action<List<ExperienceLevel>> OnExperienceLevelIncreased;
 
@@ -32,6 +34,8 @@ namespace Assets.Scripts.ExperienceSystem
         public void ChangeExperiencePoints(int amount)
         {
             _experiencePoints += amount;
+
+            OnExperiencePointsChanged?.Invoke();
         }
 
         public void GiveReward(int amount)

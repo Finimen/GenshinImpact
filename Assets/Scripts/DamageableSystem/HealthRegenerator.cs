@@ -17,15 +17,9 @@ namespace Assets.Scripts.DamageableSystem
 
         private Coroutine _regeneration;
 
-        private void OnEnable()
-        {
-            _damageableObject = GetComponent<DamageableObject>();
-            _damageableObject.OnDamaged += StartRegeneration;
-        }
-
         private void StartRegeneration(float health)
         {
-            if(_regeneration != null)
+            if (_regeneration != null)
             {
                 StopCoroutine(_regeneration);
             }
@@ -47,6 +41,17 @@ namespace Assets.Scripts.DamageableSystem
             }
 
             OnRegenerationCompleted?.Invoke();
+        }
+
+        private void OnEnable()
+        {
+            _damageableObject = GetComponent<DamageableObject>();
+            _damageableObject.OnDamaged += StartRegeneration;
+        }
+
+        private void OnDisable()
+        {
+            _damageableObject.OnDamaged -= StartRegeneration;
         }
     }
 }

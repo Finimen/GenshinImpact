@@ -712,6 +712,39 @@ Transform:
   - {fileID: 308121540985711461}
   m_Father: {fileID: 2143250052691803936}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4331504280738554840
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4841849523916631986}
+  m_Layer: 7
+  m_Name: SpawnPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4841849523916631986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4331504280738554840}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3375016410139117930}
+  - {fileID: 2382930150410472561}
+  m_Father: {fileID: 7611523888544074270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4340685565059280803
 GameObject:
   m_ObjectHideFlags: 0
@@ -722,7 +755,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2382930150410472561}
   m_Layer: 7
-  m_Name: SpawnPoint
+  m_Name: Center
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -736,12 +769,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4340685565059280803}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 744638759631444664}
+  m_Father: {fileID: 4841849523916631986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4652824736741657283
 GameObject:
@@ -753,7 +786,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3375016410139117930}
   m_Layer: 7
-  m_Name: SpawnPoint
+  m_Name: HightForward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -772,7 +805,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7725555642681501476}
+  m_Father: {fileID: 4841849523916631986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5274079391259192924
 GameObject:
@@ -835,8 +868,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2382930150410472561}
+  m_Children: []
   m_Father: {fileID: 7611523888544074270}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2006138540372651350
@@ -855,9 +887,9 @@ MonoBehaviour:
   _handler: {fileID: -5996324721074104301}
   _attackTime: 3.5
   _attackState: 1
-  _spawnPoint: {fileID: 2382930150410472561}
   _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}
+  _attackSpawnType: 0
 --- !u!1 &5524981735802553453
 GameObject:
   m_ObjectHideFlags: 0
@@ -970,9 +1002,9 @@ MonoBehaviour:
   _handler: {fileID: -5996324721074104301}
   _attackTime: 2.5
   _attackState: 2
-  _spawnPoint: {fileID: 1892638794794312682}
   _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
+  _attackSpawnType: 0
 --- !u!1 &7185900033594560980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1054,9 +1086,9 @@ MonoBehaviour:
   _handler: {fileID: -5996324721074104301}
   _attackTime: 2.5
   _attackState: 2
-  _spawnPoint: {fileID: 2485297061867799554}
   _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}
+  _attackSpawnType: 0
 --- !u!1 &8006658117591085969
 GameObject:
   m_ObjectHideFlags: 0
@@ -1317,6 +1349,7 @@ Transform:
   - {fileID: 4803367743730106334}
   - {fileID: 7725555642681501476}
   - {fileID: 744638759631444664}
+  - {fileID: 4841849523916631986}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &7613948953671733131
@@ -1402,6 +1435,11 @@ MonoBehaviour:
   _health: 2500
   _stamina: 100
   _infinityStamina: 0
+  _spawnPoints:
+  - Type: 0
+    Point: {fileID: 2382930150410472561}
+  - Type: 4
+    Point: {fileID: 3375016410139117930}
 --- !u!114 &3516984587726220559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1514,8 +1552,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3375016410139117930}
+  m_Children: []
   m_Father: {fileID: 7611523888544074270}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6824754236308697729
@@ -1534,9 +1571,9 @@ MonoBehaviour:
   _handler: {fileID: -5996324721074104301}
   _attackTime: 1.5
   _attackState: 1
-  _spawnPoint: {fileID: 3375016410139117930}
   _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
+  _attackSpawnType: 4
 --- !u!1 &9091658039532430929
 GameObject:
   m_ObjectHideFlags: 0

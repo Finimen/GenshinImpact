@@ -28,7 +28,7 @@ namespace Assets.Scripts.CombatSystem
             Move();
         }
 
-        public void SetParameters(MagicBallLevel level)
+        public void SetParameters(DamageAndSpeedLevel level)
         {
             _damage = level.Damage;
             _speed = level.Speed;

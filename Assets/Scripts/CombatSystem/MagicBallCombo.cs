@@ -26,6 +26,20 @@ namespace Assets.Scripts.CombatSystem
 
         public Vector3 TargetPoint { get; set; }
 
+        private IEnumerator SpawnBall(float _delay)
+        {
+            yield return new WaitForSeconds(_delay);
+
+            var spawnPoint = transform.position + new Vector3(Random.Range(-_maxSpawnOffset.x, _maxSpawnOffset.x),
+                Random.Range(-_maxSpawnOffset.y, _maxSpawnOffset.y), Random.Range(-_maxSpawnOffset.z, _maxSpawnOffset.z));
+
+            var newBall = _container.InstantiatePrefab(_template, spawnPoint, Quaternion.identity, null)
+                .GetComponent<MagicBall>();
+
+            newBall.TargetPoint = TargetPoint + new Vector3(Random.Range(-_randomOffset, _randomOffset),
+                Random.Range(-_randomOffset, _randomOffset), Random.Range(-_randomOffset, _randomOffset));
+        }
+
         private IEnumerator Start()
         {
             for (int i = 0; i < _fadeInBalls; i++)
@@ -39,20 +53,6 @@ namespace Assets.Scripts.CombatSystem
             {
                 StartCoroutine(SpawnBall(Random.Range(0, _fadedTime)));
             }
-        }
-
-        private IEnumerator SpawnBall(float _delay)
-        {
-            yield return new WaitForSeconds(_delay);
-
-            var spawnPoint = transform.position + new Vector3(Random.Range(-_maxSpawnOffset.x, _maxSpawnOffset.x),
-                Random.Range(-_maxSpawnOffset.y, _maxSpawnOffset.y), Random.Range(-_maxSpawnOffset.z, _maxSpawnOffset.z));
-
-            var newBall = _container.InstantiatePrefab(_template, spawnPoint, Quaternion.identity, null)
-                .GetComponent<MagicBall>();
-
-            newBall.TargetPoint = TargetPoint + new Vector3(Random.Range(-_randomOffset, _randomOffset),
-                Random.Range(-_randomOffset, _randomOffset), Random.Range(-_randomOffset, _randomOffset));
         }
     }
 }

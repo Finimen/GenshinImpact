@@ -34,7 +34,10 @@ namespace Assets.Scripts.Environment
 
         private void OnDisable()
         {
-            Disable();
+            if (_cursor != null)
+            {
+                Disable();
+            }
         }
 
         private void Update()

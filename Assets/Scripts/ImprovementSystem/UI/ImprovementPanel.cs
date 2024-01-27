@@ -22,11 +22,10 @@ namespace Assets.Scripts.ImprovementSystem
 
         [Inject] private CurrentImprovementPanel _panel;
         [Inject] private PlayerExperienceHandler _experienceHandler;
-        [Inject] private PlayerImprovementChanger _changer;
 
         private ImprovementData _current;
 
-        public void Render(ImprovementData data)
+        public void Render(ImprovementData data, bool isSelected)
         {
             _current = data;
 
@@ -37,12 +36,12 @@ namespace Assets.Scripts.ImprovementSystem
 
             _selectOrBuyButton.interactable = true;
 
-            if (_changer.IsAlreadySelected(_current))
+            if (isSelected)
             {
                 _selectOrBuyButton.interactable = false;
                 _selectOrBuyText.text = "Selected";
             }
-            else if (_current.IsPurchased)
+            else if (_current.State == ImprovementState.Purchased)
             {
                 _selectOrBuyText.text = "Select";
             }
@@ -52,7 +51,7 @@ namespace Assets.Scripts.ImprovementSystem
             }
         }
 
-            private void BindButtonActions()
+        private void BindButtonActions()
         {
             _selectOrBuyButton.onClick.AddListener(SelectOrBuyImprovement);
             _improveButton.onClick.AddListener(ImproveCurrent);
@@ -60,7 +59,7 @@ namespace Assets.Scripts.ImprovementSystem
 
         private void SelectOrBuyImprovement()
         {
-            if (_current.IsPurchased)
+            if (_current.State == ImprovementState.Purchased)
             {
                 _panel.SetActive(true);
                 _panel.RenderForReplace(_current);
