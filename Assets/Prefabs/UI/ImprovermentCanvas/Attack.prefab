@@ -221,6 +221,7 @@ GameObject:
   - component: {fileID: 6239466293193756228}
   - component: {fileID: 201194052943187172}
   - component: {fileID: 8520178580528416102}
+  - component: {fileID: 7763308950385713596}
   m_Layer: 0
   m_Name: Attack
   m_TagString: Untagged
@@ -289,6 +290,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 5
+--- !u!114 &7763308950385713596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3615615843953178820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a3ae8ee2a3750c4daf40c4a64c31e9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _icon: {fileID: 7283322720701589800}
+  _name: {fileID: 8169223932577533568}
+  _replace: {fileID: 9173769914720003962}
 --- !u!1 &5160332993626630184
 GameObject:
   m_ObjectHideFlags: 0

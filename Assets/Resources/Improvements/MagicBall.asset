@@ -15,11 +15,7 @@ MonoBehaviour:
   <IsPurchased>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
-  <Icon>k__BackingField: {fileID: 21300000, guid: a0e3eec3777c423488ae28bd88eda378,
+  <Template>k__BackingField: {fileID: 0}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 572b0987f7c5676439556945c396410f,
     type: 3}
   <Name>k__BackingField: Magic Ball
-  <Parameters>k__BackingField: 'Damage: 35
-
-    Stamina: 10
-
-    Reloading: 0.75s'

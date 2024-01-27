@@ -19,6 +19,8 @@ namespace Assets.Scripts.ImprovementSystem
 
         private ImprovementData _current;
 
+        private CurrentImprovementPanel _panel;
+
         public void Render(ImprovementData data)
         {
             _current = data;
@@ -27,6 +29,26 @@ namespace Assets.Scripts.ImprovementSystem
             _name.text = _current.Name;
 
             _parameters.text = _current.GetParameters();
+
+            BindButtonActions();
+        }
+
+        private void BindButtonActions()
+        {
+            _selectOrBuyButton.onClick.AddListener(SelectOrBuyImprovement);
+            _improveButton.onClick.AddListener(ImproveCurrent);
+        }
+
+        private void SelectOrBuyImprovement()
+        {
+            if (_current.IsPurchased)
+            {
+                _panel.RenderForReplace(_current);
+            }
+            else
+            {
+
+            }
         }
 
         private void ImproveCurrent()
@@ -36,7 +58,7 @@ namespace Assets.Scripts.ImprovementSystem
 
         private void Start()
         {
-            _improveButton.onClick.AddListener(ImproveCurrent);
+            _panel = FindObjectOfType<CurrentImprovementPanel>();
         }
     }
 }

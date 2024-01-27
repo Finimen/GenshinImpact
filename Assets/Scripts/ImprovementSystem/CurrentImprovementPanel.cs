@@ -8,11 +8,24 @@ namespace Assets.Scripts.ImprovementSystem
     {
         [SerializeField] private ImprovementCell _template;
 
+        [SerializeField] private Transform _parent;
+
         [Inject] private PlayerImprovementChanger _improvementChanger;
 
         private List<ImprovementCell> _spawnedCells = new List<ImprovementCell>();
 
-        public void Render()
+        public void RenderForReplace(ImprovementData newImprovement)
+        {
+            ClearLastCells();
+
+            foreach (var current in _improvementChanger.GetCurrentImprovements())
+            {
+                var newCell = Instantiate(_template, _parent);
+                newCell.RenderForReplace(current, () => _improvementChanger.ChangeNewImprovement(current.ImprovementData, newImprovement));
+            }
+        }
+
+        public void RenderCurrents()
         {
             ClearLastCells();
 
@@ -33,8 +46,8 @@ namespace Assets.Scripts.ImprovementSystem
         {
             foreach (var improvement in _improvementChanger.GetCurrentImprovements())
             {
-                var newCell = Instantiate(_template, transform);
-                newCell.Render(improvement);
+                var newCell = Instantiate(_template, _parent);
+                newCell.RenderInfo(improvement);
             }
         }
     }
