@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4575415566767011325
+--- !u!1 &8366816940452825179
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,23 +8,23 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 753215610719766072}
-  - component: {fileID: 3612953516879761136}
-  - component: {fileID: 5068561916498145793}
+  - component: {fileID: 8558002417402459231}
+  - component: {fileID: 3388850950041117648}
+  - component: {fileID: 2805477365229900162}
   m_Layer: 0
-  m_Name: BallRainController
+  m_Name: MagicRailController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &753215610719766072
+--- !u!4 &8558002417402459231
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4575415566767011325}
+  m_GameObject: {fileID: 8366816940452825179}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -33,38 +33,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3612953516879761136
+--- !u!114 &3388850950041117648
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4575415566767011325}
+  m_GameObject: {fileID: 8366816940452825179}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6df1fd2b569c85c47afe2dac9fb23c74, type: 3}
+  m_Script: {fileID: 11500000, guid: c320793dfc6fb17409abbf88247b7cb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 1.5
+  _reloadTime: 5
   _handler: {fileID: 0}
-  _attackTime: 1.5
+  _attackTime: 0.5
   _attackState: 1
-  _template: {fileID: 93131691522295161, guid: 62444dd60f3dcdc43bfbb0a6fd655ac2, type: 3}
---- !u!114 &5068561916498145793
+  _template: {fileID: 3695286127964551687, guid: 07b113b46ad3c5a4b9d057670638a60b,
+    type: 3}
+  _spawnPoint: {fileID: 0}
+--- !u!114 &2805477365229900162
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4575415566767011325}
+  m_GameObject: {fileID: 8366816940452825179}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e4b9e9a4d534ee42b6c01e95c527f99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _attackController: {fileID: 3612953516879761136}
-  _useAction: {fileID: 1655029302516153314, guid: 4a9283cae085bff4689999b3fff50955,
+  _attackController: {fileID: 3388850950041117648}
+  _useAction: {fileID: 1466557997184087384, guid: 4a9283cae085bff4689999b3fff50955,
     type: 3}
   _cancelAction: {fileID: 7116879016728177858, guid: 4a9283cae085bff4689999b3fff50955,
     type: 3}
-  _onlySceneLayer: 1
+  _onlySceneLayer: 0

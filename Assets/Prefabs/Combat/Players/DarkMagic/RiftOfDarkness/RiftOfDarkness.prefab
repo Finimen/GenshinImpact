@@ -9694,6 +9694,7 @@ GameObject:
   - component: {fileID: 1056825202946675324}
   - component: {fileID: 3695286127964551687}
   - component: {fileID: 4060801377630262232}
+  - component: {fileID: -3953000558491437289}
   m_Layer: 0
   m_Name: RiftOfDarkness
   m_TagString: Untagged
@@ -9781,6 +9782,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _template: {fileID: 1767121561221893691, guid: 8ca5067c67cace04fa433e1d4997f0a9,
     type: 3}
+--- !u!114 &-3953000558491437289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353120447169975696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: badee4537d9baa1419425cc7255f4380, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _current: 0
+  _levels:
+  - Speed: 50
+    Damage: 250
+  - Speed: 60
+    Damage: 275
+  - Speed: 65
+    Damage: 300
+  - Speed: 70
+    Damage: 325
+  - Speed: 75
+    Damage: 350
 --- !u!1 &6177198811865876395
 GameObject:
   m_ObjectHideFlags: 0

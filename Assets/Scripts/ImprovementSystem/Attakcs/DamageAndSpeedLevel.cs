@@ -6,7 +6,7 @@ namespace Assets.Scripts.CombatSystem
     [Serializable]
     public struct DamageAndSpeedLevel
     {
-        public float Speed;
-        public float Damage;
+        [Delayed] public float Speed;
+        [Delayed] public float Damage;
     }
 }

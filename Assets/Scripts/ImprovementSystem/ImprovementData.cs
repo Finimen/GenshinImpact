@@ -25,14 +25,22 @@ namespace Assets.Scripts.ImprovementSystem
 
         public void Buy()
         {
-            if(State != ImprovementState.AbleToBuy)
+            if (State != ImprovementState.AbleToBuy)
             {
                 throw new Exception();
             }
 
-            State = ImprovementState.Purchased;
+            SetState(ImprovementState.Purchased);
+        }
 
-            OnUpdated?.Invoke();
+        public void SetState(ImprovementState state, bool invokeAction = true)
+        {
+            State = state;
+
+            if (invokeAction)
+            {
+                OnUpdated?.Invoke();
+            }
         }
     }
 }

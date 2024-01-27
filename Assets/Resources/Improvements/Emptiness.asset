@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: Emptiness
   m_EditorClassIdentifier: 
-  <IsPurchased>k__BackingField: 0
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
   <Template>k__BackingField: {fileID: 0}

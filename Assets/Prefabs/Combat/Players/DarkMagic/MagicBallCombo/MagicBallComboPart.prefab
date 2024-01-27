@@ -9696,9 +9696,9 @@ GameObject:
   - component: {fileID: 1097290499622054840}
   - component: {fileID: -8421226204134379085}
   - component: {fileID: 8474456312695203127}
-  - component: {fileID: 4785487639093667291}
+  - component: {fileID: 2065777801122675410}
   m_Layer: 0
-  m_Name: MagicBall
+  m_Name: MagicBallComboPart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9713,8 +9713,8 @@ Transform:
   m_GameObject: {fileID: 3682298331472676035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 26.75, y: 0, z: 29}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 29.420076, y: -6.9699874, z: 22.606571}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4881935588891160738}
@@ -9742,7 +9742,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.45
+  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &674371040073394445
 Rigidbody:
@@ -9783,14 +9783,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0871fdd1a5dfbd4bbdccc83481dfbba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _staminaPrice: 10
+  _staminaPrice: 15
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
   _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
     type: 3}
-  _speed: 37.5
-  _damage: 35
+  _speed: 50
+  _damage: 30
   _delay: 1
   _hideOnAwake: 1
 --- !u!114 &-8421226204134379085
@@ -9824,7 +9824,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _template: {fileID: 1767121561221893691, guid: 8ca5067c67cace04fa433e1d4997f0a9,
     type: 3}
---- !u!114 &4785487639093667291
+--- !u!114 &2065777801122675410
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9838,12 +9838,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _current: 0
   _levels:
-  - Speed: 32.5
-    Damage: 25
-  - Speed: 35
+  - Speed: 50
     Damage: 30
-  - Speed: 37.5
+  - Speed: 55
     Damage: 35
+  - Speed: 60
+    Damage: 40
+  - Speed: 65
+    Damage: 45
+  - Speed: 70
+    Damage: 50
 --- !u!1 &4571920685609207332
 GameObject:
   m_ObjectHideFlags: 0

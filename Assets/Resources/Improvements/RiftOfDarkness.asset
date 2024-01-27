@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: RiftOfDarkness
   m_EditorClassIdentifier: 
-  <IsPurchased>k__BackingField: 0
-  <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
+  <State>k__BackingField: 2
+  <ExperiencePointsPrice>k__BackingField: 1
+  <AttackImprovement>k__BackingField: {fileID: -3953000558491437289, guid: fb8e03fa818ebfa40af8942384acf47f,
     type: 3}
   <Template>k__BackingField: {fileID: 6945991639443704177, guid: 2321ecb90e3de414d996eb6dbd960cfc,
     type: 3}
