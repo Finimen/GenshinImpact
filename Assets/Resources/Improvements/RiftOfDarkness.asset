@@ -15,7 +15,8 @@ MonoBehaviour:
   <IsPurchased>k__BackingField: 0
   <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
-  <Template>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 6945991639443704177, guid: 2321ecb90e3de414d996eb6dbd960cfc,
+    type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 9bc94cb3a9b46e1438529c5769eed1a1,
     type: 3}
   <Name>k__BackingField: Rift Of Darkness

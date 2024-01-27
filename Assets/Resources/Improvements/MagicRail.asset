@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <IsPurchased>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 0}
-  <Template>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 3388850950041117648, guid: 37eeb1b3c18d8254db1821f297e3b1c5,
+    type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 7089dc3c69be59c47b885067f3f33596,
     type: 3}
   <Name>k__BackingField: Magic Rail

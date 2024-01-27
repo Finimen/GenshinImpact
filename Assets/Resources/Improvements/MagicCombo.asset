@@ -15,7 +15,8 @@ MonoBehaviour:
   <IsPurchased>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
-  <Template>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 3561534355409516065, guid: 7acf4749ee7e88649b225877f37387b5,
+    type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: a0e3eec3777c423488ae28bd88eda378,
     type: 3}
   <Name>k__BackingField: Magic Combo

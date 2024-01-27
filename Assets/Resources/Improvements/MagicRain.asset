@@ -15,7 +15,8 @@ MonoBehaviour:
   <IsPurchased>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 4785487639093667291, guid: 6e303c769e4e95341abd50632a2079e3,
     type: 3}
-  <Template>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 3612953516879761136, guid: 57bbb043e5a705e47a4f026053e43061,
+    type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: e8eb3344cef530343b26734f9924f59e,
     type: 3}
   <Name>k__BackingField: Magic Rain
