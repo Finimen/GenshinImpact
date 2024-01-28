@@ -1032,6 +1032,23 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.39296547
       objectReference: {fileID: 0}
+    - target: {fileID: 3555958623421478997, guid: 38e47d3758f35bf4e845c49c8911d639,
+        type: 3}
+      propertyPath: _immunities.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3555958623421478997, guid: 38e47d3758f35bf4e845c49c8911d639,
+        type: 3}
+      propertyPath: _immunities.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 186fa7376592bca488d63fb02deda8f4,
+        type: 2}
+    - target: {fileID: 3555958623421478997, guid: 38e47d3758f35bf4e845c49c8911d639,
+        type: 3}
+      propertyPath: _immunities.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 270a184367c063047a6c18c12cc9a98d,
+        type: 2}
     - target: {fileID: 6329928517228387492, guid: 38e47d3758f35bf4e845c49c8911d639,
         type: 3}
       propertyPath: m_Name

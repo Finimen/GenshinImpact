@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57c5ee35bc288a046973af79ad44ea17, type: 3}
-  m_Name: LiteDamageDebuff
+  m_Name: DelayedInstantDamage
   m_EditorClassIdentifier: 
-  _damagePerTick: 5
-  _tickTime: 1
-  _ticks: 10
+  <DamageType>k__BackingField: {fileID: 11400000, guid: 041a8439309ac2e4984914c9149b0251,
+    type: 2}
+  _damagePerTick: 100
+  _tickTime: 5
+  _ticks: 1

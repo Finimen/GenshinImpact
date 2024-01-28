@@ -1,6 +1,7 @@
 using Assets.Scripts.BuffSystem;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.ImmunitySystem;
 using Assets.Scripts.Units;
 using System;
 using System.Collections;
@@ -34,6 +35,7 @@ namespace Assets.Scripts.UnitSystem
 
         [Space(25)]
         [SerializeField] private List<BaseBuff> _buffs = new List<BaseBuff>();
+        [SerializeField] private List<BaseImmunity> _immunities = new List<BaseImmunity>();
 
         private Coroutine _attackCoroutine;
 
@@ -49,7 +51,18 @@ namespace Assets.Scripts.UnitSystem
 
         public void AddBuff(BaseBuff buff)
         {
-            _buffs.Add(buff);
+            foreach(var immunity in _immunities)
+            {
+                if(immunity.DamageType == buff.DamageType)
+                {
+                    immunity.Use(buff);
+                }
+            }
+
+            if (!buff.IsCompleted)
+            {
+                _buffs.Add(buff);
+            }
         }
 
         public void RemoveBuff(BaseBuff buff)
@@ -139,8 +152,10 @@ namespace Assets.Scripts.UnitSystem
                 {
                     _buffs.Remove(_buffs[i]);
                 }
-
-                _buffs[i].Tick(deltaTime);
+                else
+                {
+                    _buffs[i].Tick(deltaTime);
+                }
             }
         }
 

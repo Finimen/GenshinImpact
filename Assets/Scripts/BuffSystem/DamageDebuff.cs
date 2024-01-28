@@ -18,13 +18,23 @@ namespace Assets.Scripts.BuffSystem
 
         }
 
+        public override void ChangeThreshold(float amount)
+        {
+            base.ChangeThreshold(amount);
+
+            if(_damagePerTick <= _threshold)
+            {
+                IsCompleted = true;
+            }
+        }
+
         public override void Tick(float deltaTime)
         {
             _tickCounter += deltaTime;
 
             if (_tickCounter > _tickTime)
             {
-                _handler.GetDamage(_damagePerTick);
+                _handler.GetDamage((_damagePerTick - _threshold)* _efficiency);
 
                 _tickCounter = 0;
                 _currentTick++;
