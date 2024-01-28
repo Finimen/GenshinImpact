@@ -1,3 +1,4 @@
+using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,8 @@ namespace Assets.Scripts.DebugSystem
 {
     public class DamageableParticles : MonoBehaviour
     {
+        [SerializeField] private DamageType _damageType;
+
         [SerializeField] private int _damagePerHit;
 
         [Inject] private PlayerUnit _player;
@@ -21,7 +24,7 @@ namespace Assets.Scripts.DebugSystem
 
             if (numEnter > 0)
             {
-                _player.GetDamage(_damagePerHit * numEnter);
+                _player.GetDamage(_damagePerHit * numEnter, _damageType);
             }
         }
 

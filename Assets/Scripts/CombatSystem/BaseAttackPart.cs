@@ -1,3 +1,4 @@
+using Assets.Scripts.DamageableSystem;
 using UnityEngine;
 using Zenject;
 
@@ -5,6 +6,7 @@ namespace Assets.Scripts.CombatSystem
 {
     public class BaseAttackPart : MonoBehaviour
     {
+        [SerializeField] protected DamageType _damageType;
         [SerializeField] protected int _staminaPrice = 100;
 
         [SerializeField] protected float _lifeTime = 10;

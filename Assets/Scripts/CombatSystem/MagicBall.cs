@@ -1,7 +1,6 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
 using UnityEngine;
-using static Assets.Scripts.ImprovementSystem.MagicBallImprovement;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -20,6 +19,10 @@ namespace Assets.Scripts.CombatSystem
 
         protected virtual void Start()
         {
+            if(TargetPoint == Vector3.zero)
+            {
+                TargetPoint = transform.position - Vector3.up;
+            }
             _direction = (transform.position - TargetPoint).normalized;
         }
 
@@ -68,7 +71,7 @@ namespace Assets.Scripts.CombatSystem
                 var damage = (int)(_damage * _getDamageMultiplier);
 
                 var enemy = other.GetComponentInParent<DamageableObject>();
-                enemy.GetDamage(damage, false);
+                enemy.GetDamage(damage, _damageType);
 
                 SpawnDamageText(damage, enemy);
             }

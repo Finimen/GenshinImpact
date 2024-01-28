@@ -1148,7 +1148,7 @@ PrefabInstance:
     - target: {fileID: 1472955987576002536, guid: a948acd9fdf126c46a30854b3f01a20c,
         type: 3}
       propertyPath: _experiencePoints
-      value: 5
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1609496001997838619, guid: a948acd9fdf126c46a30854b3f01a20c,
         type: 3}

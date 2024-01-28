@@ -252,6 +252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 35
+  _damageType: {fileID: 11400000, guid: e0a99edac9e22db4e8b1883e9ce13bee, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!1 &1579055348906062954
 GameObject:
@@ -995,6 +996,10 @@ MonoBehaviour:
   _health: 100
   _stamina: 100
   _infinityStamina: 0
+  _spawnPoints: []
+  _buffs: []
+  _immunities: []
+  _damageImmunities: []
 --- !u!114 &5353969675567204082
 MonoBehaviour:
   m_ObjectHideFlags: 0

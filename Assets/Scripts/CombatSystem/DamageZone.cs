@@ -6,6 +6,8 @@ namespace Assets.Scripts.CombatSystem
     public class DamageZone : MonoBehaviour
     {
         [SerializeField] private int _damage = 50;
+        
+        [SerializeField] private DamageType _damageType;
 
         [field:SerializeField] public bool DamageEnabled { get; set; } = true;
 
@@ -13,7 +15,7 @@ namespace Assets.Scripts.CombatSystem
         {
             if(DamageEnabled && other.GetComponentInParent<DamageableObject>() != null)
             {
-                other.GetComponentInParent<DamageableObject>().GetDamage(_damage);
+                other.GetComponentInParent<DamageableObject>().GetDamage(_damage, _damageType);
             }
         }
     }

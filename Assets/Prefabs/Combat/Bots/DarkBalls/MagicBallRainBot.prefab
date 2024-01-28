@@ -19764,6 +19764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be7a5960c5ad3754bb2dd77a77d17d58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damageType: {fileID: 11400000, guid: f037616af8045fd48a9d031f7bc0427a, type: 2}
   _staminaPrice: 50
   _lifeTime: 15
   _minDamageMultiplier: 0.75

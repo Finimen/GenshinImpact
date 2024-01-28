@@ -1,7 +1,6 @@
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.UI;
 using UnityEngine;
-using static Assets.Scripts.ImprovementSystem.RiftOfDarknessImprovement;
 
 namespace Assets.Scripts.CombatSystem
 {
@@ -47,7 +46,7 @@ namespace Assets.Scripts.CombatSystem
                 var damage = (int)(_damage * _getDamageMultiplier);
 
                 var enemy = other.GetComponentInParent<DamageableObject>();
-                enemy.GetDamage(damage, false);
+                enemy.GetDamage(damage, _damageType);
 
                 SpawnDamageText(damage, enemy);
             }

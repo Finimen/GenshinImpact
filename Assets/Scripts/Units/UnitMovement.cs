@@ -12,6 +12,7 @@ namespace Assets.Scripts.UnitSystem
         [SerializeField] private NavMeshAgent _agent;
 
         private Unit _unit;
+        private float _defaultAgentSpeed;
 
         private void Enable()
         {
@@ -45,12 +46,30 @@ namespace Assets.Scripts.UnitSystem
 
             _unit.OnAttackStarted += Disable;
             _unit.OnAttackCompleted += Enable;
+
+            if(_agent != null)
+            {
+                _defaultAgentSpeed = _agent.speed;
+            }
         }
 
         private void OnDisable()
         {
             _unit.OnAttackStarted -= Disable;
             _unit.OnAttackCompleted -= Enable;
+        }
+
+        private void Update()
+        {
+            if(_mover != null)
+            {
+                _mover.SetMultiplierSpeed(_unit.SpeedFactor);
+            }
+            
+            if( _agent != null)
+            {
+                _agent.speed = _defaultAgentSpeed * _unit.SpeedFactor;
+            }
         }
     }
 }

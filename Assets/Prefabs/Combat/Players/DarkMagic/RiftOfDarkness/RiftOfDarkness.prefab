@@ -9760,6 +9760,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19cc449b4397958459d1b3fce25f04eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damageType: {fileID: 11400000, guid: f037616af8045fd48a9d031f7bc0427a, type: 2}
   _staminaPrice: 25
   _lifeTime: 10
   _minDamageMultiplier: 0.75
@@ -9794,6 +9795,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: badee4537d9baa1419425cc7255f4380, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <IncreaseLevelPrice>k__BackingField: 1
   _current: 0
   _levels:
   - Speed: 50

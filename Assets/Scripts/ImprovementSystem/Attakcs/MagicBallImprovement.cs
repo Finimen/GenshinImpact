@@ -1,5 +1,4 @@
 using Assets.Scripts.CombatSystem;
-using System;
 using UnityEngine;
 
 namespace Assets.Scripts.ImprovementSystem 
@@ -12,6 +11,7 @@ namespace Assets.Scripts.ImprovementSystem
         [SerializeField] private DamageAndSpeedLevel[] _levels = new DamageAndSpeedLevel[0];
 
         public override int Levels => _levels.Length;
+        public override int CurrentLevel => _current;
 
         public override void SetLevel(int id)
         {
@@ -22,7 +22,7 @@ namespace Assets.Scripts.ImprovementSystem
 
         public override void TryIncreaseLevel()
         {
-            if(_current < _levels.Length)
+            if(_current < _levels.Length - 1)
             {
                 SetLevel(_current + 1);
             }

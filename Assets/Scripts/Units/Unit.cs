@@ -1,13 +1,16 @@
+using Assets.Scripts.BuffSystem;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.ImmunitySystem;
 using Assets.Scripts.Units;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
 {
-    public class Unit : DamageableObject, IStaminaHandler
+    public class Unit : DamageableObject, IStaminaHandler, IBuffable
     {
         [Serializable]
         private struct AttackSpawnPoint
@@ -30,17 +33,56 @@ namespace Assets.Scripts.UnitSystem
         [Space(25)]
         [SerializeField] private AttackSpawnPoint[] _spawnPoints;
 
+        [Space(25)]
+        [SerializeField] private List<BaseBuff> _buffs = new List<BaseBuff>();
+        [SerializeField] private List<BaseBuffImmunity> _immunities = new List<BaseBuffImmunity>();
+        [SerializeField] private List<DamageImmunity> _damageImmunities = new List<DamageImmunity>();
+
         private Coroutine _attackCoroutine;
 
         private Vector3 _lastPosition;
+
+        public float SpeedFactor { get; private set; } = 1;
 
         public float MaxStamina { get; private set; }
         public float MovingSpeed { get; private set; }
 
         public float Stamina => _stamina;
-
         public bool IsGetting { get; protected set; }
         public AttackState AttackingState { get; private set; }
+
+        public void SetSpeedFactor(float amount)
+        {
+            SpeedFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
+        }
+
+        public void AddBuff(BaseBuff buff)
+        {
+            if(buff.OnlyOneBuff != null && _buffs.Contains(buff.OnlyOneBuff))
+            {
+                return;
+            }
+
+            foreach(var immunity in _immunities)
+            {
+                if(immunity.DamageType == buff.DamageType)
+                {
+                    immunity.Use(buff);
+                }
+            }
+
+            if (!buff.IsCompleted)
+            {
+                _buffs.Add(buff);
+            }
+        }
+
+        public void RemoveBuff(BaseBuff buff)
+        {
+            buff.RemoveBuffEffect();
+
+            _buffs.Remove(buff);
+        }
 
         public void DecreaseStamina(float amount)
         {
@@ -71,6 +113,25 @@ namespace Assets.Scripts.UnitSystem
 
             OnStaminaIncreased?.Invoke(_stamina);
             OnStaminaChanged?.Invoke(_stamina);
+        }
+
+        public override void GetDamage(float amount, DamageType damageType)
+        {
+            if(damageType != null)
+            {
+                foreach (var immunity in _damageImmunities)
+                {
+                    if (damageType == immunity.DamageType)
+                    {
+                        amount = immunity.Use(amount);
+                    }
+                }
+            }
+
+            if (amount > 0)
+            {
+                base.GetDamage(amount, damageType);
+            }
         }
 
         public void StartAttack(float time, AttackState state = AttackState.Default)
@@ -116,9 +177,26 @@ namespace Assets.Scripts.UnitSystem
             OnAttackCompleted?.Invoke();
         }
 
+        private void UpdateBuffs(float deltaTime)
+        {
+            for(int i = 0; i < _buffs.Count; i++)
+            {
+                if (_buffs[i].IsCompleted)
+                {
+                    _buffs.Remove(_buffs[i]);
+                }
+                else
+                {
+                    _buffs[i].Tick(deltaTime);
+                }
+            }
+        }
+
         protected override void Awake()
         {
             base.Awake();
+
+            SpeedFactor = 1;
 
             MaxStamina = Stamina;
         }
@@ -128,6 +206,8 @@ namespace Assets.Scripts.UnitSystem
             MovingSpeed = (transform.position - _lastPosition).magnitude;
 
             _lastPosition = transform.position;
+
+            UpdateBuffs(Time.fixedDeltaTime);
         }
     }
 }
