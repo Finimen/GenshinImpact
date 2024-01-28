@@ -11,6 +11,7 @@ namespace Assets.Scripts.ImprovementSystem
         [SerializeField] private DamageAndSpeedLevel[] _levels = new DamageAndSpeedLevel[0];
 
         public override int Levels => _levels.Length;
+        public override int CurrentLevel => _current;
 
         public override void SetLevel(int id)
         {

@@ -9836,6 +9836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97d7d42ef5d48bd4b835bfb6874bacf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <IncreaseLevelPrice>k__BackingField: 1
   _current: 0
   _levels:
   - Speed: 50

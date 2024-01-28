@@ -106,6 +106,10 @@ GameObject:
   - component: {fileID: 5098011890618382568}
   - component: {fileID: 1158178505766466473}
   - component: {fileID: 6256921613210491004}
+  - component: {fileID: 8004169769144213784}
+  - component: {fileID: 8938995894483692995}
+  - component: {fileID: 8111119462214572294}
+  - component: {fileID: 3826250338360213308}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -149,6 +153,10 @@ MonoBehaviour:
   - {fileID: 1158178505766466473}
   - {fileID: 6874276022343635434}
   - {fileID: 6256921613210491004}
+  - {fileID: 8004169769144213784}
+  - {fileID: 8938995894483692995}
+  - {fileID: 8111119462214572294}
+  - {fileID: 3826250338360213308}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -257,6 +265,58 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _handler: {fileID: 0}
+--- !u!114 &8004169769144213784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667016311241540061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6df711d7a3bbb4478cc7e0a008c5bc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _main: {fileID: 0}
+--- !u!114 &8938995894483692995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667016311241540061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffff265f428856248b37caa654504d60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _main: {fileID: 0}
+--- !u!114 &8111119462214572294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667016311241540061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6897e335ae10348a937c15fcde25d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _main: {fileID: 0}
+--- !u!114 &3826250338360213308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667016311241540061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77aae658b13f4cc4683f6218d15f65c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _settings: {fileID: 11400000, guid: 7698cd7380f5f694ebfb2fb48eff465b, type: 2}
 --- !u!1 &2250816928671225630
 GameObject:
   m_ObjectHideFlags: 0
@@ -557,7 +617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f80c3ad71870bc4da901165d02e2722, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _changeActive: 9
+  _changeActive: 127
   _disableOnStart: 1
 --- !u!1 &8190257989965486827
 GameObject:

@@ -1,3 +1,5 @@
+using Assets.Scripts.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -16,6 +18,7 @@ namespace Assets.Scripts.ImprovementSystem
         
         [Space(25)]
         [SerializeField] private Image _status;
+        [SerializeField] private TMP_Text _level;
 
         [Space(25)]
         [SerializeField] private Transform _parent;
@@ -24,6 +27,7 @@ namespace Assets.Scripts.ImprovementSystem
 
         [Inject] private PlayerImprovementChanger _changer;
         [Inject] private ImprovementPanel _panel;
+        [Inject] private TextColorsSettings _colorsSettings;
 
         private Button _button;
 
@@ -92,6 +96,26 @@ namespace Assets.Scripts.ImprovementSystem
             foreach (var next in _next)
             {
                 next.UpdateStatus();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            if(_improvement.State == ImprovementState.Selected || _improvement.State == ImprovementState.Purchased)
+            {
+                if(_improvement.AttackImprovement != null 
+                    && _improvement.AttackImprovement.CurrentLevel + 1 >= _improvement.AttackImprovement.Levels)
+                {
+                    _level.text = $"<color={_colorsSettings.RewardHex}>{_improvement.AttackImprovement.CurrentLevel + 1}</color>";
+                }
+                else
+                {
+                    _level.text = $"{_improvement.AttackImprovement?.CurrentLevel + 1}";
+                }
+            }
+            else
+            {
+                _level.text = $"";
             }
         }
     }

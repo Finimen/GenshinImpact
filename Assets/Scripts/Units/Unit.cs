@@ -1,13 +1,15 @@
+using Assets.Scripts.BuffSystem;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.Units;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
 {
-    public class Unit : DamageableObject, IStaminaHandler
+    public class Unit : DamageableObject, IStaminaHandler, IBuffable
     {
         [Serializable]
         private struct AttackSpawnPoint
@@ -30,6 +32,9 @@ namespace Assets.Scripts.UnitSystem
         [Space(25)]
         [SerializeField] private AttackSpawnPoint[] _spawnPoints;
 
+        [Space(25)]
+        [SerializeField] private List<BaseBuff> _buffs = new List<BaseBuff>();
+
         private Coroutine _attackCoroutine;
 
         private Vector3 _lastPosition;
@@ -41,6 +46,16 @@ namespace Assets.Scripts.UnitSystem
 
         public bool IsGetting { get; protected set; }
         public AttackState AttackingState { get; private set; }
+
+        public void AddBuff(BaseBuff buff)
+        {
+            _buffs.Add(buff);
+        }
+
+        public void RemoveBuff(BaseBuff buff)
+        {
+            _buffs.Remove(buff);
+        }
 
         public void DecreaseStamina(float amount)
         {
@@ -116,6 +131,19 @@ namespace Assets.Scripts.UnitSystem
             OnAttackCompleted?.Invoke();
         }
 
+        private void UpdateBuffs(float deltaTime)
+        {
+            for(int i = 0; i < _buffs.Count; i++)
+            {
+                if (_buffs[i].IsCompleted)
+                {
+                    _buffs.Remove(_buffs[i]);
+                }
+
+                _buffs[i].Tick(deltaTime);
+            }
+        }
+
         protected override void Awake()
         {
             base.Awake();
@@ -128,6 +156,8 @@ namespace Assets.Scripts.UnitSystem
             MovingSpeed = (transform.position - _lastPosition).magnitude;
 
             _lastPosition = transform.position;
+
+            UpdateBuffs(Time.fixedDeltaTime);
         }
     }
 }
