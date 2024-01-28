@@ -11,6 +11,13 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         private CharacterMover _mover;
 
+        private void ReadRotateInput()
+        {
+            var delta = _input.Gameplay.MouseHorizontal.ReadValue<float>() * _sensitivity;
+
+            _mover.RotateInput = delta;
+        }
+
         private void OnEnable()
         {
             _input = new MainInput();
@@ -34,13 +41,6 @@ namespace Assets.Scripts.CharacterMovementSystem
             _mover.RunningInput = _input.Gameplay.Run.IsPressed();
 
             ReadRotateInput();
-        }
-
-        private void ReadRotateInput()
-        {
-            var delta = _input.Gameplay.MouseHorizontal.ReadValue<float>() * _sensitivity;
-
-            _mover.RotateInput = delta;
         }
     }
 }

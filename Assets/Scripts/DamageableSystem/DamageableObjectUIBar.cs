@@ -25,28 +25,6 @@ namespace Assets.Scripts.DamageableSystem
 
         private float _maxHealth;
 
-        private void Reset()
-        {
-            _maxHealthColor = Color.green;
-            _minHealthColor = Color.red;
-        }
-
-        private void OnEnable()
-        {
-            _damageableObject.OnHealthChanged += UpdateIU;
-
-            _maxHealth = _damageableObject.Health;
-            UpdateIU(_damageableObject.MaxHealth);
-        }
-
-        private void OnDisable()
-        {
-            _damageableObject.OnHealthChanged -= UpdateIU;
-
-            _tween1?.Kill();
-            _tween2?.Kill();
-        }
-
         private void UpdateIU(float health)
         {
             float amountValue = health / _maxHealth;
@@ -76,6 +54,28 @@ namespace Assets.Scripts.DamageableSystem
                 .Append(_amount.DOColor(Color.Lerp(_minHealthColor, _maxHealthColor, amount), duration / 2))
                 .AppendInterval(duration)
                 .Append(_amount.DOFade(0, duration));
+        }
+
+        private void Reset()
+        {
+            _maxHealthColor = Color.green;
+            _minHealthColor = Color.red;
+        }
+
+        private void OnEnable()
+        {
+            _damageableObject.OnHealthChanged += UpdateIU;
+
+            _maxHealth = _damageableObject.Health;
+            UpdateIU(_damageableObject.MaxHealth);
+        }
+
+        private void OnDisable()
+        {
+            _damageableObject.OnHealthChanged -= UpdateIU;
+
+            _tween1?.Kill();
+            _tween2?.Kill();
         }
     }
 }

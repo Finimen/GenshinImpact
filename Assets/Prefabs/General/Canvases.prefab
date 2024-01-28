@@ -2220,7 +2220,7 @@ GameObject:
   - component: {fileID: 5402490533901654567}
   - component: {fileID: 5109910965191740086}
   m_Layer: 0
-  m_Name: Ability (1)
+  m_Name: State
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4331,7 +4331,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4647f7fc7e4f9644c81dd947adb497e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _handler: {fileID: 0}
   _canvas: {fileID: 3989180272935680069}
   _rewards: {fileID: 4169172754448861302}
 --- !u!224 &1815194680180219301 stripped

@@ -13,28 +13,14 @@ namespace Assets.Scripts.UnitSystem
 
         private Unit _unit;
 
-        private void OnEnable()
-        {
-            _unit = GetComponent<Unit>();
-
-            _unit.OnAttackStarted += Disable;
-            _unit.OnAttackCompleted += Enable;
-        }
-
-        private void OnDisable()
-        {
-            _unit.OnAttackStarted -= Disable;
-            _unit.OnAttackCompleted -= Enable;
-        }
-
         private void Enable()
         {
-            if(_mover != null)
+            if (_mover != null)
             {
                 _mover.enabled = true;
             }
 
-            if(_agent != null)
+            if (_agent != null)
             {
                 _agent.isStopped = false;
             }
@@ -51,6 +37,20 @@ namespace Assets.Scripts.UnitSystem
             {
                 _agent.isStopped = true;
             }
+        }
+
+        private void OnEnable()
+        {
+            _unit = GetComponent<Unit>();
+
+            _unit.OnAttackStarted += Disable;
+            _unit.OnAttackCompleted += Enable;
+        }
+
+        private void OnDisable()
+        {
+            _unit.OnAttackStarted -= Disable;
+            _unit.OnAttackCompleted -= Enable;
         }
     }
 }

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
+  m_Name: RiftOfDarkness
+  m_EditorClassIdentifier: 
+  <State>k__BackingField: 2
+  <ExperiencePointsPrice>k__BackingField: 1
+  <AttackImprovement>k__BackingField: {fileID: -3953000558491437289, guid: fb8e03fa818ebfa40af8942384acf47f,
+    type: 3}
+  <Template>k__BackingField: {fileID: 6945991639443704177, guid: 2321ecb90e3de414d996eb6dbd960cfc,
+    type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 9bc94cb3a9b46e1438529c5769eed1a1,
+    type: 3}
+  <Name>k__BackingField: Rift Of Darkness

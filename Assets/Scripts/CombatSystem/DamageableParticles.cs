@@ -15,21 +15,21 @@ namespace Assets.Scripts.DebugSystem
 
         private List<ParticleSystem.Particle> _enter = new List<ParticleSystem.Particle>();
 
+        private void OnParticleTrigger()
+        {
+            int numEnter = _system.GetTriggerParticles(ParticleSystemTriggerEventType.Enter, _enter);
+
+            if (numEnter > 0)
+            {
+                _player.GetDamage(_damagePerHit * numEnter);
+            }
+        }
+
         private void Start()
         {
             _system = GetComponent<ParticleSystem>();
 
             _system.trigger.AddCollider(_player.Collider);
-        }
-
-        private void OnParticleTrigger()
-        {
-            int numEnter = _system.GetTriggerParticles(ParticleSystemTriggerEventType.Enter, _enter);
-            
-            if(numEnter > 0)
-            {
-                _player.GetDamage(_damagePerHit * numEnter);
-            }
         }
     }
 }

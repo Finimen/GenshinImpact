@@ -4,13 +4,15 @@ namespace Assets.Scripts.CombatSystem
 {
     public class StonesAttackAroundController : BaseAttackController
     {
-        [SerializeField] private Transform _spawnPoint;
-
+        [Space(25)]
         [SerializeField] private GameObject _template;
+        [SerializeField] private AttackSpawnType _attackSpawnType;
 
         protected override void CreateAttack()
         {
-            _container.InstantiatePrefab(_template, _spawnPoint.position, _spawnPoint.rotation, _parentsSettings.AttacksParent);
+            var spawnPoint = _handler.GetSpawnPoint(_attackSpawnType);
+
+            _container.InstantiatePrefab(_template, spawnPoint.position, spawnPoint.rotation, _parentsSettings.AttacksParent);
 
             _reloadCoroutine = StartCoroutine(Reload());
         }

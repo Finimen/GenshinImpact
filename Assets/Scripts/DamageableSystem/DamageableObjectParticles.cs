@@ -11,14 +11,14 @@ namespace Assets.Scripts.DamageableSystem
 
         [Inject] private SceneParentsSettings _parentsSettings;
 
-        private void Start()
-        {
-            GetComponent<DamageableObject>().OnDamaged += SpawnParticles;
-        }
-
         private void SpawnParticles(float health)
         {
             Instantiate(_template, transform.position, transform.rotation, _parentsSettings.ParticlesParent);
+        }
+
+        private void Start()
+        {
+            GetComponent<DamageableObject>().OnDamaged += SpawnParticles;
         }
     }
 }

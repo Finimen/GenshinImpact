@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class BaseAttackWithTargetPlayerInput : BaseAttackPlayerInput
+    public class BaseAttackWithTargetPlayerInput : BaseAttackPlayerInput, IUseActionInput
     {
         [SerializeField] private BaseAttackControllerWithTarget _attackController;
 
@@ -16,26 +16,9 @@ namespace Assets.Scripts.CombatSystem
 
         public bool IsAiming { get; private set; }
 
-        private void OnEnable()
+        void IUseActionInput.SetAction(InputActionReference useAction)
         {
-            _useAction.action.Enable();
-
-            _useAction.action.started += OnStarted;
-            _useAction.action.canceled += OnCanceled;
-
-            _cancelAction.action.Enable();
-            _cancelAction.action.performed += (context) => Cancel();
-        }
-
-        private void OnDisable()
-        {
-            _useAction.action.Disable();
-            _cancelAction.action.Disable();
-
-            _useAction.action.started -= OnStarted;
-            _useAction.action.canceled -= OnCanceled;
-
-            _cancelAction.action.performed -= (context) => Cancel();
+            _useAction = useAction;
         }
 
         private void OnStarted(InputAction.CallbackContext context)
@@ -110,6 +93,28 @@ namespace Assets.Scripts.CombatSystem
                     _targetPoint = hit.point;
                 }
             }
+        }
+
+        private void OnEnable()
+        {
+            _useAction.action.Enable();
+
+            _useAction.action.started += OnStarted;
+            _useAction.action.canceled += OnCanceled;
+
+            _cancelAction.action.Enable();
+            _cancelAction.action.performed += (context) => Cancel();
+        }
+
+        private void OnDisable()
+        {
+            _useAction.action.Disable();
+            _cancelAction.action.Disable();
+
+            _useAction.action.started -= OnStarted;
+            _useAction.action.canceled -= OnCanceled;
+
+            _cancelAction.action.performed -= (context) => Cancel();
         }
     }
 }

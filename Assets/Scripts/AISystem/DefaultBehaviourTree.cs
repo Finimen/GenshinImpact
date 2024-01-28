@@ -21,36 +21,6 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected NavMeshAgent _agent;
 
-        protected override void Start()
-        {
-            _agent = GetComponent<NavMeshAgent>();
-
-            SetupContext();
-
-            _root = SetupTree();
-        }
-
-        private void OnDrawGizmosSelected()
-        {
-            Gizmos.color = Color.red;
-
-            foreach (var attack in _attacks)
-            {
-                Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
-            }
-
-            Gizmos.color = Color.yellow;
-
-            foreach (var attack in _attacksWithTarget)
-            {
-                Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
-            }
-
-            Gizmos.color = Color.blue;
-
-            Gizmos.DrawWireSphere(transform.position, _detectDistance);
-        }
-
         protected virtual void SetupContext()
         {
             SetData("Player", _player);
@@ -113,6 +83,36 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             });
 
             return attackSequence;
+        }
+
+        protected override void Start()
+        {
+            _agent = GetComponent<NavMeshAgent>();
+
+            SetupContext();
+
+            _root = SetupTree();
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+
+            foreach (var attack in _attacks)
+            {
+                Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
+            }
+
+            Gizmos.color = Color.yellow;
+
+            foreach (var attack in _attacksWithTarget)
+            {
+                Gizmos.DrawWireSphere(transform.position, attack.AttackDistance);
+            }
+
+            Gizmos.color = Color.blue;
+
+            Gizmos.DrawWireSphere(transform.position, _detectDistance);
         }
     }
 }
