@@ -19,6 +19,10 @@ namespace Assets.Scripts.CombatSystem
 
         protected virtual void Start()
         {
+            if(TargetPoint == Vector3.zero)
+            {
+                TargetPoint = transform.position - Vector3.up;
+            }
             _direction = (transform.position - TargetPoint).normalized;
         }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.ImmunitySystem
 {
-    [CreateAssetMenu(menuName = "Immunity/Threshold")]
+    [CreateAssetMenu(menuName = "Combat/Immunity/Threshold")]
     public class ThresholdImmunity : BaseBuffImmunity
     {
         [SerializeField] private float _value = 1f;

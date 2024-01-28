@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 008bf940383cbb749b2ab7b62409ea9c, type: 3}
   m_Name: LiteStaminaDebuff
   m_EditorClassIdentifier: 
+  <DamageType>k__BackingField: {fileID: 11400000, guid: 041a8439309ac2e4984914c9149b0251,
+    type: 2}

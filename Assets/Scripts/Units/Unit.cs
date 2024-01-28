@@ -42,16 +42,27 @@ namespace Assets.Scripts.UnitSystem
 
         private Vector3 _lastPosition;
 
+        public float SpeedFactor { get; private set; } = 1;
+
         public float MaxStamina { get; private set; }
         public float MovingSpeed { get; private set; }
 
         public float Stamina => _stamina;
-
         public bool IsGetting { get; protected set; }
         public AttackState AttackingState { get; private set; }
 
+        public void SetSpeedFactor(float amount)
+        {
+            SpeedFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
+        }
+
         public void AddBuff(BaseBuff buff)
         {
+            if(buff.OnlyOneBuff != null && _buffs.Contains(buff.OnlyOneBuff))
+            {
+                return;
+            }
+
             foreach(var immunity in _immunities)
             {
                 if(immunity.DamageType == buff.DamageType)
@@ -68,6 +79,8 @@ namespace Assets.Scripts.UnitSystem
 
         public void RemoveBuff(BaseBuff buff)
         {
+            buff.RemoveBuffEffect();
+
             _buffs.Remove(buff);
         }
 
@@ -182,6 +195,8 @@ namespace Assets.Scripts.UnitSystem
         protected override void Awake()
         {
             base.Awake();
+
+            SpeedFactor = 1;
 
             MaxStamina = Stamina;
         }

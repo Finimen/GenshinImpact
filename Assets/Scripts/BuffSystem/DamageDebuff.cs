@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.BuffSystem
 {
-    [CreateAssetMenu(menuName = "Buffs/DamageDebuff")]
+    [CreateAssetMenu(menuName = "Combat/Buffs/DamageDebuff")]
     public class DamageDebuff : BaseBuff
     {
         [SerializeField] private float _damagePerTick = 5;

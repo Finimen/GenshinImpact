@@ -12,6 +12,7 @@ namespace Assets.Scripts.BuffSystem
         protected float _threshold = 0;
 
         [field: SerializeField] public DamageType DamageType { get; private set; }
+        [field: SerializeField] public BaseBuff OnlyOneBuff { get; private set; }
 
         public virtual bool IsCompleted { get; protected set; }
 
@@ -39,6 +40,11 @@ namespace Assets.Scripts.BuffSystem
         public virtual void ChangeThreshold(float amount)
         {
             _threshold += amount;
+        }
+
+        public virtual void RemoveBuffEffect()
+        {
+
         }
 
         protected BaseBuff(Unit handler)

@@ -22,9 +22,16 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         private Rigidbody _rigidBody;
 
+        private float _multiplierSpeed = 1;
+
         public Vector2 MoveInput { get; set; }
         public float RotateInput { get; set; }
         public bool RunningInput { get; set; }
+
+        public void SetMultiplierSpeed(float multiplier)
+        {
+            _multiplierSpeed = multiplier;
+        }
 
         private void Start()
         {
@@ -42,7 +49,7 @@ namespace Assets.Scripts.CharacterMovementSystem
         {
             var input = new Vector3(MoveInput.x, 0, MoveInput.y);
 
-            var currentSpeed = _walkSpeed;
+            var currentSpeed = _walkSpeed * _multiplierSpeed;
 
             if (input.z < 0 || Mathf.Abs(input.z) < Mathf.Abs(input.y))
             {
@@ -50,7 +57,7 @@ namespace Assets.Scripts.CharacterMovementSystem
             }
             else if (RunningInput  && _staminaHandler.Stamina >= _staminaRunPrice)
             {
-                currentSpeed = _runSpeed;
+                currentSpeed = _runSpeed * _multiplierSpeed;
 
                 _staminaHandler.DecreaseStamina(_staminaRunPrice);
             }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.ImmunitySystem
 {
-    [CreateAssetMenu(menuName = "Immunity/DamageImmunity")]
+    [CreateAssetMenu(menuName = "Combat/Immunity/DamageImmunity")]
     public class DamageImmunity : ScriptableObject
     {
         [SerializeField] private DamageType _damageType;

@@ -3,9 +3,15 @@ using UnityEngine;
 
 namespace Assets.Scripts.BuffSystem
 {
-    [CreateAssetMenu(menuName = "Buffs/SpeedDebuff")]
+    [CreateAssetMenu(menuName = "Combat/Buffs/SpeedDebuff")]
     public class SpeedDebuff : BaseBuff
     {
+        [SerializeField] private float _speedFactor = .25f;
+        [SerializeField] private float _activeTime = 10;
+
+        private float _tickCounter;
+        private bool _isSlowed;
+
         public SpeedDebuff(Unit handler) : base(handler)
         {
 
@@ -13,7 +19,26 @@ namespace Assets.Scripts.BuffSystem
 
         public override void Tick(float deltaTime)
         {
-            throw new System.NotImplementedException();
+            if(!_isSlowed)
+            {
+                _handler.SetSpeedFactor(-_speedFactor);
+
+                _isSlowed = true;
+            }
+
+            _tickCounter += deltaTime;
+
+            if(_tickCounter > _activeTime)
+            {
+                RemoveBuffEffect();
+
+                IsCompleted = true;
+            }
+        }
+
+        public override void RemoveBuffEffect()
+        {
+            _handler.SetSpeedFactor(+_speedFactor);
         }
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.DamageableSystem
 {
-    [CreateAssetMenu(menuName = "DamageType")]
+    [CreateAssetMenu(menuName = "Combat/DamageType")]
     public class DamageType : ScriptableObject
     {
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.ImmunitySystem
 {
-    [CreateAssetMenu(menuName = "Immunity/Multiplier")]
+    [CreateAssetMenu(menuName = "Combat/Immunity/Multiplier")]
     public class MultiplierImmunity : BaseBuffImmunity
     {
         [SerializeField, Range(-1, 1)] private float _multiplier = .5f;

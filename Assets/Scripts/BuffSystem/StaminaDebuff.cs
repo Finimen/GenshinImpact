@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.BuffSystem
 {
-    [CreateAssetMenu(menuName = "Buffs/StaminaDebuff")]
+    [CreateAssetMenu(menuName = "Combat/Buffs/StaminaDebuff")]
     public class StaminaDebuff : BaseBuff
     {
         public StaminaDebuff(Unit handler) : base(handler)

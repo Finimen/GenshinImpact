@@ -12,3 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5b5e5d0ab86d954a9e32105a4125851, type: 3}
   m_Name: LiteSpeedDebuff
   m_EditorClassIdentifier: 
+  <DamageType>k__BackingField: {fileID: 11400000, guid: 041a8439309ac2e4984914c9149b0251,
+    type: 2}
+  _speedFactor: 0.25
+  _activeTime: 5
