@@ -8,9 +8,9 @@ namespace Assets.Scripts.DamageableSystem
 
         [SerializeField, Range(0, 1)] private float _protection = .5f;
 
-        public override void GetDamage(float amount, bool heavyDamage = false)
+        public override void GetDamage(float amount, DamageType damageType)
         {
-            _handler.GetDamage(amount * (1 - _protection), heavyDamage);
+            _handler.GetDamage(amount * (1 - _protection), damageType);
         }
     }
 }

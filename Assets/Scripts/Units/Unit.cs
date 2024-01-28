@@ -35,7 +35,8 @@ namespace Assets.Scripts.UnitSystem
 
         [Space(25)]
         [SerializeField] private List<BaseBuff> _buffs = new List<BaseBuff>();
-        [SerializeField] private List<BaseImmunity> _immunities = new List<BaseImmunity>();
+        [SerializeField] private List<BaseBuffImmunity> _immunities = new List<BaseBuffImmunity>();
+        [SerializeField] private List<DamageImmunity> _damageImmunities = new List<DamageImmunity>();
 
         private Coroutine _attackCoroutine;
 
@@ -99,6 +100,25 @@ namespace Assets.Scripts.UnitSystem
 
             OnStaminaIncreased?.Invoke(_stamina);
             OnStaminaChanged?.Invoke(_stamina);
+        }
+
+        public override void GetDamage(float amount, DamageType damageType)
+        {
+            if(damageType != null)
+            {
+                foreach (var immunity in _damageImmunities)
+                {
+                    if (damageType == immunity.DamageType)
+                    {
+                        amount = immunity.Use(amount);
+                    }
+                }
+            }
+
+            if (amount > 0)
+            {
+                base.GetDamage(amount, damageType);
+            }
         }
 
         public void StartAttack(float time, AttackState state = AttackState.Default)

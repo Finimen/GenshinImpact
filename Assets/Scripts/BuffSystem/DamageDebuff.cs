@@ -34,7 +34,7 @@ namespace Assets.Scripts.BuffSystem
 
             if (_tickCounter > _tickTime)
             {
-                _handler.GetDamage((_damagePerTick - _threshold)* _efficiency);
+                _handler.GetDamage((_damagePerTick - _threshold)* _efficiency, null);
 
                 _tickCounter = 0;
                 _currentTick++;

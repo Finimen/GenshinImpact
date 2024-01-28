@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Assets.Scripts.ImmunitySystem
 {
     [CreateAssetMenu(menuName = "Immunity/Multiplier")]
-    public class MultiplierImmunity : BaseImmunity
+    public class MultiplierImmunity : BaseBuffImmunity
     {
         [SerializeField, Range(-1, 1)] private float _multiplier = .5f;
 
