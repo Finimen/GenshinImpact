@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c1b0bceafee603468b62137c2fc6408, type: 3}
+  m_Name: MainTextColors
+  m_EditorClassIdentifier: 
+  <LiteAttention>k__BackingField: {r: 0.9622642, g: 0.8189778, b: 0.41304737, a: 1}
+  <Attention>k__BackingField: {r: 1, g: 0.5663807, b: 0.33490568, a: 1}
+  <Reward>k__BackingField: {r: 0, g: 0.78431374, b: 0.7058824, a: 1}

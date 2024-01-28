@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f21302d29a44bbb46b7660909201dbad, type: 3}
-  m_Name: MainColorSettings
+  m_Name: MainImprovementColors
   m_EditorClassIdentifier: 
   _selected: {r: 0, g: 0.78431374, b: 0.7058824, a: 1}
   _purchased: {r: 0.9622642, g: 0.8189778, b: 0.41304737, a: 1}
