@@ -35,7 +35,7 @@ namespace Assets.Scripts.UnitSystem
 
             while(_unit.Stamina < _unit.MaxStamina)
             {
-                _unit.IncreaseStamina(_staminaPerFrame * Time.deltaTime);
+                _unit.IncreaseStamina(_staminaPerFrame * _unit.StaminaFactor * Time.deltaTime);
 
                 yield return null;
             }

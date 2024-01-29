@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <DamageType>k__BackingField: {fileID: 11400000, guid: 041a8439309ac2e4984914c9149b0251,
     type: 2}
-  _speedFactor: 0.5
+  <OnlyOneBuff>k__BackingField: {fileID: 0}
+  _speedFactor: -0.5
   _activeTime: 5

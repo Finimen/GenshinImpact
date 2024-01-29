@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class MagicBallCombo : BaseAttackPart
+    public class MagicBallCombo : AttackWithTarget
     {
         [Space(25)]
         [SerializeField] private float _randomOffset = 1;
@@ -23,8 +23,6 @@ namespace Assets.Scripts.CombatSystem
         [Space(25)]
         [SerializeField] private float _fadedTime = 1;
         [SerializeField] private int _fadedBalls = 50;
-
-        public Vector3 TargetPoint { get; set; }
 
         private IEnumerator SpawnBall(float _delay)
         {

@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class RiftOfDarknessController : BaseAttackControllerWithTarget
+    public class AttackWithTargetController : BaseAttackControllerWithTarget
     {
         [Space(25)]
-        [SerializeField] private RiftOfDarkness _template;
+        [SerializeField] private AttackWithTarget _template;
         [SerializeField] private AttackSpawnType _spawnType;
 
         public override bool UseAvailable => _reloadCoroutine == null && _handler.Stamina >= _template.StaminaPrice;
@@ -15,7 +15,7 @@ namespace Assets.Scripts.CombatSystem
             var spawnPoint = _handler.GetSpawnPoint(_spawnType);
 
             var newBall = _container.InstantiatePrefab(_template, spawnPoint.position, spawnPoint.rotation, _parentsSettings.AttacksParent)
-                .GetComponent<RiftOfDarkness>();
+                .GetComponent<AttackWithTarget>();
 
             newBall.TargetPoint = _targetPoint;
 

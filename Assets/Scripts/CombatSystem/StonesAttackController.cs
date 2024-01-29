@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class StonesAttackAroundController : BaseAttackController
+    public class StonesAttackController : BaseAttackController
     {
         [Space(25)]
         [SerializeField] private GameObject _template;
