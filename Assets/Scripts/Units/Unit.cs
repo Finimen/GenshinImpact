@@ -43,6 +43,7 @@ namespace Assets.Scripts.UnitSystem
         private Vector3 _lastPosition;
 
         public float SpeedFactor { get; private set; } = 1;
+        public float StaminaFactor { get; private set; } = 1;
 
         public float MaxStamina { get; private set; }
         public float MovingSpeed { get; private set; }
@@ -54,6 +55,11 @@ namespace Assets.Scripts.UnitSystem
         public void SetSpeedFactor(float amount)
         {
             SpeedFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
+        }
+
+        public void SetStaminaFactor(float amount)
+        {
+            StaminaFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
         }
 
         public void AddBuff(BaseBuff buff)
@@ -197,6 +203,8 @@ namespace Assets.Scripts.UnitSystem
             base.Awake();
 
             SpeedFactor = 1;
+
+            StaminaFactor = 1;
 
             MaxStamina = Stamina;
         }

@@ -21,7 +21,7 @@ namespace Assets.Scripts.BuffSystem
         {
             if(!_isSlowed)
             {
-                _handler.SetSpeedFactor(-_speedFactor);
+                _handler.SetSpeedFactor(_speedFactor);
 
                 _isSlowed = true;
             }
@@ -38,7 +38,7 @@ namespace Assets.Scripts.BuffSystem
 
         public override void RemoveBuffEffect()
         {
-            _handler.SetSpeedFactor(+_speedFactor);
+            _handler.SetSpeedFactor(-_speedFactor);
         }
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class RiftOfDarkness : BaseAttackPart
+    public class RiftOfDarkness : AttackWithTarget
     {
         [Space(25)]
         [SerializeField] private SplashDamageText _textTemplate;
@@ -14,8 +14,6 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private float _damage = 10;
 
         private Vector3 _direction;
-
-        public Vector3 TargetPoint { get; set; }
 
         public void SetParameters(DamageAndSpeedLevel level)
         {
