@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: AsterixRuins
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Asterix Ruins
+  <Clip>k__BackingField: {fileID: 8300000, guid: c7539e82f49a8554cae4b061c0ff1227,
+    type: 3}

@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: Er-RantelVillage
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Er-Rantel
+  <Clip>k__BackingField: {fileID: 8300000, guid: c6c5cd0ee2d7db447be3ac0e13978c23,
+    type: 3}

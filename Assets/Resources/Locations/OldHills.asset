@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: OldHills
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Old Hills
+  <Clip>k__BackingField: {fileID: 8300000, guid: c38584c2f7da9da44a2c277f1cb756d6,
+    type: 3}

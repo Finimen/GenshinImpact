@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: OldForest
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Old Forest
+  <Clip>k__BackingField: {fileID: 8300000, guid: ac699d8cc40c8f644ab5330e41d96588,
+    type: 3}

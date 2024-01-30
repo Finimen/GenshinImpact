@@ -9,15 +9,27 @@ namespace Assets.Scripts.LocationSystem
 
         [SerializeField] private LocationData _currentLocation;
 
+        private LocationData _last;
+
         public LocationData CurrentLocation => _currentLocation;
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.GetComponent<Location>())
             {
+                _last = Instantiate(_currentLocation);
+
                 _currentLocation = other.GetComponent<Location>().Data;
 
                 OnNewLocation?.Invoke();
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (other.GetComponent<Location>())
+            {
+                _currentLocation = _last;
             }
         }
     }

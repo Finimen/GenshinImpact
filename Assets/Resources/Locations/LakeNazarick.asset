@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: LakeNazarick
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Lake Nazarick
+  <Clip>k__BackingField: {fileID: 8300000, guid: 8b9cb98176c68a2409b2dc72d30e95a3,
+    type: 3}

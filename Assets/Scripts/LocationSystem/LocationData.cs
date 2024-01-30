@@ -6,5 +6,6 @@ namespace Assets.Scripts.LocationSystem
     public class LocationData : ScriptableObject
     {
         [field: SerializeField] public string Name { get; private set; }
+        [field: SerializeField] public AudioClip Clip { get; private set; }
     }
 }
