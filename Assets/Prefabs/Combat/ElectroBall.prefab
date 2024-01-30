@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 3120409529264521863}
   - component: {fileID: 5451425261585707618}
   - component: {fileID: 4052884055903918953}
+  - component: {fileID: -3342490333222779187}
   m_Layer: 0
   m_Name: ElectroBall
   m_TagString: Untagged
@@ -241,6 +242,25 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 52963852e7363a94d90c0d3f50020dac, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+--- !u!114 &-3342490333222779187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5696620707786632081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd773353677360a4995cc8ac6f2025fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _template: {fileID: 3000521099290520890, guid: 0521a79aaca157e49a397dfb8cee7f99,
+    type: 3}
+  _spawnPoint: {fileID: 5765591537973231410}
+  _parent: {fileID: 5765591537973231410}
+  _startDelay: 0
+  _loopCount: 1
+  _loopDelay: 5
 --- !u!1 &6360034705082109630
 GameObject:
   m_ObjectHideFlags: 0

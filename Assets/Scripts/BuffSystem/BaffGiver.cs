@@ -30,7 +30,10 @@ namespace Assets.Scripts.BuffSystem
 
         private void OnTriggerEnter(Collider other)
         {
-            OnCollisionDetected(other);
+            if (!other.isTrigger)
+            {
+                OnCollisionDetected(other);
+            }
         }
     }
 }

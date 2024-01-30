@@ -23,11 +23,9 @@ namespace Assets.Scripts.DamageableSystem
         private Tween _tween1;
         private Tween _tween2;
 
-        private float _maxHealth;
-
-        private void UpdateIU(float health)
+        private void UpdateIU(float amount)
         {
-            float amountValue = health / _maxHealth;
+            float amountValue = _damageableObject.Health / _damageableObject.MaxHealth;
 
             if (_dontHide)
             {
@@ -66,7 +64,6 @@ namespace Assets.Scripts.DamageableSystem
         {
             _damageableObject.OnHealthChanged += UpdateIU;
 
-            _maxHealth = _damageableObject.Health;
             UpdateIU(_damageableObject.MaxHealth);
         }
 

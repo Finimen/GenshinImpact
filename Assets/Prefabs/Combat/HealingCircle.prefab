@@ -9769,6 +9769,7 @@ GameObject:
   - component: {fileID: 4356074522296301208}
   - component: {fileID: 844474690769326916}
   - component: {fileID: 7987167094006106130}
+  - component: {fileID: -1364035670313028409}
   m_Layer: 0
   m_Name: HealingCircle
   m_TagString: Untagged
@@ -9866,6 +9867,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _delay: 5
   _active: 0
+--- !u!114 &-1364035670313028409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412488486775598119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd773353677360a4995cc8ac6f2025fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _template: {fileID: 9199262615142832746, guid: b6dc1a0162f906c4bb762c51d6056b90,
+    type: 3}
+  _spawnPoint: {fileID: 4381718774299884021}
+  _parent: {fileID: 4381718774299884021}
+  _startDelay: 0
+  _loopCount: 1
+  _loopDelay: 5
 --- !u!1 &1552976587164856741
 GameObject:
   m_ObjectHideFlags: 0

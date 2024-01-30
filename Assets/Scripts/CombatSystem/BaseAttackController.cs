@@ -1,6 +1,7 @@
 using Assets.Scripts.Settings;
 using Assets.Scripts.UnitSystem;
 using DG.Tweening;
+using System;
 using System.Collections;
 using UnityEngine;
 using Zenject;
@@ -9,6 +10,8 @@ namespace Assets.Scripts.CombatSystem
 {
     public abstract class BaseAttackController : MonoBehaviour
     {
+        public virtual event Action OnUsed;
+
         [SerializeField] protected float _reloadTime = 5;
 
         [Space(25)]
@@ -42,6 +45,8 @@ namespace Assets.Scripts.CombatSystem
             _handler.StartAttack(_attackTime, _attackState);
 
             CreateAttack();
+
+            OnUsed?.Invoke();
         }
 
         protected abstract void CreateAttack();
