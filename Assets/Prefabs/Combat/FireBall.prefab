@@ -142,7 +142,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1
+  m_Radius: 0.375
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &8136525523910079055
 Rigidbody:
@@ -192,7 +192,7 @@ MonoBehaviour:
     type: 3}
   _speed: 10
   _damage: 100
-  _delay: 1
+  _delay: 0.5
   _hideOnAwake: 1
 --- !u!114 &847787666797868057
 MonoBehaviour:

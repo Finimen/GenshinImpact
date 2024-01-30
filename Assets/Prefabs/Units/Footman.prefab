@@ -253,7 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damage: 35
   _damageType: {fileID: 11400000, guid: e0a99edac9e22db4e8b1883e9ce13bee, type: 2}
-  <DamageEnabled>k__BackingField: 1
+  <DamageEnabled>k__BackingField: 0
 --- !u!1 &1579055348906062954
 GameObject:
   m_ObjectHideFlags: 0

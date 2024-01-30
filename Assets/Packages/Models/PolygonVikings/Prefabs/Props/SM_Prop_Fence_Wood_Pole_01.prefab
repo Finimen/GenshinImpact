@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 453398}
   - component: {fileID: 3301146}
   - component: {fileID: 2338280}
-  - component: {fileID: -3019026132846906710}
+  - component: {fileID: -6296909271849772643}
   m_Layer: 0
   m_Name: SM_Prop_Fence_Wood_Pole_01
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &-3019026132846906710
-BoxCollider:
+--- !u!136 &-6296909271849772643
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,6 +102,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.6865596, y: 3.4503393, z: 0.62174225}
+  serializedVersion: 2
+  m_Radius: 0.3432798
+  m_Height: 3.4503393
+  m_Direction: 1
   m_Center: {x: 0.0000017285347, y: 0, z: -0.0000014305115}

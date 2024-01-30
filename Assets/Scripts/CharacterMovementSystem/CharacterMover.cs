@@ -1,3 +1,4 @@
+using Assets.Scripts.Settings;
 using Assets.Scripts.Units;
 using UnityEngine;
 
@@ -17,7 +18,10 @@ namespace Assets.Scripts.CharacterMovementSystem
         
         [Space(25)]        
         [SerializeField] protected float _staminaRunPrice = .01f;
-        
+
+        [Space(25)]
+        [SerializeField] private RaycastSettings _groundCheck;
+
         private IStaminaHandler _staminaHandler;
 
         private Rigidbody _rigidBody;
@@ -47,24 +51,27 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         private void FixedUpdate()
         {
-            var input = new Vector3(MoveInput.x, 0, MoveInput.y);
-
-            var currentSpeed = _walkSpeed * _multiplierSpeed;
-
-            if (input.z < 0 || Mathf.Abs(input.z) < Mathf.Abs(input.y))
+            if(Physics.Raycast(transform.position + Vector3.up, -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction))
             {
-                currentSpeed *= _lateralSpeedMultiplier;
+                var input = new Vector3(MoveInput.x, 0, MoveInput.y);
+
+                var currentSpeed = _walkSpeed * _multiplierSpeed;
+
+                if (input.z < 0 || Mathf.Abs(input.z) < Mathf.Abs(input.y))
+                {
+                    currentSpeed *= _lateralSpeedMultiplier;
+                }
+                else if (RunningInput && _staminaHandler.Stamina >= _staminaRunPrice)
+                {
+                    currentSpeed = _runSpeed * _multiplierSpeed;
+
+                    _staminaHandler.DecreaseStamina(_staminaRunPrice);
+                }
+
+                _rigidBody.velocity = transform.TransformDirection(input * currentSpeed);
+
+                _rigidBody.rotation *= Quaternion.Euler(0, RotateInput * _rotateSpeed, 0);
             }
-            else if (RunningInput  && _staminaHandler.Stamina >= _staminaRunPrice)
-            {
-                currentSpeed = _runSpeed * _multiplierSpeed;
-
-                _staminaHandler.DecreaseStamina(_staminaRunPrice);
-            }
-
-            _rigidBody.velocity = transform.TransformDirection(input * currentSpeed);
-
-            _rigidBody.rotation *= Quaternion.Euler(0, RotateInput * _rotateSpeed, 0);
         }
     }
 }

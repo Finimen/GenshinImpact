@@ -20,8 +20,17 @@ namespace Assets.Scripts.UnitSystem
         private Animator _animator;
         private Unit _unit;
 
+        private string _lastAnimation;
+
         private void SetAnimation(string name)
         {
+            if(name == _lastAnimation)
+            {
+                return;
+            }
+
+            _lastAnimation = name;
+
             _animator.SetBool(_runName, _runName == name);
             _animator.SetBool(_walkName, _walkName == name);
             _animator.SetBool(_attackDefaultName, _attackDefaultName == name);

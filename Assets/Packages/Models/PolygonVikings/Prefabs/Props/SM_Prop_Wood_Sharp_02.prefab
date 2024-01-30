@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 479074}
   - component: {fileID: 3386666}
   - component: {fileID: 2323046}
-  - component: {fileID: 2618112646004954320}
+  - component: {fileID: 8188031617372856273}
   m_Layer: 0
   m_Name: SM_Prop_Wood_Sharp_02
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &2618112646004954320
-BoxCollider:
+--- !u!136 &8188031617372856273
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,6 +102,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.31157875, y: 3.3806722, z: 0.37688822}
+  serializedVersion: 2
+  m_Radius: 0.18844411
+  m_Height: 3.3806722
+  m_Direction: 1
   m_Center: {x: -0.00000015646219, y: 0, z: -0.00000090152025}
