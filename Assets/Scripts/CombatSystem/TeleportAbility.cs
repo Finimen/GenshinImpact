@@ -33,7 +33,7 @@ namespace Assets.Scripts.CombatSystem
                 return;
             }
 
-            if(_mainInput.Gameplay.Ability.IsPressed())
+            if(_mainInput.Gameplay.Attack4.IsPressed())
             {
                 if (Input.GetKey(KeyCode.W))
                 {

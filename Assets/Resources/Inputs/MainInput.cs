@@ -37,7 +37,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""AttackDefault"",
+                    ""name"": ""Attack1"",
                     ""type"": ""Button"",
                     ""id"": ""2c4f1742-a94b-402c-b433-0dc6270274d1"",
                     ""expectedControlType"": ""Button"",
@@ -46,7 +46,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AttackSupport"",
+                    ""name"": ""Attack2"",
                     ""type"": ""Button"",
                     ""id"": ""77115e07-eb09-4370-9a64-a2166e0ac493"",
                     ""expectedControlType"": ""Button"",
@@ -55,7 +55,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AttackUlta"",
+                    ""name"": ""Attack3"",
                     ""type"": ""Button"",
                     ""id"": ""b1cbc876-8bab-464b-b18a-bc68ec9843cc"",
                     ""expectedControlType"": ""Button"",
@@ -64,7 +64,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Ability"",
+                    ""name"": ""Attack4"",
                     ""type"": ""Button"",
                     ""id"": ""b19bc049-22b1-462d-b61b-eb328baa2822"",
                     ""expectedControlType"": ""Button"",
@@ -91,7 +91,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""TimeSwitch"",
+                    ""name"": ""Attack5"",
                     ""type"": ""Button"",
                     ""id"": ""36ccf01f-bcb1-4386-adab-17490f333110"",
                     ""expectedControlType"": ""Button"",
@@ -245,7 +245,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackDefault"",
+                    ""action"": ""Attack1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -256,7 +256,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackDefault"",
+                    ""action"": ""Attack1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -267,7 +267,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackSupport"",
+                    ""action"": ""Attack2"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -278,18 +278,18 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackSupport"",
+                    ""action"": ""Attack2"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
                     ""id"": ""5cf629fd-4010-4d59-b550-bdcf0cdbde3c"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/alt"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackUlta"",
+                    ""action"": ""Attack3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -300,7 +300,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AttackUlta"",
+                    ""action"": ""Attack3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -311,7 +311,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Ability"",
+                    ""action"": ""Attack4"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -322,7 +322,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Ability"",
+                    ""action"": ""Attack4"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -377,7 +377,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""TimeSwitch"",
+                    ""action"": ""Attack5"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -388,7 +388,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""TimeSwitch"",
+                    ""action"": ""Attack5"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -494,13 +494,13 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         // Gameplay
         m_Gameplay = asset.FindActionMap("Gameplay", throwIfNotFound: true);
         m_Gameplay_Movement = m_Gameplay.FindAction("Movement", throwIfNotFound: true);
-        m_Gameplay_AttackDefault = m_Gameplay.FindAction("AttackDefault", throwIfNotFound: true);
-        m_Gameplay_AttackSupport = m_Gameplay.FindAction("AttackSupport", throwIfNotFound: true);
-        m_Gameplay_AttackUlta = m_Gameplay.FindAction("AttackUlta", throwIfNotFound: true);
-        m_Gameplay_Ability = m_Gameplay.FindAction("Ability", throwIfNotFound: true);
+        m_Gameplay_Attack1 = m_Gameplay.FindAction("Attack1", throwIfNotFound: true);
+        m_Gameplay_Attack2 = m_Gameplay.FindAction("Attack2", throwIfNotFound: true);
+        m_Gameplay_Attack3 = m_Gameplay.FindAction("Attack3", throwIfNotFound: true);
+        m_Gameplay_Attack4 = m_Gameplay.FindAction("Attack4", throwIfNotFound: true);
         m_Gameplay_Cancel = m_Gameplay.FindAction("Cancel", throwIfNotFound: true);
         m_Gameplay_Run = m_Gameplay.FindAction("Run", throwIfNotFound: true);
-        m_Gameplay_TimeSwitch = m_Gameplay.FindAction("TimeSwitch", throwIfNotFound: true);
+        m_Gameplay_Attack5 = m_Gameplay.FindAction("Attack5", throwIfNotFound: true);
         m_Gameplay_MouseHorizontal = m_Gameplay.FindAction("MouseHorizontal", throwIfNotFound: true);
         m_Gameplay_MouseVertical = m_Gameplay.FindAction("MouseVertical", throwIfNotFound: true);
         m_Gameplay_ImprovementCanvas = m_Gameplay.FindAction("ImprovementCanvas", throwIfNotFound: true);
@@ -569,13 +569,13 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Gameplay;
     private List<IGameplayActions> m_GameplayActionsCallbackInterfaces = new List<IGameplayActions>();
     private readonly InputAction m_Gameplay_Movement;
-    private readonly InputAction m_Gameplay_AttackDefault;
-    private readonly InputAction m_Gameplay_AttackSupport;
-    private readonly InputAction m_Gameplay_AttackUlta;
-    private readonly InputAction m_Gameplay_Ability;
+    private readonly InputAction m_Gameplay_Attack1;
+    private readonly InputAction m_Gameplay_Attack2;
+    private readonly InputAction m_Gameplay_Attack3;
+    private readonly InputAction m_Gameplay_Attack4;
     private readonly InputAction m_Gameplay_Cancel;
     private readonly InputAction m_Gameplay_Run;
-    private readonly InputAction m_Gameplay_TimeSwitch;
+    private readonly InputAction m_Gameplay_Attack5;
     private readonly InputAction m_Gameplay_MouseHorizontal;
     private readonly InputAction m_Gameplay_MouseVertical;
     private readonly InputAction m_Gameplay_ImprovementCanvas;
@@ -584,13 +584,13 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
         private @MainInput m_Wrapper;
         public GameplayActions(@MainInput wrapper) { m_Wrapper = wrapper; }
         public InputAction @Movement => m_Wrapper.m_Gameplay_Movement;
-        public InputAction @AttackDefault => m_Wrapper.m_Gameplay_AttackDefault;
-        public InputAction @AttackSupport => m_Wrapper.m_Gameplay_AttackSupport;
-        public InputAction @AttackUlta => m_Wrapper.m_Gameplay_AttackUlta;
-        public InputAction @Ability => m_Wrapper.m_Gameplay_Ability;
+        public InputAction @Attack1 => m_Wrapper.m_Gameplay_Attack1;
+        public InputAction @Attack2 => m_Wrapper.m_Gameplay_Attack2;
+        public InputAction @Attack3 => m_Wrapper.m_Gameplay_Attack3;
+        public InputAction @Attack4 => m_Wrapper.m_Gameplay_Attack4;
         public InputAction @Cancel => m_Wrapper.m_Gameplay_Cancel;
         public InputAction @Run => m_Wrapper.m_Gameplay_Run;
-        public InputAction @TimeSwitch => m_Wrapper.m_Gameplay_TimeSwitch;
+        public InputAction @Attack5 => m_Wrapper.m_Gameplay_Attack5;
         public InputAction @MouseHorizontal => m_Wrapper.m_Gameplay_MouseHorizontal;
         public InputAction @MouseVertical => m_Wrapper.m_Gameplay_MouseVertical;
         public InputAction @ImprovementCanvas => m_Wrapper.m_Gameplay_ImprovementCanvas;
@@ -606,27 +606,27 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @Movement.started += instance.OnMovement;
             @Movement.performed += instance.OnMovement;
             @Movement.canceled += instance.OnMovement;
-            @AttackDefault.started += instance.OnAttackDefault;
-            @AttackDefault.performed += instance.OnAttackDefault;
-            @AttackDefault.canceled += instance.OnAttackDefault;
-            @AttackSupport.started += instance.OnAttackSupport;
-            @AttackSupport.performed += instance.OnAttackSupport;
-            @AttackSupport.canceled += instance.OnAttackSupport;
-            @AttackUlta.started += instance.OnAttackUlta;
-            @AttackUlta.performed += instance.OnAttackUlta;
-            @AttackUlta.canceled += instance.OnAttackUlta;
-            @Ability.started += instance.OnAbility;
-            @Ability.performed += instance.OnAbility;
-            @Ability.canceled += instance.OnAbility;
+            @Attack1.started += instance.OnAttack1;
+            @Attack1.performed += instance.OnAttack1;
+            @Attack1.canceled += instance.OnAttack1;
+            @Attack2.started += instance.OnAttack2;
+            @Attack2.performed += instance.OnAttack2;
+            @Attack2.canceled += instance.OnAttack2;
+            @Attack3.started += instance.OnAttack3;
+            @Attack3.performed += instance.OnAttack3;
+            @Attack3.canceled += instance.OnAttack3;
+            @Attack4.started += instance.OnAttack4;
+            @Attack4.performed += instance.OnAttack4;
+            @Attack4.canceled += instance.OnAttack4;
             @Cancel.started += instance.OnCancel;
             @Cancel.performed += instance.OnCancel;
             @Cancel.canceled += instance.OnCancel;
             @Run.started += instance.OnRun;
             @Run.performed += instance.OnRun;
             @Run.canceled += instance.OnRun;
-            @TimeSwitch.started += instance.OnTimeSwitch;
-            @TimeSwitch.performed += instance.OnTimeSwitch;
-            @TimeSwitch.canceled += instance.OnTimeSwitch;
+            @Attack5.started += instance.OnAttack5;
+            @Attack5.performed += instance.OnAttack5;
+            @Attack5.canceled += instance.OnAttack5;
             @MouseHorizontal.started += instance.OnMouseHorizontal;
             @MouseHorizontal.performed += instance.OnMouseHorizontal;
             @MouseHorizontal.canceled += instance.OnMouseHorizontal;
@@ -643,27 +643,27 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
             @Movement.started -= instance.OnMovement;
             @Movement.performed -= instance.OnMovement;
             @Movement.canceled -= instance.OnMovement;
-            @AttackDefault.started -= instance.OnAttackDefault;
-            @AttackDefault.performed -= instance.OnAttackDefault;
-            @AttackDefault.canceled -= instance.OnAttackDefault;
-            @AttackSupport.started -= instance.OnAttackSupport;
-            @AttackSupport.performed -= instance.OnAttackSupport;
-            @AttackSupport.canceled -= instance.OnAttackSupport;
-            @AttackUlta.started -= instance.OnAttackUlta;
-            @AttackUlta.performed -= instance.OnAttackUlta;
-            @AttackUlta.canceled -= instance.OnAttackUlta;
-            @Ability.started -= instance.OnAbility;
-            @Ability.performed -= instance.OnAbility;
-            @Ability.canceled -= instance.OnAbility;
+            @Attack1.started -= instance.OnAttack1;
+            @Attack1.performed -= instance.OnAttack1;
+            @Attack1.canceled -= instance.OnAttack1;
+            @Attack2.started -= instance.OnAttack2;
+            @Attack2.performed -= instance.OnAttack2;
+            @Attack2.canceled -= instance.OnAttack2;
+            @Attack3.started -= instance.OnAttack3;
+            @Attack3.performed -= instance.OnAttack3;
+            @Attack3.canceled -= instance.OnAttack3;
+            @Attack4.started -= instance.OnAttack4;
+            @Attack4.performed -= instance.OnAttack4;
+            @Attack4.canceled -= instance.OnAttack4;
             @Cancel.started -= instance.OnCancel;
             @Cancel.performed -= instance.OnCancel;
             @Cancel.canceled -= instance.OnCancel;
             @Run.started -= instance.OnRun;
             @Run.performed -= instance.OnRun;
             @Run.canceled -= instance.OnRun;
-            @TimeSwitch.started -= instance.OnTimeSwitch;
-            @TimeSwitch.performed -= instance.OnTimeSwitch;
-            @TimeSwitch.canceled -= instance.OnTimeSwitch;
+            @Attack5.started -= instance.OnAttack5;
+            @Attack5.performed -= instance.OnAttack5;
+            @Attack5.canceled -= instance.OnAttack5;
             @MouseHorizontal.started -= instance.OnMouseHorizontal;
             @MouseHorizontal.performed -= instance.OnMouseHorizontal;
             @MouseHorizontal.canceled -= instance.OnMouseHorizontal;
@@ -739,13 +739,13 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
     public interface IGameplayActions
     {
         void OnMovement(InputAction.CallbackContext context);
-        void OnAttackDefault(InputAction.CallbackContext context);
-        void OnAttackSupport(InputAction.CallbackContext context);
-        void OnAttackUlta(InputAction.CallbackContext context);
-        void OnAbility(InputAction.CallbackContext context);
+        void OnAttack1(InputAction.CallbackContext context);
+        void OnAttack2(InputAction.CallbackContext context);
+        void OnAttack3(InputAction.CallbackContext context);
+        void OnAttack4(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);
         void OnRun(InputAction.CallbackContext context);
-        void OnTimeSwitch(InputAction.CallbackContext context);
+        void OnAttack5(InputAction.CallbackContext context);
         void OnMouseHorizontal(InputAction.CallbackContext context);
         void OnMouseVertical(InputAction.CallbackContext context);
         void OnImprovementCanvas(InputAction.CallbackContext context);

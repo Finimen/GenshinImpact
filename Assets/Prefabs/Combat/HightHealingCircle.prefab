@@ -19377,6 +19377,7 @@ GameObject:
   - component: {fileID: 5733388612403551106}
   - component: {fileID: 1986388635026612237}
   - component: {fileID: 3981425199774091582}
+  - component: {fileID: 4121217717504769677}
   m_Layer: 0
   m_Name: HightHealingCircle
   m_TagString: Untagged
@@ -19493,6 +19494,23 @@ MonoBehaviour:
   _startDelay: 0
   _loopCount: 1
   _loopDelay: 5
+--- !u!114 &4121217717504769677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074348891538564144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f430eda0435d6d4cabb1bfd6e338f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
 --- !u!1 &6636069812218771281
 GameObject:
   m_ObjectHideFlags: 0

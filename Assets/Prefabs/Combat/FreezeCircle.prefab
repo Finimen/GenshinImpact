@@ -9795,6 +9795,7 @@ GameObject:
   - component: {fileID: 2728789613056747817}
   - component: {fileID: 8602837047114007501}
   - component: {fileID: 4332206436588059846}
+  - component: {fileID: -9050864166710206844}
   m_Layer: 0
   m_Name: FreezeCircle
   m_TagString: Untagged
@@ -9903,6 +9904,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _delay: 5
   _active: 0
+--- !u!114 &-9050864166710206844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193534202779082160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f430eda0435d6d4cabb1bfd6e338f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
 --- !u!1 &3823345807675996220
 GameObject:
   m_ObjectHideFlags: 0

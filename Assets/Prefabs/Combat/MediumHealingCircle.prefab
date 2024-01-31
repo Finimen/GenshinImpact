@@ -14528,6 +14528,7 @@ GameObject:
   - component: {fileID: 5162880415017811390}
   - component: {fileID: 2849114509102732651}
   - component: {fileID: 705274906825881472}
+  - component: {fileID: -6534770146248088890}
   m_Layer: 0
   m_Name: MediumHealingCircle
   m_TagString: Untagged
@@ -14644,6 +14645,23 @@ MonoBehaviour:
   _startDelay: 0
   _loopCount: 1
   _loopDelay: 5
+--- !u!114 &-6534770146248088890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4295193191429972148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f430eda0435d6d4cabb1bfd6e338f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
 --- !u!1 &5703220224371709307
 GameObject:
   m_ObjectHideFlags: 0

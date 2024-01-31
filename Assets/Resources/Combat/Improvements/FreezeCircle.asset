@@ -14,10 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <State>k__BackingField: 2
   <ExperiencePointsPrice>k__BackingField: 1
-  <AttackImprovement>k__BackingField: {fileID: -4850939725624582320, guid: 07b113b46ad3c5a4b9d057670638a60b,
+  <AttackImprovement>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 2382544030340041363, guid: b4576d14022ee7b4e8c7cb5ff6eac910,
     type: 3}
-  <Template>k__BackingField: {fileID: 3388850950041117648, guid: 37eeb1b3c18d8254db1821f297e3b1c5,
+  <Icon>k__BackingField: {fileID: 21300000, guid: 7338860ed2721aa4089681e1f6f25760,
     type: 3}
-  <Icon>k__BackingField: {fileID: 21300000, guid: 7089dc3c69be59c47b885067f3f33596,
-    type: 3}
-  <Name>k__BackingField: Magic Rail
+  <Name>k__BackingField: Freeze Circle

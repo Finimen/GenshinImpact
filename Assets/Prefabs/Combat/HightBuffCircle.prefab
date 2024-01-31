@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7674642993726026791}
   - component: {fileID: 2526196322497195982}
   - component: {fileID: 2867632357149336445}
+  - component: {fileID: -4269800998246863493}
   m_Layer: 0
   m_Name: HightBuffCircle
   m_TagString: Untagged
@@ -109,6 +110,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _delay: 5
   _active: 0
+--- !u!114 &-4269800998246863493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760422699541773908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f430eda0435d6d4cabb1bfd6e338f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
 --- !u!1 &2622647392592218967
 GameObject:
   m_ObjectHideFlags: 0
