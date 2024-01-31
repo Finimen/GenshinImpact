@@ -20,7 +20,7 @@ namespace Assets.Scripts.UnitSystem
         {
             Regenerate(MaxHealth);
 
-            transform.position = _spawnPoint.position;
+            transform.position += Vector3.up * 5;
         }
     }
 }

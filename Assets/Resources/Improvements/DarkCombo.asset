@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
+  m_Name: DarkCombo
+  m_EditorClassIdentifier: 
+  <State>k__BackingField: 2
+  <ExperiencePointsPrice>k__BackingField: 1
+  <AttackImprovement>k__BackingField: {fileID: 2065777801122675410, guid: 9fb6400eb19ead942b4bcbf2714add62,
+    type: 3}
+  <Template>k__BackingField: {fileID: 3561534355409516065, guid: 7acf4749ee7e88649b225877f37387b5,
+    type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: a0e3eec3777c423488ae28bd88eda378,
+    type: 3}
+  <Name>k__BackingField: Magic Combo

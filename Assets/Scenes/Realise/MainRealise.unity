@@ -218312,6 +218312,7 @@ GameObject:
   - component: {fileID: 1166562801}
   - component: {fileID: 1166562800}
   - component: {fileID: 1166562803}
+  - component: {fileID: 1166562804}
   m_Layer: 2
   m_Name: Er-Rantel
   m_TagString: Untagged
@@ -218418,6 +218419,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 5c0334e64d9605a4997a6c438481ac95, type: 2}
+--- !u!114 &1166562804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166562798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbf22f14478bdec44923ecb2d74dc5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _onlyPlayer: 1
+  _onTriggerEnter:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1143215159}
+        m_TargetAssemblyTypeName: Assets.Scripts.CameraSystem.GameplayPlayerCamera,
+          Assembly-CSharp
+        m_MethodName: SetOffsetMultiplier
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0.55
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _onTriggerExit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1143215159}
+        m_TargetAssemblyTypeName: Assets.Scripts.CameraSystem.GameplayPlayerCamera,
+          Assembly-CSharp
+        m_MethodName: SetOffsetMultiplier
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 1
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1166690832
 PrefabInstance:
   m_ObjectHideFlags: 0
