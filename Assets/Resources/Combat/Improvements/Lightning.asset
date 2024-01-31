@@ -14,10 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <State>k__BackingField: 2
   <ExperiencePointsPrice>k__BackingField: 1
-  <AttackImprovement>k__BackingField: {fileID: -4850939725624582320, guid: 07b113b46ad3c5a4b9d057670638a60b,
+  <AttackImprovement>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 3676413399462519316, guid: c79fa7f99680edf4ea93cd6c91d095af,
     type: 3}
-  <Template>k__BackingField: {fileID: 3388850950041117648, guid: 37eeb1b3c18d8254db1821f297e3b1c5,
+  <Icon>k__BackingField: {fileID: 21300000, guid: a0e3eec3777c423488ae28bd88eda378,
     type: 3}
-  <Icon>k__BackingField: {fileID: 21300000, guid: 7089dc3c69be59c47b885067f3f33596,
-    type: 3}
-  <Name>k__BackingField: Magic Rail
+  <Name>k__BackingField: Lightning

@@ -13,6 +13,11 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private Color _min = Color.red;
         [SerializeField] private Color _max = Color.green;
 
+        public void SetController(BaseAttackController attackController)
+        {
+            _attackController = attackController;
+        }
+
         private void Update()
         {
             _amountBar.fillAmount = _attackController.Progress;

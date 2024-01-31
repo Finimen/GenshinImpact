@@ -95,14 +95,14 @@ namespace Assets.Scripts.CombatSystem
             }
         }
 
-        private void OnEnable()
+        private void Start()
         {
             _useAction.action.Enable();
+            _cancelAction.action.Enable();
 
             _useAction.action.started += OnStarted;
             _useAction.action.canceled += OnCanceled;
 
-            _cancelAction.action.Enable();
             _cancelAction.action.performed += (context) => Cancel();
         }
 

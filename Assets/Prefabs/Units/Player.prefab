@@ -409,7 +409,6 @@ Transform:
   - {fileID: 7051911641306961444}
   - {fileID: 2895238646973413878}
   - {fileID: 71099696682146690}
-  - {fileID: 806137882555654974}
   m_Father: {fileID: 7053456892060301823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4445476144192737306
@@ -445,56 +444,6 @@ Transform:
   - {fileID: 5143167747673220420}
   m_Father: {fileID: 7053456892060301823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4452546773116800438
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 806137882555654974}
-  - component: {fileID: 8676485658134703866}
-  m_Layer: 0
-  m_Name: Teleport
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &806137882555654974
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4452546773116800438}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8509973038129971731}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8676485658134703866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4452546773116800438}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c9d5fd33fd882a479fff0da05794650, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _reloadTime: 25
-  _handler: {fileID: 1609496001997838619}
-  _attackTime: 0
-  _attackState: 1
-  _staminaPrice: 75
-  _teleportDistance: 15
 --- !u!1 &4723310393866858498
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085,14 +1034,11 @@ MonoBehaviour:
   _improvements:
   - AttackController: {fileID: 1163062551022525989}
     ImprovementData: {fileID: 11400000, guid: bc13c18f4bc236f47aed14075b2b96a0, type: 2}
-  - AttackController: {fileID: 1188329876746400062}
-    ImprovementData: {fileID: 11400000, guid: 93e5273e6a15cec4e8aa7993e773617c, type: 2}
-  - AttackController: {fileID: 0}
-    ImprovementData: {fileID: 11400000, guid: bf431436baaddcb4eb69c71deab5b8be, type: 2}
   _useActions:
   - {fileID: 1466557997184087384, guid: 4a9283cae085bff4689999b3fff50955, type: 3}
   - {fileID: 1655029302516153314, guid: 4a9283cae085bff4689999b3fff50955, type: 3}
   - {fileID: -3806620665967189680, guid: 4a9283cae085bff4689999b3fff50955, type: 3}
+  - {fileID: 3101205793773143219, guid: 4a9283cae085bff4689999b3fff50955, type: 3}
 --- !u!114 &8359185154809253436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1484,23 +1430,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: BallRainController
       objectReference: {fileID: 0}
+    - target: {fileID: 4575415566767011325, guid: 57bbb043e5a705e47a4f026053e43061,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 57bbb043e5a705e47a4f026053e43061, type: 3}
---- !u!114 &1188329876746400062 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3612953516879761136, guid: 57bbb043e5a705e47a4f026053e43061,
-    type: 3}
-  m_PrefabInstance: {fileID: 2476418695173128142}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6df1fd2b569c85c47afe2dac9fb23c74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &2895238646973413878 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 753215610719766072, guid: 57bbb043e5a705e47a4f026053e43061,
@@ -1684,6 +1623,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: BallComboController
+      objectReference: {fileID: 0}
+    - target: {fileID: 2188008903321939337, guid: 7acf4749ee7e88649b225877f37387b5,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3561534355409516065, guid: 7acf4749ee7e88649b225877f37387b5,
         type: 3}
