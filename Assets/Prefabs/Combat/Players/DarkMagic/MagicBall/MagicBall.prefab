@@ -9881,7 +9881,7 @@ MonoBehaviour:
   _template: {fileID: 7941204896514594335, guid: 477ba71033f6c3449b012c2ca52a3be3,
     type: 3}
   _spawnPoint: {fileID: 2151264908700493414}
-  _parent: {fileID: 2151264908700493414}
+  _parent: {fileID: 0}
   _startDelay: 0
   _loopCount: 1
   _loopDelay: 5

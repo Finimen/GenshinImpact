@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fa368e5aa477164e9edca8b1804136a, type: 3}
   m_Name: CharacterGroundCheck
   m_EditorClassIdentifier: 
-  <Distance>k__BackingField: 1.25
+  <Distance>k__BackingField: 1.05
   <LayerMask>k__BackingField:
     serializedVersion: 2
     m_Bits: 65

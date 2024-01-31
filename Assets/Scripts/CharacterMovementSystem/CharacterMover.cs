@@ -37,6 +37,26 @@ namespace Assets.Scripts.CharacterMovementSystem
             _multiplierSpeed = multiplier;
         }
 
+        private void Move()
+        {
+            var input = new Vector3(MoveInput.x, 0, MoveInput.y);
+
+            var currentSpeed = _walkSpeed * _multiplierSpeed;
+
+            if (input.z < 0 || Mathf.Abs(input.z) < Mathf.Abs(input.y))
+            {
+                currentSpeed *= _lateralSpeedMultiplier;
+            }
+            else if (RunningInput && _staminaHandler.Stamina >= _staminaRunPrice)
+            {
+                currentSpeed = _runSpeed * _multiplierSpeed;
+
+                _staminaHandler.DecreaseStamina(_staminaRunPrice);
+            }
+
+            _rigidBody.velocity = transform.TransformDirection(input * currentSpeed);
+        }
+
         private void Start()
         {
             _rigidBody = GetComponent<Rigidbody>();
@@ -51,27 +71,18 @@ namespace Assets.Scripts.CharacterMovementSystem
 
         private void FixedUpdate()
         {
-            if(Physics.Raycast(transform.position + Vector3.up, -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction))
+            var rayCastCenter = Physics.Raycast(transform.position + Vector3.up, -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction);
+            var rayCastLeft = Physics.Raycast(transform.position + Vector3.up + transform.TransformDirection(Vector3.right * .15f), -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction);
+            var rayCastRight = Physics.Raycast(transform.position + Vector3.up + transform.TransformDirection(Vector3.left * .15f), -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction);
+            var rayCastForward = Physics.Raycast(transform.position + Vector3.up + transform.TransformDirection(Vector3.forward * .15f), -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction);
+            var rayCastBack = Physics.Raycast(transform.position + Vector3.up + transform.TransformDirection(Vector3.back * .15f), -Vector3.up, _groundCheck.Distance, _groundCheck.LayerMask, _groundCheck.TriggerInteraction);
+
+            if (rayCastCenter || rayCastLeft || rayCastRight || rayCastForward || rayCastBack)
             {
-                var input = new Vector3(MoveInput.x, 0, MoveInput.y);
-
-                var currentSpeed = _walkSpeed * _multiplierSpeed;
-
-                if (input.z < 0 || Mathf.Abs(input.z) < Mathf.Abs(input.y))
-                {
-                    currentSpeed *= _lateralSpeedMultiplier;
-                }
-                else if (RunningInput && _staminaHandler.Stamina >= _staminaRunPrice)
-                {
-                    currentSpeed = _runSpeed * _multiplierSpeed;
-
-                    _staminaHandler.DecreaseStamina(_staminaRunPrice);
-                }
-
-                _rigidBody.velocity = transform.TransformDirection(input * currentSpeed);
-
-                _rigidBody.rotation *= Quaternion.Euler(0, RotateInput * _rotateSpeed, 0);
+                Move();
             }
+
+            _rigidBody.rotation *= Quaternion.Euler(0, RotateInput * _rotateSpeed, 0);
         }
     }
 }
