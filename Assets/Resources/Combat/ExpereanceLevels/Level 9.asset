@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c9de3ab11492a546ad20df403bf8c2e, type: 3}
   m_Name: Level 9
   m_EditorClassIdentifier: 
-  <ExperienceRequirement>k__BackingField: 500
+  <ExperienceRequirement>k__BackingField: 7500
   <ExperiencePoints>k__BackingField: 2
   <Upgrades>k__BackingField:
   - {fileID: 11400000, guid: 0fdf5db005d304748b0574d2d5edac5d, type: 2}

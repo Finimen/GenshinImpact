@@ -64,5 +64,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _attackController: {fileID: 7413899498399646790}
-  _useAction: {fileID: 3101205793773143219, guid: 4a9283cae085bff4689999b3fff50955,
-    type: 3}
+  _useAction: {fileID: 0}

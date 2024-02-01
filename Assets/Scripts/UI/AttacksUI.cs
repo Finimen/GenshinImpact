@@ -47,7 +47,7 @@ namespace Assets.Scripts.UI
         {
             var ui = _attacks[controller.AttackController];
             
-            Destroy(ui);
+            Destroy(ui.gameObject);
 
             _attacks.Remove(controller.AttackController);
         }

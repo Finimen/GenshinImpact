@@ -4,11 +4,16 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.CombatSystem
 {
-    public class AttackPlayerInput : BaseAttackPlayerInput
+    public class AttackPlayerInput : BaseAttackPlayerInput, IUseActionInput
     {
         [SerializeField] private BaseAttackController _attackController;
 
         [SerializeField] private InputActionReference _useAction;
+
+        void IUseActionInput.SetAction(InputActionReference useAction)
+        {
+            _useAction = useAction;
+        }
 
         private void Attack(InputAction.CallbackContext context)
         {

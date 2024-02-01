@@ -14,6 +14,8 @@ namespace Assets.Scripts.BuffSystem
 
         private float _counter;
 
+        private bool _effectRemoved;
+
         public ParticlesBuff(Unit handler) : base(handler)
         {
 
@@ -38,7 +40,12 @@ namespace Assets.Scripts.BuffSystem
 
         public override void RemoveBuffEffect()
         {
-            Destroy(_spawned.gameObject);
+            if (!_effectRemoved)
+            {
+                Destroy(_spawned.gameObject);
+
+                _effectRemoved = true;
+            }
         }
     }
 }
