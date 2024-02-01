@@ -15,7 +15,8 @@ MonoBehaviour:
   <State>k__BackingField: 2
   <ExperiencePointsPrice>k__BackingField: 1
   <AttackImprovement>k__BackingField: {fileID: 0}
-  <Template>k__BackingField: {fileID: 0}
+  <Template>k__BackingField: {fileID: 7413899498399646790, guid: c1f5bf70a467ac548b5431c53dedfd2a,
+    type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: c209fd2a0c14a2f4fb249ecbb206e088,
     type: 3}
   <Name>k__BackingField: Ice Wall

@@ -9791,7 +9791,7 @@ MonoBehaviour:
   _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
     type: 3}
   _speed: 50
-  _damage: 30
+  _damage: 50
   _delay: 1
   _hideOnAwake: 1
 --- !u!114 &-8421226204134379085

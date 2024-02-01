@@ -16,9 +16,14 @@ namespace Assets.Scripts.DamageableSystem
             Instantiate(_template, transform.position, transform.rotation, _parentsSettings.ParticlesParent);
         }
 
-        private void Start()
+        private void OnEnable()
         {
             GetComponent<DamageableObject>().OnDamaged += SpawnParticles;
+        }
+
+        private void OnDisable()
+        {
+            GetComponent<DamageableObject>().OnDamaged -= SpawnParticles;
         }
     }
 }

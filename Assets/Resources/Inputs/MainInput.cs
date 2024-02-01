@@ -285,7 +285,7 @@ public partial class @MainInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""5cf629fd-4010-4d59-b550-bdcf0cdbde3c"",
-                    ""path"": ""<Keyboard>/alt"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

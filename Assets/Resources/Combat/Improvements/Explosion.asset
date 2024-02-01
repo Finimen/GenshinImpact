@@ -17,6 +17,6 @@ MonoBehaviour:
   <AttackImprovement>k__BackingField: {fileID: 0}
   <Template>k__BackingField: {fileID: 6503146134421598767, guid: dae980e13cb9a154dbec905e106b15c3,
     type: 3}
-  <Icon>k__BackingField: {fileID: 21300000, guid: 7089dc3c69be59c47b885067f3f33596,
+  <Icon>k__BackingField: {fileID: 21300000, guid: 240f834fb0aa7584b9aa26b12678a478,
     type: 3}
   <Name>k__BackingField: Explosion

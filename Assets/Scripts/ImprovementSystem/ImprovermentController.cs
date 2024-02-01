@@ -14,6 +14,8 @@ namespace Assets.Scripts.ImprovementSystem
         [SerializeField] private ImprovementPlayerCamera _improvementCamera;
         [SerializeField] private UIAnimator _canvas;
 
+        [SerializeField] private Transform _attackParent;
+
         [Inject] private CursorController _cursorController;
 
         private void OnEnable()
@@ -36,6 +38,7 @@ namespace Assets.Scripts.ImprovementSystem
                 _cursorController.Enable();
 
                 _improvementCamera.enabled = true;
+                _attackParent.gameObject.SetActive(false);
             }
             else
             {
@@ -43,6 +46,7 @@ namespace Assets.Scripts.ImprovementSystem
                 _cursorController.Disable();
 
                 _improvementCamera.enabled = false;
+                _attackParent.gameObject.SetActive(true);
             }
         }
     }

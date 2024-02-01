@@ -5063,7 +5063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf29170d3f23e97489b74087f522b79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 350
+  _damage: 300
   _damageType: {fileID: 0}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &7438800818341466502
@@ -5200,7 +5200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf29170d3f23e97489b74087f522b79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 350
+  _damage: 300
   _damageType: {fileID: 0}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &666365967027745809
@@ -10232,7 +10232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf29170d3f23e97489b74087f522b79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 350
+  _damage: 300
   _damageType: {fileID: 0}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &7311053805350618338
@@ -15389,7 +15389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf29170d3f23e97489b74087f522b79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 350
+  _damage: 300
   _damageType: {fileID: 0}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &4305037061335651007
@@ -20421,7 +20421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf29170d3f23e97489b74087f522b79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 350
+  _damage: 300
   _damageType: {fileID: 0}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &6144715189722003208

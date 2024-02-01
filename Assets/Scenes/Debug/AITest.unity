@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.2679859, g: 0.46397412, b: 0.61439997, a: 1}
+  m_IndirectSpecularColor: {r: 0.2673423, g: 0.4634862, b: 0.6142884, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:

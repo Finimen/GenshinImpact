@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6df1fd2b569c85c47afe2dac9fb23c74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 1.5
+  _reloadTime: 5
   _handler: {fileID: 0}
   _attackTime: 1.5
   _attackState: 1

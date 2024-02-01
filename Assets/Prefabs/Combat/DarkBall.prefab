@@ -9700,7 +9700,7 @@ GameObject:
   - component: {fileID: -4059086515627834044}
   - component: {fileID: 8478298135396307880}
   m_Layer: 0
-  m_Name: MagicBall
+  m_Name: DarkBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9793,8 +9793,8 @@ MonoBehaviour:
   _textTemplate: {fileID: -8334844392172463020, guid: 8e706468bba1dbc43b941ae3f898f9f1,
     type: 3}
   _speed: 37.5
-  _damage: 35
-  _delay: 1
+  _damage: 100
+  _delay: 0.5
   _hideOnAwake: 1
 --- !u!114 &-8421226204134379085
 MonoBehaviour:

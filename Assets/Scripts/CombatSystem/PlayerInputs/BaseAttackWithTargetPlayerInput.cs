@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -95,8 +96,10 @@ namespace Assets.Scripts.CombatSystem
             }
         }
 
-        private void Start()
+        private IEnumerator EnableWithDelay()
         {
+            yield return new WaitForSeconds(.1f);
+
             _useAction.action.Enable();
             _cancelAction.action.Enable();
 
@@ -104,6 +107,11 @@ namespace Assets.Scripts.CombatSystem
             _useAction.action.canceled += OnCanceled;
 
             _cancelAction.action.performed += (context) => Cancel();
+        }
+
+        private void OnEnable()
+        {
+            StartCoroutine(EnableWithDelay());
         }
 
         private void OnDisable()

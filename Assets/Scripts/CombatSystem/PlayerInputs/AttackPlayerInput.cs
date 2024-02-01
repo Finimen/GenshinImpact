@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,11 +18,18 @@ namespace Assets.Scripts.CombatSystem
             }
         }
 
-        private void OnEnable()
+        private IEnumerator EnableWithDelay()
         {
+            yield return new WaitForSeconds(.1f);
+
             _useAction.action.Enable();
 
             _useAction.action.started += Attack;
+        }
+
+        private void OnEnable()
+        {
+            StartCoroutine(EnableWithDelay());
         }
 
         private void OnDisable()

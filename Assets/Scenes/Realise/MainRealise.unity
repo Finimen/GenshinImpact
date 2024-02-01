@@ -39,7 +39,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.26625258, g: 0.46250984, b: 0.6137296, a: 1}
+  m_IndirectSpecularColor: {r: 0.26668346, g: 0.46292937, b: 0.6139949, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -21943,11 +21943,23 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 269294979812168394, guid: b31406906304e3542b399395183a2abf,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a252e04b2ae113c42a768257ca18b154,
+        type: 3}
     - target: {fileID: 317928553118292332, guid: b31406906304e3542b399395183a2abf,
         type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 358754198025884014, guid: b31406906304e3542b399395183a2abf,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 240f834fb0aa7584b9aa26b12678a478,
+        type: 3}
     - target: {fileID: 459085223494779029, guid: b31406906304e3542b399395183a2abf,
         type: 3}
       propertyPath: m_Pivot.x
@@ -22053,6 +22065,12 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1032929819381832878, guid: b31406906304e3542b399395183a2abf,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 164d88491d566cb4a9f671eddcc443ba,
+        type: 3}
     - target: {fileID: 1472805375809366756, guid: b31406906304e3542b399395183a2abf,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -22253,6 +22271,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515470209984351545, guid: b31406906304e3542b399395183a2abf,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 175
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515470209984351545, guid: b31406906304e3542b399395183a2abf,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 175
       objectReference: {fileID: 0}
     - target: {fileID: 5877517657767360156, guid: b31406906304e3542b399395183a2abf,
         type: 3}
@@ -122237,6 +122265,12 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 491604, guid: 84f1830334d6f5249976f544c6d2ffb8,
     type: 3}
   m_PrefabInstance: {fileID: 618681448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &618801743 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8509973038129971731, guid: a948acd9fdf126c46a30854b3f01a20c,
+    type: 3}
+  m_PrefabInstance: {fileID: 1541774325}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &618860966
 GameObject:
@@ -240215,6 +240249,11 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 1541774327}
+    - target: {fileID: 5621277507093261004, guid: 7269ff9d7c8cfbe4cb8991a2dccb68f6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6256921613210491004, guid: 7269ff9d7c8cfbe4cb8991a2dccb68f6,
         type: 3}
       propertyPath: _handler
@@ -240285,6 +240324,11 @@ PrefabInstance:
       propertyPath: _canvas
       value: 
       objectReference: {fileID: 108088550}
+    - target: {fileID: 7816381477151834141, guid: 7269ff9d7c8cfbe4cb8991a2dccb68f6,
+        type: 3}
+      propertyPath: _attackParent
+      value: 
+      objectReference: {fileID: 618801743}
     - target: {fileID: 7816381477151834141, guid: 7269ff9d7c8cfbe4cb8991a2dccb68f6,
         type: 3}
       propertyPath: _improvementCamera
@@ -293627,7 +293671,7 @@ PrefabInstance:
     - target: {fileID: 1472955987576002536, guid: a948acd9fdf126c46a30854b3f01a20c,
         type: 3}
       propertyPath: _experiencePoints
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1609496001997838619, guid: a948acd9fdf126c46a30854b3f01a20c,
         type: 3}

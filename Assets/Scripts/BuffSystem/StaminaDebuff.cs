@@ -24,7 +24,16 @@ namespace Assets.Scripts.BuffSystem
 
             if (_tickCounter > _tickTime)
             {
-                _handler.IncreaseStamina(_staminaPerTick * _handler.StaminaFactor);
+                var value = _staminaPerTick * _handler.StaminaFactor;
+
+                if (value > 0)
+                {
+                    _handler.IncreaseStamina(value);
+                }
+                else if (_handler.Stamina + value > 0)
+                {
+                    _handler.DecreaseStamina(-value);
+                }
             }
 
             if (_currentTick > _ticks)
