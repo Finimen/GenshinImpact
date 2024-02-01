@@ -1295,7 +1295,7 @@ MonoBehaviour:
   _onlyHeavyDamage: 0
   _health: 2500
   _stamina: 100
-  _infinityStamina: 0
+  _infinityStamina: 1
   _spawnPoints:
   - Type: 0
     Point: {fileID: 2382930150410472561}
