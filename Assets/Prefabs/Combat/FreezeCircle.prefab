@@ -9858,7 +9858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damagePerTick: 5
   _tickTime: 1
-  _damageType: {fileID: 11400000, guid: 5fa74a28a812d6049b76fc214530e09d, type: 2}
+  _damageType: {fileID: 11400000, guid: ee1bb0ecd078ec147b3aa509dbabdcc3, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &2728789613056747817
 MonoBehaviour:

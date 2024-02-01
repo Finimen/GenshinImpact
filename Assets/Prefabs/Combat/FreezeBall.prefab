@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0871fdd1a5dfbd4bbdccc83481dfbba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
+  _damageType: {fileID: 11400000, guid: ee1bb0ecd078ec147b3aa509dbabdcc3, type: 2}
   _staminaPrice: 15
   _lifeTime: 10
   _minDamageMultiplier: 0.75
@@ -239,6 +239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _buffTemplates:
   - {fileID: 11400000, guid: dd986cd239bf4ec4da450edecddc4399, type: 2}
+  _destroyOnGiven: 1
 --- !u!114 &6963916648982321567
 MonoBehaviour:
   m_ObjectHideFlags: 0

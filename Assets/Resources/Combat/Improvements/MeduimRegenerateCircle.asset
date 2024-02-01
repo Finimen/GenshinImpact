@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: MeduimRegenerateCircle
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 2
-  <ExperiencePointsPrice>k__BackingField: 1
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 2
   <AttackImprovement>k__BackingField: {fileID: 0}
   <Template>k__BackingField: {fileID: 11041035589061518, guid: e6f9e486b89d7d0428940e9e598b36fd,
     type: 3}

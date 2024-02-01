@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: GirzanRuins
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Girzan Ruins
-  <Clip>k__BackingField: {fileID: 8300000, guid: c7539e82f49a8554cae4b061c0ff1227,
+  <Clip>k__BackingField: {fileID: 8300000, guid: 0f9afe08b776e4544bd5f09c23eccfe8,
     type: 3}

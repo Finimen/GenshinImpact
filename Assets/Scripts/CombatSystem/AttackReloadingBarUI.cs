@@ -10,8 +10,10 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private Image _amountBar;
 
         [Space(25)]
-        [SerializeField] private Color _min = Color.red;
-        [SerializeField] private Color _max = Color.green;
+        [SerializeField] private Color _minAble = Color.green;
+        [SerializeField] private Color _maxAble = Color.green;
+
+        [SerializeField] private Color _notAble = Color.red;
 
         public void SetController(BaseAttackController attackController)
         {
@@ -21,7 +23,15 @@ namespace Assets.Scripts.CombatSystem
         private void Update()
         {
             _amountBar.fillAmount = _attackController.Progress;
-            _amountBar.color = Color.Lerp(_min, _max, _attackController.Progress);
+
+            if (_attackController.Progress == 1 && !_attackController.UseAvailable)
+            {
+                _amountBar.color = _notAble;
+            }
+            else
+            {
+                _amountBar.color = Color.Lerp(_minAble, _maxAble, _attackController.Progress);
+            }
         }
     }
 }

@@ -1234,8 +1234,8 @@ GameObject:
   - component: {fileID: 7308539029743493031}
   - component: {fileID: 3286351632692570583}
   - component: {fileID: 7306844592578381341}
-  - component: {fileID: 7478274547718161131}
   - component: {fileID: 121251395182773510}
+  - component: {fileID: 7478274547718161131}
   - component: {fileID: 4924073580560978414}
   - component: {fileID: 6830926596161660582}
   - component: {fileID: 5211328146582111699}
@@ -1312,29 +1312,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!136 &7478274547718161131
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9044572249558255231}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 2
-  m_Height: 4
-  m_Direction: 1
-  m_Center: {x: 0, y: 2, z: 0}
 --- !u!54 &121251395182773510
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1362,6 +1339,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!136 &7478274547718161131
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9044572249558255231}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2
+  m_Height: 4
+  m_Direction: 1
+  m_Center: {x: 0, y: 2, z: 0}
 --- !u!114 &4924073580560978414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1385,7 +1385,10 @@ MonoBehaviour:
   - Type: 4
     Point: {fileID: 998704216371906413}
   _buffs: []
-  _immunities: []
+  _immunities:
+  - {fileID: 11400000, guid: 96815a984df127947af0cc224e96bc6d, type: 2}
+  - {fileID: 11400000, guid: c76ebc98904857e4bb98db015c1db597, type: 2}
+  - {fileID: 11400000, guid: d912cae22a1f35340a489010a3a0ff74, type: 2}
   _damageImmunities: []
 --- !u!114 &6830926596161660582
 MonoBehaviour:

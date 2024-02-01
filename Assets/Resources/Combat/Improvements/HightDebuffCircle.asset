@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: HightDebuffCircle
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 2
-  <ExperiencePointsPrice>k__BackingField: 1
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 3
   <AttackImprovement>k__BackingField: {fileID: -4850939725624582320, guid: 07b113b46ad3c5a4b9d057670638a60b,
     type: 3}
   <Template>k__BackingField: {fileID: 3388850950041117648, guid: 37eeb1b3c18d8254db1821f297e3b1c5,

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: IceWall
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 2
-  <ExperiencePointsPrice>k__BackingField: 1
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 2
   <AttackImprovement>k__BackingField: {fileID: 0}
   <Template>k__BackingField: {fileID: 7413899498399646790, guid: c1f5bf70a467ac548b5431c53dedfd2a,
     type: 3}

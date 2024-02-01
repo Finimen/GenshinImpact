@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: FireWall
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 2
-  <ExperiencePointsPrice>k__BackingField: 1
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 2
   <AttackImprovement>k__BackingField: {fileID: 0}
   <Template>k__BackingField: {fileID: 7297739021009269418, guid: d61e7bcf038c3884eb1d7378b774ea32,
     type: 3}

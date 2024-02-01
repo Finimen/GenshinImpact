@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
   m_Name: FireRain
   m_EditorClassIdentifier: 
-  <State>k__BackingField: 2
-  <ExperiencePointsPrice>k__BackingField: 1
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 2
   <AttackImprovement>k__BackingField: {fileID: 0}
   <Template>k__BackingField: {fileID: 1885143261912892953, guid: 1c8f6e4851a821d4bb7ecda0fefb5690,
     type: 3}

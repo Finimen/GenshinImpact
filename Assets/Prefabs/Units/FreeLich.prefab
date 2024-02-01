@@ -594,7 +594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _invulnerability: 0
   _onlyHeavyDamage: 0
-  _health: 175
+  _health: 225
   _stamina: 100
   _infinityStamina: 0
   _spawnPoints:

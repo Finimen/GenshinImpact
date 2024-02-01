@@ -5064,7 +5064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 300
-  _damageType: {fileID: 0}
+  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &7438800818341466502
 MonoBehaviour:
@@ -5081,6 +5081,7 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 6cf513deb7a50f14a99556d9a09434ad, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+  _destroyOnGiven: 1
 --- !u!1 &2129505228080255123
 GameObject:
   m_ObjectHideFlags: 0
@@ -5201,7 +5202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 300
-  _damageType: {fileID: 0}
+  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &666365967027745809
 MonoBehaviour:
@@ -5218,6 +5219,7 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 6cf513deb7a50f14a99556d9a09434ad, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+  _destroyOnGiven: 1
 --- !u!1 &4336128393590165399
 GameObject:
   m_ObjectHideFlags: 0
@@ -10233,7 +10235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 300
-  _damageType: {fileID: 0}
+  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &7311053805350618338
 MonoBehaviour:
@@ -10250,6 +10252,7 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 6cf513deb7a50f14a99556d9a09434ad, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+  _destroyOnGiven: 1
 --- !u!1 &4850914654314478437
 GameObject:
   m_ObjectHideFlags: 0
@@ -15390,7 +15393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 300
-  _damageType: {fileID: 0}
+  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &4305037061335651007
 MonoBehaviour:
@@ -15407,6 +15410,7 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 6cf513deb7a50f14a99556d9a09434ad, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+  _destroyOnGiven: 1
 --- !u!1 &5970600770416570251
 GameObject:
   m_ObjectHideFlags: 0
@@ -20422,7 +20426,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 300
-  _damageType: {fileID: 0}
+  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
   <DamageEnabled>k__BackingField: 1
 --- !u!114 &6144715189722003208
 MonoBehaviour:
@@ -20439,6 +20443,7 @@ MonoBehaviour:
   _buffTemplates:
   - {fileID: 11400000, guid: 6cf513deb7a50f14a99556d9a09434ad, type: 2}
   - {fileID: 11400000, guid: 179c1f7626bb87f479e694ff021d369b, type: 2}
+  _destroyOnGiven: 1
 --- !u!1 &9189856447462069073
 GameObject:
   m_ObjectHideFlags: 0
