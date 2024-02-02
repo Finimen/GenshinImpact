@@ -15,7 +15,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "AttackDefault",
+                    "name": "Attack1",
                     "type": "Button",
                     "id": "2c4f1742-a94b-402c-b433-0dc6270274d1",
                     "expectedControlType": "Button",
@@ -24,7 +24,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AttackSupport",
+                    "name": "Attack2",
                     "type": "Button",
                     "id": "77115e07-eb09-4370-9a64-a2166e0ac493",
                     "expectedControlType": "Button",
@@ -33,7 +33,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AttackUlta",
+                    "name": "Attack3",
                     "type": "Button",
                     "id": "b1cbc876-8bab-464b-b18a-bc68ec9843cc",
                     "expectedControlType": "Button",
@@ -42,7 +42,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Ability",
+                    "name": "Attack4",
                     "type": "Button",
                     "id": "b19bc049-22b1-462d-b61b-eb328baa2822",
                     "expectedControlType": "Button",
@@ -69,7 +69,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "TimeSwitch",
+                    "name": "Attack5",
                     "type": "Button",
                     "id": "36ccf01f-bcb1-4386-adab-17490f333110",
                     "expectedControlType": "Button",
@@ -99,6 +99,15 @@
                     "name": "ImprovementCanvas",
                     "type": "Button",
                     "id": "43c7fb6b-ebe5-48bd-8f2b-091cc5404875",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interaction",
+                    "type": "Button",
+                    "id": "333938d5-49fb-4a49-8379-4bc2caec9369",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -223,7 +232,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackDefault",
+                    "action": "Attack1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -234,7 +243,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackDefault",
+                    "action": "Attack1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -245,7 +254,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackSupport",
+                    "action": "Attack2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -256,18 +265,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackSupport",
+                    "action": "Attack2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "5cf629fd-4010-4d59-b550-bdcf0cdbde3c",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackUlta",
+                    "action": "Attack3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -278,7 +287,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AttackUlta",
+                    "action": "Attack3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -289,7 +298,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Ability",
+                    "action": "Attack4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -300,7 +309,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Ability",
+                    "action": "Attack4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -355,7 +364,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "TimeSwitch",
+                    "action": "Attack5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -366,7 +375,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "TimeSwitch",
+                    "action": "Attack5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -433,6 +442,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "ImprovementCanvas",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "74233510-fc5f-4ac5-83cc-aa517854dad0",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "070b4f74-2e16-4840-902d-048d93c45b52",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

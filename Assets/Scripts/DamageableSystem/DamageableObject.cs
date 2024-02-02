@@ -31,8 +31,8 @@ namespace Assets.Scripts.DamageableSystem
 
             _health -= amount;
 
-            OnHealthChanged?.Invoke(_health);
-            OnDamaged?.Invoke(_health);
+            OnHealthChanged?.Invoke(amount);
+            OnDamaged?.Invoke(amount);
 
             if (_health <= 0)
             {

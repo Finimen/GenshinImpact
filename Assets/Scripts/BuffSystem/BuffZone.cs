@@ -16,13 +16,32 @@ namespace Assets.Scripts.BuffSystem
             {
                 var unit = other.GetComponentInParent<Unit>();
 
-                var buffsArray = new BaseBuff[_buffTemplates.Length];
-                _unitsBuffs.Add(unit, buffsArray);
-
-                for (int i = 0; i < _buffTemplates.Length; i++)
+                
+                if(_unitsBuffs.ContainsKey(unit))
                 {
-                    buffsArray[i] = Instantiate(_buffTemplates[i]).Initialize(unit);
-                    unit.AddBuff(buffsArray[i]);
+                    var buffsArray = new List<BaseBuff>(_buffTemplates.Length);
+
+                    buffsArray.AddRange(_unitsBuffs[unit]);
+                    
+                    for (int i = 0; i < _buffTemplates.Length; i++)
+                    {
+                        buffsArray[i] = Instantiate(_buffTemplates[i]).Initialize(unit);
+                        unit.AddBuff(buffsArray[i]);
+                    }
+
+                    _unitsBuffs[unit] = buffsArray.ToArray();
+                }
+                else
+                {
+                    var buffsArray = new BaseBuff[_buffTemplates.Length];
+
+                    _unitsBuffs.Add(unit, buffsArray);
+
+                    for (int i = 0; i < _buffTemplates.Length; i++)
+                    {
+                        buffsArray[i] = Instantiate(_buffTemplates[i]).Initialize(unit);
+                        unit.AddBuff(buffsArray[i]);
+                    }
                 }
             }
         }
@@ -32,6 +51,11 @@ namespace Assets.Scripts.BuffSystem
             if (other.GetComponentInParent<Unit>() != null)
             {
                 var unit = other.GetComponentInParent<Unit>();
+
+                if (!_unitsBuffs.ContainsKey(unit))
+                {
+                    return;
+                }
 
                 var unitsBuffs = _unitsBuffs[unit];
 

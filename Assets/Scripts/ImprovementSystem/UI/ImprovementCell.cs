@@ -19,16 +19,23 @@ namespace Assets.Scripts.ImprovementSystem
         {
             _replace.gameObject.SetActive(false);
 
-            SetTextAndName(improvement);   
+            if(improvement != null)
+            {
+                SetTextAndName(improvement);
+            }
         }
 
         public void RenderForReplace(Improvement improvement, Action replaceAction)
         {
             _replace.gameObject.SetActive(true);
 
-            SetTextAndName(improvement);
+            if(improvement != null)
+            {
+                SetTextAndName(improvement);
 
-            BindButtonAction(improvement, replaceAction);
+            }
+
+            BindButtonAction(replaceAction);
         }
 
         private void SetTextAndName(Improvement improvement)
@@ -37,7 +44,7 @@ namespace Assets.Scripts.ImprovementSystem
             _name.text = improvement.ImprovementData.Name;
         }
 
-        private void BindButtonAction(Improvement improvement, Action replaceAction)
+        private void BindButtonAction(Action replaceAction)
         {
             _lastReplaceAction = replaceAction;
 

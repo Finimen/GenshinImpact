@@ -545,7 +545,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 1
-  m_Speed: 1.125
+  m_Speed: 1.25
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 55
@@ -594,7 +594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _invulnerability: 0
   _onlyHeavyDamage: 0
-  _health: 175
+  _health: 225
   _stamina: 100
   _infinityStamina: 0
   _spawnPoints:

@@ -12,6 +12,8 @@ namespace Assets.Scripts.BuffSystem
         private float _tickCounter;
         private bool _isSlowed;
 
+        private bool _effectRemoved;
+
         public SpeedDebuff(Unit handler) : base(handler)
         {
 
@@ -21,7 +23,7 @@ namespace Assets.Scripts.BuffSystem
         {
             if(!_isSlowed)
             {
-                _handler.SetSpeedFactor(_speedFactor);
+                _handler.SetSpeedFactor(_speedFactor * _efficiency);
 
                 _isSlowed = true;
             }
@@ -38,7 +40,12 @@ namespace Assets.Scripts.BuffSystem
 
         public override void RemoveBuffEffect()
         {
-            _handler.SetSpeedFactor(-_speedFactor);
+            if (!_effectRemoved)
+            {
+                _handler.SetSpeedFactor(-_speedFactor * _efficiency);
+
+                _effectRemoved = true;
+            }
         }
     }
 }

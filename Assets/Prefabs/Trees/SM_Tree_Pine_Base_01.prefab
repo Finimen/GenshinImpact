@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4690473380573918}
   - component: {fileID: 33107186031524112}
   - component: {fileID: 23251049325102206}
-  - component: {fileID: 64453767308617616}
+  - component: {fileID: 4092623434121715642}
   m_Layer: 0
   m_Name: SM_Tree_Pine_Base_01
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64453767308617616
-MeshCollider:
+--- !u!135 &4092623434121715642
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,7 +102,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 8ff5226f8dc25464aaf8ed808328e7f1, type: 3}
+  serializedVersion: 3
+  m_Radius: 0.66701955
+  m_Center: {x: 0.017442226, y: -0.0126279, z: 0.008171797}

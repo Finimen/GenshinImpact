@@ -1152,6 +1152,7 @@ GameObject:
   - component: {fileID: 7613948953671733131}
   - component: {fileID: 4921906338879597585}
   - component: {fileID: 6542144253980865164}
+  - component: {fileID: -3520458284017961903}
   - component: {fileID: -5996324721074104301}
   - component: {fileID: 3516984587726220559}
   - component: {fileID: 4552485858863009446}
@@ -1216,7 +1217,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 3
-  m_Speed: 0.75
+  m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 25
@@ -1251,6 +1252,33 @@ CapsuleCollider:
   m_Height: 4
   m_Direction: 1
   m_Center: {x: 0, y: 2, z: 0}
+--- !u!54 &-3520458284017961903
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8838168843066503508}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!114 &-5996324721074104301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1267,7 +1295,7 @@ MonoBehaviour:
   _onlyHeavyDamage: 0
   _health: 2500
   _stamina: 100
-  _infinityStamina: 0
+  _infinityStamina: 1
   _spawnPoints:
   - Type: 0
     Point: {fileID: 2382930150410472561}

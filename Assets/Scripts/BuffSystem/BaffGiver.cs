@@ -8,6 +8,8 @@ namespace Assets.Scripts.BuffSystem
     {
         [SerializeField] protected BaseBuff[] _buffTemplates = new BaseBuff[0];
 
+        [SerializeField] protected bool _destroyOnGiven = true;
+
         protected virtual void OnCollisionDetected(Collider other)
         {
             if (other.GetComponent<BaseAttackPart>() != null)
@@ -25,12 +27,18 @@ namespace Assets.Scripts.BuffSystem
                 }
             }
 
-            Destroy(gameObject);
+            if (_destroyOnGiven)
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void OnTriggerEnter(Collider other)
         {
-            OnCollisionDetected(other);
+            if (!other.isTrigger)
+            {
+                OnCollisionDetected(other);
+            }
         }
     }
 }

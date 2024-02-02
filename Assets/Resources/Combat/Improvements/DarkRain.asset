@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3f710c70ce78f418963ac839881877, type: 3}
+  m_Name: DarkRain
+  m_EditorClassIdentifier: 
+  <State>k__BackingField: 3
+  <ExperiencePointsPrice>k__BackingField: 2
+  <AttackImprovement>k__BackingField: {fileID: 6850530897863011315, guid: aa35695105e7bfe42b4829920b0a5586,
+    type: 3}
+  <Template>k__BackingField: {fileID: 3612953516879761136, guid: 57bbb043e5a705e47a4f026053e43061,
+    type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: a252e04b2ae113c42a768257ca18b154,
+    type: 3}
+  <Name>k__BackingField: Magic Rain

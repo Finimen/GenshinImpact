@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c9de3ab11492a546ad20df403bf8c2e, type: 3}
+  m_Name: Level 6
+  m_EditorClassIdentifier: 
+  <ExperienceRequirement>k__BackingField: 1500
+  <ExperiencePoints>k__BackingField: 2
+  <Upgrades>k__BackingField:
+  - {fileID: 11400000, guid: 0fdf5db005d304748b0574d2d5edac5d, type: 2}
+  - {fileID: 11400000, guid: 8b717fe633ab74041b29da579b47f628, type: 2}

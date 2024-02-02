@@ -6,6 +6,7 @@ using Assets.Scripts.Units;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro.EditorUtilities;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
@@ -115,7 +116,7 @@ namespace Assets.Scripts.UnitSystem
                 throw new ArgumentException(amount.ToString());
             }
 
-            _stamina += amount;
+            _stamina = Mathf.Clamp(_stamina + amount, 0, MaxStamina);
 
             OnStaminaIncreased?.Invoke(_stamina);
             OnStaminaChanged?.Invoke(_stamina);

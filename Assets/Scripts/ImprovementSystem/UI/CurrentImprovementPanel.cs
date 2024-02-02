@@ -28,8 +28,15 @@ namespace Assets.Scripts.ImprovementSystem
 
                 newCell.RenderForReplace(current, () =>
                 {
-                    _improvementChanger.ChangeNewImprovement(current.ImprovementData, newImprovement);
-                    
+                    if(current != null)
+                    {
+                        _improvementChanger.ChangeNewImprovement(current.ImprovementData, newImprovement);
+                    }
+                    else
+                    {
+                        _improvementChanger.AddNewImprovement(newImprovement);
+                    }
+
                     SetActive(false);
                     
                     RenderCurrents();

@@ -11,7 +11,4 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Debug/AITest.unity
     guid: cc23674286fa6de47a0a43892ec77182
-  - enabled: 1
-    path: Assets/Scenes/Realise/BossFight.unity
-    guid: a85322b5a7a7dd84f86f02646a025104
   m_configObjects: {}

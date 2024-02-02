@@ -1,3 +1,4 @@
+using Assets.Scripts.CameraSystem;
 using Assets.Scripts.Environment;
 using Assets.Scripts.UI;
 using UnityEngine;
@@ -10,7 +11,10 @@ namespace Assets.Scripts.ImprovementSystem
     {
         [SerializeField] private InputActionReference _improvementAction;
 
+        [SerializeField] private ImprovementPlayerCamera _improvementCamera;
         [SerializeField] private UIAnimator _canvas;
+
+        [SerializeField] private Transform _attackParent;
 
         [Inject] private CursorController _cursorController;
 
@@ -32,11 +36,17 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 _canvas.SetActive(true);
                 _cursorController.Enable();
+
+                _improvementCamera.enabled = true;
+                _attackParent.gameObject.SetActive(false);
             }
             else
             {
                 _canvas.SetActive(false);
                 _cursorController.Disable();
+
+                _improvementCamera.enabled = false;
+                _attackParent.gameObject.SetActive(true);
             }
         }
     }

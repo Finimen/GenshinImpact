@@ -74,6 +74,8 @@ namespace Assets.Scripts.ExperienceSystem
 
                     _completedLevels.Add(_levels[i]);
                     _alreadyCompletedLevels.Add(_levels[i]);
+                    
+                    OnExperiencePointsChanged?.Invoke();
                 }
             }
 

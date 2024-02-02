@@ -23,6 +23,9 @@ namespace Assets.Scripts.ImprovementSystem
             }
         }
 
+        public event Action<Improvement> OnAttackAdded;
+        public event Action<Improvement> OnAttackRemoved;
+
         [SerializeField] private Transform _spawnPoint;
         [SerializeField] private Transform _attackParent;
 
@@ -37,7 +40,16 @@ namespace Assets.Scripts.ImprovementSystem
 
         public List<Improvement> GetCurrentImprovements()
         {
-            return _improvements;
+            var result = new List<Improvement>();
+
+            result.AddRange(_improvements);
+
+            for (int i = 0; i < _useActions.Length - _improvements.Count; i++)
+            {
+                result.Add(null);
+            }
+
+            return result;
         }
 
         public void ChangeNewImprovement(ImprovementData oldData, ImprovementData newData)
@@ -46,6 +58,8 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 if (_improvements[i].ImprovementData == oldData)
                 {
+                    OnAttackRemoved.Invoke(_improvements[i]);
+
                     Destroy(_improvements[i].AttackController.gameObject);
 
                     var newAttack = CreateAttack(newData.Template, i);
@@ -53,8 +67,21 @@ namespace Assets.Scripts.ImprovementSystem
                     var newImprovement = new Improvement(newAttack, newData);
                     
                     _improvements[i] = newImprovement;
+
+                    OnAttackAdded.Invoke(newImprovement);
                 }
             }
+        }
+
+        public void AddNewImprovement(ImprovementData newData)
+        {
+            var newAttack = CreateAttack(newData.Template, _improvements.Count);
+
+            var newImprovement = new Improvement(newAttack, newData);
+
+            _improvements.Add(newImprovement);
+
+            OnAttackAdded.Invoke(newImprovement);
         }
 
         public bool IsAlreadySelected(ImprovementData data)

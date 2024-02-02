@@ -79,7 +79,10 @@ namespace Assets.Scripts.CombatSystem
 
         private void OnTriggerEnter(Collider other)
         {
-            OnCollisionDetected(other);
+            if (!other.isTrigger)
+            {
+                OnCollisionDetected(other);
+            }
         }
     }
 }

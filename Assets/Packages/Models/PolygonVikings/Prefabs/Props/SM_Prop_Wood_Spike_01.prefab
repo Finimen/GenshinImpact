@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 469230}
   - component: {fileID: 3325062}
   - component: {fileID: 2350918}
-  - component: {fileID: 9135829297288805687}
+  - component: {fileID: -2024797897466073173}
   m_Layer: 0
   m_Name: SM_Prop_Wood_Spike_01
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &9135829297288805687
-BoxCollider:
+--- !u!136 &-2024797897466073173
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,6 +102,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.14005467, y: 2.3564932, z: 0.16039655}
+  serializedVersion: 2
+  m_Radius: 0.08019827
+  m_Height: 2.3564932
+  m_Direction: 1
   m_Center: {x: -0.000000055879354, y: 0, z: 0.000000346452}

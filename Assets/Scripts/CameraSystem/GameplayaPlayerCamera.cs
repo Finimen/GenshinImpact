@@ -1,5 +1,7 @@
 using Assets.Scripts.Settings;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Assets.Scripts.CameraSystem
 {
@@ -22,6 +24,14 @@ namespace Assets.Scripts.CameraSystem
 
         private Vector3 _currentOffset;
 
+        private float _offsetMultiplier = 1;
+        private float _duration = 1;
+
+        public void SetOffsetMultiplier(float offsetMultiplier)
+        {
+            DOTween.To(() => _offsetMultiplier, x => _offsetMultiplier = x, offsetMultiplier, _duration);
+        }
+
         private void Start()
         {
             _currentOffset = _positionOffset;
@@ -29,7 +39,9 @@ namespace Assets.Scripts.CameraSystem
 
         private void Update()
         {
-            var targetPosition = _target.position + _target.TransformDirection(_currentOffset);
+            var positionOffset = new Vector3(_currentOffset.x * _offsetMultiplier, _currentOffset.y, _currentOffset.z * _offsetMultiplier);
+            
+            var targetPosition = _target.position + _target.TransformDirection(positionOffset);
             var targetRotation = _target.rotation * Quaternion.Euler(_rotationOffset);
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _moveSpeed * Time.deltaTime);
