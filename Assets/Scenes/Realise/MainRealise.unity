@@ -399764,16 +399764,16 @@ MonoBehaviour:
     Template: {fileID: 261602403804374908, guid: 9be4c3fcf3cb3ef43a57482b34a0c2e5,
       type: 3}
   _spawnPoints:
-  - {fileID: 597437454}
-  - {fileID: 1803147868}
-  - {fileID: 1700112024}
-  - {fileID: 550452635}
-  - {fileID: 433733376}
-  - {fileID: 355688997}
-  - {fileID: 777875525}
-  - {fileID: 1615543539}
-  - {fileID: 1891605335}
-  - {fileID: 797088506}
+  - {fileID: 597437455}
+  - {fileID: 1803147869}
+  - {fileID: 1700112025}
+  - {fileID: 550452636}
+  - {fileID: 433733377}
+  - {fileID: 355688998}
+  - {fileID: 777875526}
+  - {fileID: 1615543540}
+  - {fileID: 1891605336}
+  - {fileID: 797088507}
   _parent: {fileID: 247556692}
   _maxCount: 10
   _minDistanceForSpawn: 15
