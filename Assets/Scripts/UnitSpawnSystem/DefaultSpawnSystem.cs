@@ -22,6 +22,8 @@ namespace Assets.Scripts.UnitSpawnSystem
         [Space(25)]
         [SerializeField] private Transform _parent;
 
+        [SerializeField] private bool _useRayCast = true;
+
         [SerializeField] private int _maxCount = 10;
         [SerializeField] private int _minDistanceForSpawn = 15;
         [SerializeField] private int _activateDistance = 25;
@@ -85,9 +87,9 @@ namespace Assets.Scripts.UnitSpawnSystem
             {
                 var disanceCoindition = Vector3.Distance(_player.transform.position, spawnPoint.Position) > _minDistanceForSpawn;
 
-                var rayCastCondition = Physics.Raycast(spawnPoint.Position, spawnPoint.Position - _player.transform.position,
+                var rayCastCondition = !_useRayCast || (Physics.Raycast(spawnPoint.Position, spawnPoint.Position - _player.transform.position,
                     out var hit, _settings.Distance, _settings.LayerMask, _settings.TriggerInteraction)
-                    && hit.collider.GetComponentInParent<Unit>() != _player;
+                    && hit.collider.GetComponentInParent<Unit>() != _player);
 
                 if (disanceCoindition && rayCastCondition)
                 {
