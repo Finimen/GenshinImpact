@@ -363,6 +363,7 @@ GameObject:
   - component: {fileID: 1709586619846716009}
   - component: {fileID: 7293339394792395541}
   - component: {fileID: 7805865300829092192}
+  - component: {fileID: 5923335576333477195}
   m_Layer: 7
   m_Name: GruntDead
   m_TagString: Untagged
@@ -447,6 +448,19 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0.5, z: 0.75}
   m_TimeToStationary: 0.5
+--- !u!114 &5923335576333477195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4578541048020007079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2b39eaca9c508439129d42f61bf0f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delay: 10
 --- !u!1 &4660696942264058455
 GameObject:
   m_ObjectHideFlags: 0
@@ -693,7 +707,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dc66b1f7b771bef46a6e8bae9a948679, type: 2}
+  - {fileID: 2100000, guid: 957781e2e64d0264f970dde36a30bd93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

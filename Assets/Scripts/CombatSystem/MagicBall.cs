@@ -10,8 +10,8 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private SplashDamageText _textTemplate;
 
         [Space(25)]
-        [SerializeField] private float _speed = 15;
-        [SerializeField] private float _damage = 10;
+        [SerializeField] protected float _speed = 15;
+        [SerializeField] protected float _damage = 10;
 
         private Vector3 _direction;
 

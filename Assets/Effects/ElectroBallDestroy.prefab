@@ -60,6 +60,7 @@ GameObject:
   - component: {fileID: 3659258582045700686}
   - component: {fileID: 158629920492653658}
   - component: {fileID: 967207096854103579}
+  - component: {fileID: 4914425251348452431}
   m_Layer: 0
   m_Name: ElectroBallDestroy
   m_TagString: Untagged
@@ -4997,6 +4998,19 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &4914425251348452431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5203850008457232249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2b39eaca9c508439129d42f61bf0f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delay: 10
 --- !u!1 &8546812910960244698
 GameObject:
   m_ObjectHideFlags: 0

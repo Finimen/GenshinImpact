@@ -409,7 +409,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1c806747a31989b4b9a2e62ce578c705, type: 2}
+  - {fileID: 2100000, guid: 957781e2e64d0264f970dde36a30bd93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -508,8 +508,9 @@ GameObject:
   - component: {fileID: 2997399450905280012}
   - component: {fileID: 4721558619623544546}
   - component: {fileID: 7312736529172135063}
+  - component: {fileID: 3940549447253855965}
   m_Layer: 7
-  m_Name: FreeLichDead
+  m_Name: LichDead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -592,6 +593,19 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 2
   m_Center: {x: 0, y: 0.45, z: -0.5}
+--- !u!114 &3940549447253855965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5465205023577341217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2b39eaca9c508439129d42f61bf0f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delay: 10
 --- !u!1 &5816205669165520869
 GameObject:
   m_ObjectHideFlags: 0
