@@ -186,6 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 11400000, guid: 40edc5859caba4c468f0a3aa8e929ca4, type: 2}
   _staminaPrice: 15
+  _reloadTime: 0.5
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
@@ -463,12 +464,12 @@ PrefabInstance:
     - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
         type: 3}
       propertyPath: MaxDistance
-      value: 25
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
         type: 3}
       propertyPath: MinDistance
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
         type: 3}

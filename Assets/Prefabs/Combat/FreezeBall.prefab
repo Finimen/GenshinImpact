@@ -184,6 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 11400000, guid: ee1bb0ecd078ec147b3aa509dbabdcc3, type: 2}
   _staminaPrice: 15
+  _reloadTime: 0.5
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
@@ -282,21 +283,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
-        type: 3}
-      propertyPath: MaxDistance
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
-        type: 3}
-      propertyPath: MinDistance
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5843347169647721128, guid: 716e800eb122ce544b816dbb2d84ec8b,
-        type: 3}
-      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8880333582546316147, guid: 716e800eb122ce544b816dbb2d84ec8b,
         type: 3}

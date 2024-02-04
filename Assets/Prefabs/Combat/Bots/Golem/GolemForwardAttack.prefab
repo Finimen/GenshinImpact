@@ -9822,6 +9822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21449c7875f07f1468c9f13df01e23ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
   _damagePerHit: 15
 --- !u!1 &7096849102265053425
 GameObject:
@@ -9832,6 +9833,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2524632821322790261}
+  - component: {fileID: 7749273774663984817}
   m_Layer: 0
   m_Name: GolemForwardAttack
   m_TagString: Untagged
@@ -9857,6 +9859,25 @@ Transform:
   - {fileID: 2625442425039736951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7749273774663984817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7096849102265053425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20c54a7fffe1ae74cadd22e33b264d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _reloadTime: 5
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
+  _spawnType: 4
 --- !u!1 &8030818777178584661
 GameObject:
   m_ObjectHideFlags: 0

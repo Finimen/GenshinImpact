@@ -21,11 +21,11 @@ namespace Assets.Scripts.DamageableSystem
 
         public float MaxHealth => _maxHealth == 0? _health : _maxHealth;
 
-        public virtual void GetDamage(float amount, DamageType damageType)
+        public virtual float GetDamage(float amount, DamageType damageType)
         {
             if (_invulnerability)
             {
-                return;
+                return 0;
             }
 
             _health -= amount;
@@ -39,6 +39,8 @@ namespace Assets.Scripts.DamageableSystem
 
                 DestroyObject();
             }
+
+            return amount;
         }
 
         public virtual void Regenerate(float amount)

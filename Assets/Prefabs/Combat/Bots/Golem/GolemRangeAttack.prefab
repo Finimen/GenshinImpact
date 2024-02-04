@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7993240268383396866}
+  - component: {fileID: -3736444107498123178}
   m_Layer: 0
   m_Name: GolemRangeAttack
   m_TagString: Untagged
@@ -34,6 +35,25 @@ Transform:
   - {fileID: 4173871581045363560}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3736444107498123178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6270732171785492596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20c54a7fffe1ae74cadd22e33b264d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
+  _staminaPrice: 25
+  _reloadTime: 10
+  _lifeTime: 10
+  _minDamageMultiplier: 0.75
+  _maxDamageMultiplier: 1.25
+  _spawnType: 3
 --- !u!1 &6319032198200913435
 GameObject:
   m_ObjectHideFlags: 0
@@ -9904,4 +9924,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21449c7875f07f1468c9f13df01e23ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damageType: {fileID: 0}
   _damagePerHit: 20

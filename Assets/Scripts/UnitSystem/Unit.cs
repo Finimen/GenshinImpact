@@ -122,9 +122,9 @@ namespace Assets.Scripts.UnitSystem
             OnStaminaChanged?.Invoke(_stamina);
         }
 
-        public override void GetDamage(float amount, DamageType damageType)
+        public override float GetDamage(float amount, DamageType damageType)
         {
-            if(damageType != null)
+            if (damageType != null)
             {
                 foreach (var immunity in _damageImmunities)
                 {
@@ -139,6 +139,8 @@ namespace Assets.Scripts.UnitSystem
             {
                 base.GetDamage(amount, damageType);
             }
+
+            return amount;
         }
 
         public void StartAttack(float time, AttackState state = AttackState.Attack1)

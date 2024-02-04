@@ -69,9 +69,9 @@ namespace Assets.Scripts.CombatSystem
                 var damage = (int)(_damage * _getDamageMultiplier);
 
                 var enemy = other.GetComponentInParent<DamageableObject>();
-                enemy.GetDamage(damage, _damageType);
+                var damageReceived = (int)enemy.GetDamage(damage, _damageType);
 
-                SpawnDamageText(damage, enemy);
+                SpawnDamageText(damageReceived, enemy);
             }
 
             Destroy(gameObject);
