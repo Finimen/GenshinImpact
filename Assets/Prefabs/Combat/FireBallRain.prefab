@@ -9970,6 +9970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 0}
   _staminaPrice: 50
+  _reloadTime: 10
   _lifeTime: 15
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25

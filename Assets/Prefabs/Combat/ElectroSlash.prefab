@@ -15250,6 +15250,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 0}
   _staminaPrice: 25
+  _reloadTime: 5
   _lifeTime: 1.5
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
@@ -25349,6 +25350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 0}
   _staminaPrice: 100
+  _reloadTime: 3
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25

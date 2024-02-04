@@ -9787,6 +9787,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 11400000, guid: f037616af8045fd48a9d031f7bc0427a, type: 2}
   _staminaPrice: 10
+  _reloadTime: 0.5
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25
@@ -9866,6 +9867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _buffTemplates:
   - {fileID: 11400000, guid: d8d7cb828dee26f4485a0a378420ae68, type: 2}
+  _destroyOnGiven: 1
 --- !u!114 &8478298135396307880
 MonoBehaviour:
   m_ObjectHideFlags: 0

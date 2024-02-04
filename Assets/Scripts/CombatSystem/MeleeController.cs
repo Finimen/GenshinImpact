@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,7 +7,8 @@ namespace Assets.Scripts.CombatSystem
     {
         [Space(25)]
         [SerializeField] private DamageZone[] _damageZones = new DamageZone[0];
-
+        
+        [SerializeField] private float _reloadTime = 3;
         [SerializeField] private int _staminaPrice = 5;
 
         private Coroutine _coroutine;

@@ -9609,6 +9609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageType: {fileID: 0}
   _staminaPrice: 35
+  _reloadTime: 10
   _lifeTime: 10
   _minDamageMultiplier: 0.75
   _maxDamageMultiplier: 1.25

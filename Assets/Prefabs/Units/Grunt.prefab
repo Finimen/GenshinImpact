@@ -270,7 +270,7 @@ GameObject:
   - component: {fileID: 1634742880010350182}
   - component: {fileID: 3666990627668105159}
   - component: {fileID: 8372386893937332219}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Difference
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -550,8 +550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _onlyHeavyDamage: 0
-  _health: 425
+  _health: 450
   _stamina: 100
   _infinityStamina: 1
   _spawnPoints: []
@@ -575,9 +574,12 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _attackDefaultName: DefaultAttack
-  _attackSupportName: SupportAttack
   _gettingName: Getting
+  _attacks:
+  - State: 1
+    AnimationName: DefaultAttack
+  - State: 2
+    AnimationName: SupportAttack
   _walkSpeed: 0.001
   _runSpeed: 10
 --- !u!114 &1946203030299030615
@@ -841,7 +843,7 @@ Transform:
   m_GameObject: {fileID: 4689821274961122804}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -61.7, y: -7.1, z: -47}
+  m_LocalPosition: {x: -73.7, y: -7.1, z: -73.2}
   m_LocalScale: {x: 149.99998, y: 150, z: 149.99997}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -931,7 +933,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.35, y: 0.15, z: 0.75}
+  m_Size: {x: 0.5, y: 0.15, z: 1}
   m_Center: {x: 0.00000023841858, y: 0.0000009536743, z: 0.00000023841858}
 --- !u!1 &4878308544892459390
 GameObject:
@@ -994,7 +996,7 @@ Transform:
   m_GameObject: {fileID: 4956952259780163555}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -8.3, y: 0, z: -0}
   m_LocalScale: {x: 149.99992, y: 150.00003, z: 149.99995}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1084,7 +1086,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.45701975, y: 0.33676735, z: 0.29961273}
+  m_Size: {x: 0.75, y: 0.35, z: 0.35}
   m_Center: {x: -0.05351, y: 0.040737063, z: 0.041248467}
 --- !u!1 &4971290613018898477
 GameObject:
@@ -1162,13 +1164,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f963ab376f1d87f448290ecfe7b25d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 5
   _handler: {fileID: -8794179233309094721}
   _attackTime: 1.15
   _attackState: 2
   _damageZones:
   - {fileID: 8675704183554336016}
   - {fileID: 7823437782439993145}
+  _reloadTime: 5
   _staminaPrice: 5
 --- !u!1 &5209795223395737711
 GameObject:
@@ -1281,12 +1283,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f963ab376f1d87f448290ecfe7b25d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 3.5
   _handler: {fileID: -8794179233309094721}
   _attackTime: 1.15
   _attackState: 1
   _damageZones:
   - {fileID: 8675704183554336016}
+  _reloadTime: 3.5
   _staminaPrice: 5
 --- !u!1 &6644763438009249285
 GameObject:
@@ -1499,7 +1501,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dc66b1f7b771bef46a6e8bae9a948679, type: 2}
+  - {fileID: 2100000, guid: 957781e2e64d0264f970dde36a30bd93, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1712,6 +1714,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_FillAmount
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8476996999881022398, guid: 3b35b68d7eb263449ad2c59fd1900327,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

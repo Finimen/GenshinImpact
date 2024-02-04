@@ -10,8 +10,8 @@ namespace Assets.Scripts.CombatSystem
         [SerializeField] private SplashDamageText _textTemplate;
 
         [Space(25)]
-        [SerializeField] private float _speed = 15;
-        [SerializeField] private float _damage = 10;
+        [SerializeField] protected float _speed = 15;
+        [SerializeField] protected float _damage = 10;
 
         private Vector3 _direction;
 
@@ -69,9 +69,9 @@ namespace Assets.Scripts.CombatSystem
                 var damage = (int)(_damage * _getDamageMultiplier);
 
                 var enemy = other.GetComponentInParent<DamageableObject>();
-                enemy.GetDamage(damage, _damageType);
+                var damageReceived = (int)enemy.GetDamage(damage, _damageType);
 
-                SpawnDamageText(damage, enemy);
+                SpawnDamageText(damageReceived, enemy);
             }
 
             Destroy(gameObject);

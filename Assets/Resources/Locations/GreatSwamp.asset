@@ -15,3 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: Great Swamp
   <Clip>k__BackingField: {fileID: 8300000, guid: 882f38efd0b3ac648b6aad20ea575499,
     type: 3}
+  <FogDensity>k__BackingField: 0.05
+  <FogColor>k__BackingField: {r: 0.25307047, g: 0.4217683, b: 0.4433962, a: 1}

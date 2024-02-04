@@ -36,7 +36,11 @@ namespace Assets.Scripts.CombatSystem
         {
             if (DamageEnabled && other.GetComponentInParent<DamageableObject>() != null)
             {
-                _damageableObjects.Add(other.GetComponentInParent<DamageableObject>());
+                var damageable = other.GetComponentInParent<DamageableObject>();
+
+                damageable.OnDestroyed += () => _damageableObjects.Remove(damageable);
+
+                _damageableObjects.Add(damageable);
             }
         }
 

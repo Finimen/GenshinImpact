@@ -23,7 +23,7 @@ namespace Assets.Scripts.CombatSystem
 
             transform.position += direction * _teleportDistance + Vector3.up / 2;
 
-            _reloadCoroutine = StartCoroutine(Reload());
+            _reloadCoroutine = StartCoroutine(Reload(3));
         }
 
         private void Update()

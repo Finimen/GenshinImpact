@@ -149,7 +149,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1073957827563459122}
-  - component: {fileID: 3127344906707548399}
+  - component: {fileID: 812180125096388962}
   m_Layer: 7
   m_Name: RoundAttack
   m_TagString: Untagged
@@ -172,7 +172,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6043269351954024578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3127344906707548399
+--- !u!114 &812180125096388962
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,16 +181,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1765863072084334483}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 349ec988fbe729e4d8b2eb37e34377e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 6540d8a70407907499584deee75bdefa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 7.5
   _handler: {fileID: 4924073580560978414}
   _attackTime: 2.5
-  _attackState: 2
-  _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
+  _attackState: 1
+  _template: {fileID: -3736444107498123178, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}
-  _attackSpawnType: 0
 --- !u!1 &2319905436719229360
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,8 +245,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2657474587288717261}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.36172858, y: 0.60757923, z: -0.36172864, w: 0.6075791}
-  m_LocalPosition: {x: 0, y: 1.1480589, z: -0.0811888}
+  m_LocalRotation: {x: -0.36172855, y: 0.60757923, z: -0.36172858, w: 0.6075792}
+  m_LocalPosition: {x: -0.000000004967054, y: 1.1480587, z: -0.08118884}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -424,7 +422,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5176877548440721382}
-  - component: {fileID: 6779285614212190146}
+  - component: {fileID: 6207405880128781387}
   m_Layer: 7
   m_Name: StraightAttack
   m_TagString: Untagged
@@ -447,7 +445,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6043269351954024578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6779285614212190146
+--- !u!114 &6207405880128781387
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -456,16 +454,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4254686691145711697}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 349ec988fbe729e4d8b2eb37e34377e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 6540d8a70407907499584deee75bdefa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 5
   _handler: {fileID: 4924073580560978414}
   _attackTime: 2.5
-  _attackState: 2
-  _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
+  _attackState: 1
+  _template: {fileID: 7749273774663984817, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
-  _attackSpawnType: 4
 --- !u!1 &4278042011594278599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,12 +1112,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f963ab376f1d87f448290ecfe7b25d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 2.25
   _handler: {fileID: 4924073580560978414}
   _attackTime: 2.25
-  _attackState: 1
+  _attackState: 2
   _damageZones:
   - {fileID: 8139262654499043535}
+  _reloadTime: 2.25
   _staminaPrice: 5
 --- !u!1 &8111732725233527330
 GameObject:
@@ -1375,7 +1371,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _onlyHeavyDamage: 0
   _health: 5000
   _stamina: 1000
   _infinityStamina: 1
@@ -1389,7 +1384,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 96815a984df127947af0cc224e96bc6d, type: 2}
   - {fileID: 11400000, guid: c76ebc98904857e4bb98db015c1db597, type: 2}
   - {fileID: 11400000, guid: d912cae22a1f35340a489010a3a0ff74, type: 2}
-  _damageImmunities: []
+  _damageImmunities:
+  - {fileID: 11400000, guid: a448a630484560d40984e556dc071dc5, type: 2}
 --- !u!114 &6830926596161660582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1419,9 +1415,12 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _attackDefaultName: Melee
-  _attackSupportName: Range
   _gettingName: Getting
+  _attacks:
+  - State: 1
+    AnimationName: Range
+  - State: 2
+    AnimationName: Melee
   _walkSpeed: 0.001
   _runSpeed: 100
 --- !u!114 &1543031856844962193
@@ -1441,9 +1440,9 @@ MonoBehaviour:
   _attacks:
   - AttackController: {fileID: 780361289017370639}
     AttackDistance: 3.75
-  - AttackController: {fileID: 6779285614212190146}
+  - AttackController: {fileID: 0}
     AttackDistance: 6.25
-  - AttackController: {fileID: 3127344906707548399}
+  - AttackController: {fileID: 0}
     AttackDistance: 12.5
   _attacksWithTarget: []
 --- !u!114 &3605297696403273640

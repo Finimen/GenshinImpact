@@ -450,12 +450,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f963ab376f1d87f448290ecfe7b25d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 2.25
   _handler: {fileID: -5996324721074104301}
   _attackTime: 2.25
   _attackState: 1
   _damageZones:
   - {fileID: 8459762162096439496}
+  _reloadTime: 2.25
   _staminaPrice: 5
 --- !u!1 &2035889909568964118
 GameObject:
@@ -817,7 +817,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 744638759631444664}
-  - component: {fileID: 2006138540372651350}
+  - component: {fileID: 415740174517323796}
   m_Layer: 7
   m_Name: RoundAttack
   m_TagString: Untagged
@@ -840,7 +840,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4803367743730106334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2006138540372651350
+--- !u!114 &415740174517323796
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -849,16 +849,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 5516016744770189889}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 349ec988fbe729e4d8b2eb37e34377e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 6540d8a70407907499584deee75bdefa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 7.5
   _handler: {fileID: -5996324721074104301}
   _attackTime: 2.5
-  _attackState: 2
-  _template: {fileID: 6270732171785492596, guid: 3644cd15a895bf14e96f28edd396e00e,
+  _attackState: 1
+  _template: {fileID: -3736444107498123178, guid: 3644cd15a895bf14e96f28edd396e00e,
     type: 3}
-  _attackSpawnType: 0
 --- !u!1 &5524981735802553453
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,9 +1148,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7611523888544074270}
   - component: {fileID: 7613948953671733131}
+  - component: {fileID: -3520458284017961903}
   - component: {fileID: 4921906338879597585}
   - component: {fileID: 6542144253980865164}
-  - component: {fileID: -3520458284017961903}
   - component: {fileID: -5996324721074104301}
   - component: {fileID: 3516984587726220559}
   - component: {fileID: 4552485858863009446}
@@ -1207,6 +1205,33 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!54 &-3520458284017961903
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8838168843066503508}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!195 &4921906338879597585
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1252,33 +1277,6 @@ CapsuleCollider:
   m_Height: 4
   m_Direction: 1
   m_Center: {x: 0, y: 2, z: 0}
---- !u!54 &-3520458284017961903
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8838168843066503508}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &-5996324721074104301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1292,7 +1290,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _onlyHeavyDamage: 0
   _health: 2500
   _stamina: 100
   _infinityStamina: 1
@@ -1333,9 +1330,12 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _attackDefaultName: Melee
-  _attackSupportName: Range
   _gettingName: Getting
+  _attacks:
+  - State: 1
+    AnimationName: Range
+  - State: 2
+    AnimationName: Melee
   _walkSpeed: 0.001
   _runSpeed: 100
 --- !u!114 &49792630533160982
@@ -1355,9 +1355,9 @@ MonoBehaviour:
   _attacks:
   - AttackController: {fileID: 853237104021339977}
     AttackDistance: 3.75
-  - AttackController: {fileID: 6824754236308697729}
+  - AttackController: {fileID: 0}
     AttackDistance: 6.25
-  - AttackController: {fileID: 2006138540372651350}
+  - AttackController: {fileID: 0}
     AttackDistance: 12.5
   _attacksWithTarget: []
 --- !u!114 &122022390622157150
@@ -1396,7 +1396,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7725555642681501476}
-  - component: {fileID: 6824754236308697729}
+  - component: {fileID: 8800540338319643683}
   m_Layer: 7
   m_Name: StraightAttack
   m_TagString: Untagged
@@ -1419,7 +1419,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4803367743730106334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6824754236308697729
+--- !u!114 &8800540338319643683
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1428,16 +1428,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8907948817019463593}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 349ec988fbe729e4d8b2eb37e34377e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 6540d8a70407907499584deee75bdefa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 5
   _handler: {fileID: -5996324721074104301}
   _attackTime: 2.5
-  _attackState: 2
-  _template: {fileID: 7096849102265053425, guid: 865e633227cfaa34bb76078587c8654e,
+  _attackState: 1
+  _template: {fileID: 7749273774663984817, guid: 865e633227cfaa34bb76078587c8654e,
     type: 3}
-  _attackSpawnType: 4
 --- !u!1 &9091658039532430929
 GameObject:
   m_ObjectHideFlags: 0

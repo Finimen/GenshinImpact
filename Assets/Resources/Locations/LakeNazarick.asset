@@ -15,3 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: Lake Nazarick
   <Clip>k__BackingField: {fileID: 8300000, guid: f7c94b00546f2484ea827051a05081a4,
     type: 3}
+  <FogDensity>k__BackingField: 0.0125
+  <FogColor>k__BackingField: {r: 0.39607844, g: 0.54901963, b: 0.7529412, a: 1}
