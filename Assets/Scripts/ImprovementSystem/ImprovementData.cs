@@ -20,7 +20,7 @@ namespace Assets.Scripts.ImprovementSystem
         
         public string GetParameters()
         {
-            return AttackImprovement == null? "Improvement null" : AttackImprovement.GetAttackPart().ToString();
+            return Template == null? "Template is null" : Template.ToString();
         } 
 
         public void Buy()

@@ -892,7 +892,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _onlyHeavyDamage: 0
   _health: 100
   _stamina: 100
   _infinityStamina: 0
@@ -925,9 +924,12 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _attackDefaultName: AttackDefault
-  _attackSupportName: AttackSupport
   _gettingName: Getting
+  _attacks:
+  - State: 1
+    AnimationName: AttackDefault
+  - State: 2
+    AnimationName: AttackSupport
   _walkSpeed: 0.00175
   _runSpeed: 0.07
 --- !u!114 &2513983136405063121

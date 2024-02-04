@@ -50,14 +50,15 @@ namespace Assets.Scripts.UnitSystem
 
         public float Stamina => _stamina;
         public bool IsGetting { get; protected set; }
+        
         public AttackState AttackingState { get; private set; }
 
-        public void SetSpeedFactor(float amount)
+        public void ChangeSpeedFactor(float amount)
         {
             SpeedFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
         }
 
-        public void SetStaminaFactor(float amount)
+        public void ChangeStaminaFactor(float amount)
         {
             StaminaFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
         }
@@ -92,14 +93,14 @@ namespace Assets.Scripts.UnitSystem
 
         public void DecreaseStamina(float amount)
         {
-            if (amount < 0 || _stamina - amount < 0)
-            {
-                throw new ArgumentException(amount.ToString());
-            }
-
             if (_infinityStamina)
             {
                 return;
+            }
+
+            if (amount < 0 || _stamina - amount < 0)
+            {
+                throw new ArgumentException(amount.ToString());
             }
 
             _stamina -= amount;
@@ -140,7 +141,7 @@ namespace Assets.Scripts.UnitSystem
             }
         }
 
-        public void StartAttack(float time, AttackState state = AttackState.Default)
+        public void StartAttack(float time, AttackState state = AttackState.Attack1)
         {
             AttackingState = state;
 

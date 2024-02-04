@@ -1,3 +1,5 @@
+using Assets.Scripts.CombatSystem;
+using System;
 using UnityEngine;
 
 namespace Assets.Scripts.UnitSystem
@@ -6,12 +8,19 @@ namespace Assets.Scripts.UnitSystem
     [DisallowMultipleComponent]
     public class UnitAnimator : MonoBehaviour
     {
+        [Serializable]
+        private struct AttackAnimation
+        {
+            public AttackState State;
+            public string AnimationName;
+        }
+
         [SerializeField] private string _idleName = "Idle";
         [SerializeField] private string _walkName = "Walk";
         [SerializeField] private string _runName = "Run";
-        [SerializeField] private string _attackDefaultName = "Attack";
-        [SerializeField] private string _attackSupportName = "Attack";
         [SerializeField] private string _gettingName = "Getting";
+
+        [SerializeField] private AttackAnimation[] _attacks = new AttackAnimation[0];
 
         [Space(25)]
         [SerializeField] private float _walkSpeed = .001f;
@@ -33,9 +42,12 @@ namespace Assets.Scripts.UnitSystem
 
             _animator.SetBool(_runName, _runName == name);
             _animator.SetBool(_walkName, _walkName == name);
-            _animator.SetBool(_attackDefaultName, _attackDefaultName == name);
-            _animator.SetBool(_attackSupportName, _attackSupportName == name);
             _animator.SetBool(_gettingName, _gettingName == name);
+
+            foreach(var attack in _attacks)
+            {
+                _animator.SetBool(attack.AnimationName, attack.AnimationName == name);
+            }
         }
 
         private void Start()
@@ -57,13 +69,15 @@ namespace Assets.Scripts.UnitSystem
             {
                 SetAnimation(_walkName);
             }
-            else if (_unit.AttackingState == CombatSystem.AttackState.Default)
+            else if (_unit.AttackingState != CombatSystem.AttackState.None)
             {
-                SetAnimation(_attackDefaultName);
-            }
-            else if (_unit.AttackingState == CombatSystem.AttackState.Support)
-            {
-                SetAnimation(_attackSupportName);
+                foreach(var attack in _attacks)
+                {
+                    if(attack.State == _unit.AttackingState)
+                    {
+                        SetAnimation(attack.AnimationName);
+                    }
+                }
             }
             else if (_unit.IsGetting)
             {

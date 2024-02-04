@@ -214,7 +214,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8569d2b6bce57fa4f8daaee5c1e87652, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 1.15
   _handler: {fileID: 261602403804374908}
   _attackTime: 1.15
   _attackState: 1
@@ -403,7 +402,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6df1fd2b569c85c47afe2dac9fb23c74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _reloadTime: 10
   _handler: {fileID: 261602403804374908}
   _attackTime: 2.25
   _attackState: 2
@@ -593,7 +591,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _onlyHeavyDamage: 0
   _health: 225
   _stamina: 100
   _infinityStamina: 0
@@ -618,9 +615,12 @@ MonoBehaviour:
   _idleName: Idle
   _walkName: Walk
   _runName: Run
-  _attackDefaultName: DefaultAttack
-  _attackSupportName: SupportAttack
   _gettingName: Getting
+  _attacks:
+  - State: 1
+    AnimationName: DefaultAttack
+  - State: 2
+    AnimationName: SupportAttack
   _walkSpeed: 0.001
   _runSpeed: 10
 --- !u!114 &3588390996750537686

@@ -31,20 +31,6 @@ namespace Assets.Scripts.ImprovementSystem
 
         private Button _button;
 
-        private void Awake()
-        {
-            _button = GetComponent<Button>();
-        }
-
-        private void Start()
-        {
-            _button.onClick.AddListener(SpawnImprovementCanvas);
-
-            UpdateStatus();
-
-            _improvement.OnUpdated += UpdateStatus;
-        }
-
         private void SpawnImprovementCanvas()
         {
             _panel.transform.parent = _parent;
@@ -59,9 +45,9 @@ namespace Assets.Scripts.ImprovementSystem
         {
             bool canBuy = true;
 
-            foreach(var previous in _previous)
+            foreach (var previous in _previous)
             {
-                if(previous._improvement.State != ImprovementState.Purchased && previous._improvement.State != ImprovementState.Selected)
+                if (previous._improvement.State != ImprovementState.Purchased && previous._improvement.State != ImprovementState.Selected)
                 {
                     canBuy = false;
                 }
@@ -78,10 +64,10 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 _status.color = _colorSettings.Purchased;
             }
-            else if(canBuy)
+            else if (canBuy)
             {
                 _improvement.SetState(ImprovementState.AbleToBuy, false);
-                
+
                 _status.color = _colorSettings.AbleToBuy;
             }
             else
@@ -97,13 +83,15 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 next.UpdateStatus();
             }
+
+            UpdateUI();
         }
 
-        private void FixedUpdate()
+        private void UpdateUI()
         {
-            if(_improvement.State == ImprovementState.Selected || _improvement.State == ImprovementState.Purchased)
+            if (_improvement.State == ImprovementState.Selected || _improvement.State == ImprovementState.Purchased)
             {
-                if(_improvement.AttackImprovement != null 
+                if (_improvement.AttackImprovement != null
                     && _improvement.AttackImprovement.CurrentLevel + 1 >= _improvement.AttackImprovement.Levels)
                 {
                     _level.text = $"<color={_colorsSettings.RewardHex}>{_improvement.AttackImprovement.CurrentLevel + 1}</color>";
@@ -117,6 +105,27 @@ namespace Assets.Scripts.ImprovementSystem
             {
                 _level.text = $"";
             }
+        }
+
+        private void Awake()
+        {
+            _button = GetComponent<Button>();
+        }
+
+        private void OnEnable()
+        {
+            _button.onClick.AddListener(SpawnImprovementCanvas);
+
+            UpdateStatus();
+
+            _improvement.OnUpdated += UpdateStatus;
+        }
+
+        private void OnDisable()
+        {
+            _button.onClick.RemoveAllListeners();
+
+            _improvement.OnUpdated -= UpdateStatus;
         }
     }
 }

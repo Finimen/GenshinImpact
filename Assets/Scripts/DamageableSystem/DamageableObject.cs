@@ -11,7 +11,6 @@ namespace Assets.Scripts.DamageableSystem
         public virtual event Action OnDestroyed;
 
         [SerializeField] private bool _invulnerability;
-        [SerializeField] private bool _onlyHeavyDamage;
 
         [Space(25)]
         [SerializeField] private float _health = 100;

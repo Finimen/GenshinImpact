@@ -1,7 +1,6 @@
 using Assets.Scripts.Settings;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Assets.Scripts.CameraSystem
 {
@@ -32,6 +31,19 @@ namespace Assets.Scripts.CameraSystem
             DOTween.To(() => _offsetMultiplier, x => _offsetMultiplier = x, offsetMultiplier, _duration);
         }
 
+        private void RayCast()
+        {
+            if (Physics.Raycast(_camera.transform.position, (_camera.transform.position - _target.position).normalized, out var hit, Vector3.Distance(_target.position, _camera.position),
+                _settings.LayerMask, _settings.TriggerInteraction) && hit.collider.transform != _target)
+            {
+                _currentOffset.z = Mathf.Clamp(_currentOffset.z * 0.95f, _positionOffset.z / 4, _positionOffset.z);
+            }
+            else
+            {
+                _currentOffset.z = Mathf.Clamp(_currentOffset.z * 1.05f, _positionOffset.z / 4, _positionOffset.z);
+            }
+        }
+
         private void Start()
         {
             _currentOffset = _positionOffset;
@@ -46,19 +58,6 @@ namespace Assets.Scripts.CameraSystem
 
             transform.position = Vector3.Lerp(transform.position, targetPosition, _moveSpeed * Time.deltaTime);
             transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, _rotateSpeed * Time.deltaTime);
-        }
-
-        private void RayCast()
-        {
-            if (Physics.Raycast(_camera.transform.position, (_camera.transform.position - _target.position).normalized, out var hit, Vector3.Distance(_target.position, _camera.position),
-                _settings.LayerMask, _settings.TriggerInteraction) && hit.collider.transform != _target)
-            {
-                _currentOffset.z = Mathf.Clamp(_currentOffset.z * 0.95f, _positionOffset.z / 4, _positionOffset.z);
-            }
-            else
-            {
-                _currentOffset.z = Mathf.Clamp(_currentOffset.z * 1.05f, _positionOffset.z / 4, _positionOffset.z);
-            }
         }
     }
 }

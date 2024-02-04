@@ -12,14 +12,12 @@ namespace Assets.Scripts.CombatSystem
     {
         public virtual event Action OnUsed;
 
-        [SerializeField] protected float _reloadTime = 5;
-
         [Space(25)]
         [SerializeField] protected Unit _handler;
 
         [Space(25)]
         [SerializeField] protected float _attackTime = .5f;
-        [SerializeField] protected AttackState _attackState = AttackState.Default;
+        [SerializeField] protected AttackState _attackState = AttackState.Attack1;
 
         [Inject] protected DiContainer _container;
         [Inject] protected SceneParentsSettings _parentsSettings;
@@ -51,13 +49,13 @@ namespace Assets.Scripts.CombatSystem
 
         protected abstract void CreateAttack();
 
-        protected IEnumerator Reload()
+        protected IEnumerator Reload(float reloadTime)
         {
             Progress = 0;
 
-            DOTween.To(() => Progress, x => Progress = x, 1, _reloadTime);
+            DOTween.To(() => Progress, x => Progress = x, 1, reloadTime);
 
-            yield return new WaitForSeconds(_reloadTime);
+            yield return new WaitForSeconds(reloadTime);
 
             _reloadCoroutine = null;
         }
