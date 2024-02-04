@@ -2,7 +2,7 @@ using Assets.Scripts.BuffSystem;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.ImmunitySystem;
-using Assets.Scripts.Units;
+using Assets.Scripts.UnitSystem;
 using System;
 using System.Collections;
 using System.Collections.Generic;

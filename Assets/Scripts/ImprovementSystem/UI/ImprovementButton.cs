@@ -112,7 +112,7 @@ namespace Assets.Scripts.ImprovementSystem
             _button = GetComponent<Button>();
         }
 
-        private void OnEnable()
+        private void Start()
         {
             _button.onClick.AddListener(SpawnImprovementCanvas);
 
@@ -121,7 +121,7 @@ namespace Assets.Scripts.ImprovementSystem
             _improvement.OnUpdated += UpdateStatus;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
             _button.onClick.RemoveAllListeners();
 

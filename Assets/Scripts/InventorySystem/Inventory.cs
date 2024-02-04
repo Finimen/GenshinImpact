@@ -21,21 +21,15 @@ namespace Assets.Scripts.InventorySystem
 
         [Space(25)]
         [SerializeField] private bool _specificType;
+        [SerializeField] AssetItem[] _suitableItems;
         [SerializeField] private StoreType _storeType;
-        [SerializeField] private SpecificCell[] _cells;
 
         [Space(25)]
         [SerializeField] private Transform _container;
         [SerializeField] private Transform _draggingParent;
 
         [Space(25)]
-        [SerializeField] private InventoryCellHandler _cellHandlerTemplate;
-        [SerializeField] private InventoryCell _cellTemplate;
-
-        [Space(25)]
-        [SerializeField] private bool _hideNullItems;
-
-        private InventoryCellHandler[] _spawnedCellHandlers;
+        [SerializeField] private InventoryCellHandler[] _spawnedCellHandlers;
 
         public Transform DraggingParent
         {
@@ -49,26 +43,11 @@ namespace Assets.Scripts.InventorySystem
         {
             get
             {
-                if (_hideNullItems)
-                {
-                    var result = new List<ItemData>();
-
-                    foreach( var item in _items)
-                    {
-                        if(item != null && item.Item != null)
-                        {
-                            result.Add(item);
-                        }
-                    }
-
-                    return result;
-                }
-
                 return _items;
             }
         }
 
-        public bool MaxItems => _items.Count >= _cells.Length;
+        public bool MaxItems => _items.Count >= _spawnedCellHandlers.Length;
 
         public StoreType Type => _storeType;
 
@@ -87,20 +66,20 @@ namespace Assets.Scripts.InventorySystem
                 if(itemHandler.Current != null && itemHandler.Current.Data == item)
                 {
                     Destroy(itemHandler.Current.gameObject);
-                    itemHandler.Reset();
+                    itemHandler.ResetCell();
                 }
             }
         }
 
         public void AddData(ItemData item)
         {
+            if(item == null || item.Item == null)
+            {
+                throw new NullReferenceException();
+            }
+
             _items.Add(item);
             OnItemAdded?.Invoke(item);
-        }
-
-        public void AddDataAndCreateCell(ItemData item)
-        {
-            throw new NotImplementedException();
         }
 
         public void UpdateRender()
@@ -156,44 +135,15 @@ namespace Assets.Scripts.InventorySystem
 
         public void Render()
         {
-            var cellHandlersSpawned = true;
-
-            if (_spawnedCellHandlers == null)
+            for (int i = 0; i < _spawnedCellHandlers.Length; i++)
             {
-                _spawnedCellHandlers = new InventoryCellHandler[_cells.Length];
-
-                cellHandlersSpawned = false;
-            }
-
-            if (cellHandlersSpawned)
-            {
-                return;
-            }
-
-            for (int i = 0; i < _cells.Length; i++)
-            {
-                var handler = Instantiate(_cellHandlerTemplate, _container);
-                handler.Initialize(this, _specificType, _cells[i].SuitableItems);
-                _spawnedCellHandlers[i] = handler;
-
-                if (i < _items.Count && _items[i] != null)
+                if (i < _items.Count)
                 {
-                    var cell = Instantiate(_cellTemplate, _container);
-
-                    cell.Initialize(this);
-
-                    try
-                    {
-                        cell.Render(_items[i]);
-                    }
-                    catch
-                    {
-                        Debug.Log(gameObject.name);
-
-                        throw new Exception();
-                    }
-
-                    handler.UpdateCell(cell);
+                    _spawnedCellHandlers[i].Render(_items[i]);
+                }
+                else
+                {
+                    _spawnedCellHandlers[i].Render(null);
                 }
             }
         }
@@ -212,7 +162,7 @@ namespace Assets.Scripts.InventorySystem
 
                 if (movingCell.Data.Count == 0)
                 {
-                    movingCell.CurrentHandler.Reset();
+                    movingCell.CurrentHandler.ResetCell();
                     _items.Remove(movingCell.Data);
                     Destroy(movingCell.gameObject);
                 }
@@ -233,6 +183,14 @@ namespace Assets.Scripts.InventorySystem
         public void SetLoot(List<ItemData> items)
         {
             _items = items;
+        }
+
+        private void Start()
+        {
+            for (int i = 0; i < _spawnedCellHandlers.Length; i++)
+            {
+                _spawnedCellHandlers[i].Initialize(this, _specificType, _suitableItems);
+            }
         }
     }
 }

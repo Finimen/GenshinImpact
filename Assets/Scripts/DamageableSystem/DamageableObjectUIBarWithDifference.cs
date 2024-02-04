@@ -78,7 +78,9 @@ namespace Assets.Scripts.DamageableSystem
         {
             _damageableObject.OnHealthChanged += UpdateIU;
 
-            UpdateIU(_damageableObject.MaxHealth);
+            _amount.color = new Color(0, 0, 0, 0);
+            _difference.color = new Color(0, 0, 0, 0);
+            _background.color = new Color(0, 0, 0, 0);
         }
 
         private void OnDisable()

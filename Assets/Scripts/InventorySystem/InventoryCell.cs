@@ -19,15 +19,7 @@ namespace Assets.Scripts.InventorySystem
         [Space(25)]
         [SerializeField] private TMPro.TMP_Text _count;
 
-        [SerializeField] private Color _maxQuality = Color.green;
-        [SerializeField] private Color _minQuality = Color.red;
-
-        [Space(25)]
-        [SerializeField] private Color _noneRarity;
-        [SerializeField] private Color _commonRarity;
-        [SerializeField] private Color _rareRarity;
-        [SerializeField] private Color _epicRarity;
-        [SerializeField] private Color _legendaryRarity;
+        [SerializeField] private InventoryCellSettings _settings;
 
         [SerializeField] private BaseCellToolbar _toolbarTemplate;
 
@@ -82,23 +74,23 @@ namespace Assets.Scripts.InventorySystem
             switch(_currentData.Item.Rarity)
             {
                 case ItemRarity.None:
-                    _rarity.color = _noneRarity;
+                    _rarity.color = _settings.NoneRarity;
                     break;
 
                 case ItemRarity.Common:
-                    _rarity.color = _commonRarity;
+                    _rarity.color = _settings.CommonRarity;
                     break;
 
                 case ItemRarity.Rare:
-                    _rarity.color = _rareRarity;
+                    _rarity.color = _settings.RareRarity;
                     break;
 
                 case ItemRarity.Epic:
-                    _rarity.color = _epicRarity;
+                    _rarity.color = _settings.EpicRarity;
                     break;
 
                 case ItemRarity.Legendary:
-                    _rarity.color = _legendaryRarity;
+                    _rarity.color = _settings.LegendaryRarity;
                     break;
             }
         }
@@ -116,7 +108,7 @@ namespace Assets.Scripts.InventorySystem
 
             if(_currentData.Count == 0)
             {
-                _currentHandler.Reset();
+                _currentHandler.ResetCell();
                 Destroy(gameObject);
             }
         }
@@ -126,7 +118,7 @@ namespace Assets.Scripts.InventorySystem
             if (_currentData.Item.Qualityable)
             {
                 _quality.fillAmount = _currentData.Quality;
-                _quality.color = Color.Lerp(_minQuality, _maxQuality, _currentData.Quality);
+                _quality.color = Color.Lerp(_settings.MinQuality, _settings.MaxQuality, _currentData.Quality);
             }
             else
             {

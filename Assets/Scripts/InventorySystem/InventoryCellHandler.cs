@@ -25,6 +25,13 @@ namespace Assets.Scripts.InventorySystem
             _inventory = inventory;
             _specificType = specificType;
             _suitableItems = suitableItems;
+
+            Current = Instantiate(Current, transform.position, Quaternion.identity, transform);
+            Current.CurrentHandler = this;
+
+            Current.Initialize(_inventory);
+
+            Current.gameObject.SetActive(false);
         }
 
         public void UpdateCell(InventoryCell cell)
@@ -42,18 +49,18 @@ namespace Assets.Scripts.InventorySystem
 
             if (Current != null)
             {
-                cell.CurrentHandler.Reset();
+                cell.CurrentHandler.ResetCell();
                 cell.CurrentHandler.UpdateCell(Current);
             }
             else
             {
                 if (cell.CurrentHandler != null)
                 {
-                    cell.CurrentHandler.Reset();
+                    cell.CurrentHandler.ResetCell();
                 }
             }
 
-            if (cell.CurrentHandler != null && cell.CurrentHandler.Inventory != Inventory)
+            if (cell.CurrentHandler != null && cell.Data != null && cell.CurrentHandler.Inventory != Inventory)
             {
                 cell.CurrentHandler.Inventory.RemoveData(cell.Data);
                 cell.Initialize(_inventory);
@@ -66,6 +73,20 @@ namespace Assets.Scripts.InventorySystem
             cell.CurrentHandler = this;
             cell.transform.parent = transform;
             cell.transform.localPosition= Vector3.zero;
+        }
+
+        public void Render(ItemData data)
+        {
+            if (data == null)
+            {
+                Current.gameObject.SetActive(false);
+            }
+            else
+            {
+                Current.gameObject.SetActive(true);
+
+                Current.Render(data);
+            }
         }
 
         private bool IsSuitable(AssetItem item)
@@ -81,7 +102,7 @@ namespace Assets.Scripts.InventorySystem
             return false;
         }
 
-        public void Reset()
+        public void ResetCell()
         {
             Current = null;
         }
