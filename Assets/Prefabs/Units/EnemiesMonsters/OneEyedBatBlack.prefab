@@ -282,7 +282,9 @@ MonoBehaviour:
   _health: 250
   _stamina: 100
   _infinityStamina: 1
-  _spawnPoints: []
+  _spawnPoints:
+  - Type: 3
+    Point: {fileID: 5746627916202710167}
   _buffs: []
   _immunities: []
   _damageImmunities: []
@@ -347,12 +349,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _detectDistance: 25
   _randomness: 1
-  _attacks:
+  _attacks: []
+  _attacksWithTarget:
   - AttackController: {fileID: 410591675443964796}
     AttackDistance: 12.5
+    UpOffset: 0.5
   - AttackController: {fileID: 5115730274038545408}
-    AttackDistance: 15
-  _attacksWithTarget: []
+    AttackDistance: 17.5
+    UpOffset: 0
 --- !u!1 &2994686589937270407
 GameObject:
   m_ObjectHideFlags: 0

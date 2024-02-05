@@ -609,7 +609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _invulnerability: 0
-  _health: 275
+  _health: 325
   _stamina: 100
   _infinityStamina: 1
   _spawnPoints: []
