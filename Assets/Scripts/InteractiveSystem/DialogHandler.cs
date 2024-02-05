@@ -1,7 +1,9 @@
 using Assets.Scripts.DialogSystem;
+using Assets.Scripts.Environment;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using Zenject;
 
 namespace Assets.Scripts.InteractiveSystem
 {
@@ -13,6 +15,9 @@ namespace Assets.Scripts.InteractiveSystem
 
         [SerializeField] private UnityEvent _onUsed;
 
+        [Inject] private DialogCanvas _canvas;
+        [Inject] private CursorController _changer;
+
         public void EnableInput()
         {
             _action.action.Enable();
@@ -23,13 +28,20 @@ namespace Assets.Scripts.InteractiveSystem
         {
             _action.action.Disable();
             _action.action.performed -= Use;
+
+            _canvas.CloseIfMyDialog(this);
+
+            _changer.Disable();
         }
 
         private void Use(InputAction.CallbackContext context)
         {
             _onUsed?.Invoke();
 
-            Instantiate(_corner).Select();
+            _canvas.SetCurrent(this);
+            _corner.Select();
+
+            _changer.Enable();
         }
     }
 }

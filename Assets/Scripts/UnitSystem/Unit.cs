@@ -63,6 +63,11 @@ namespace Assets.Scripts.UnitSystem
             StaminaFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
         }
 
+        public void SetInfinityStamina(bool isInfinity)
+        {
+            _infinityStamina = isInfinity;
+        }
+
         public void AddBuff(BaseBuff buff)
         {
             if(buff.OnlyOneBuff != null && _buffs.Contains(buff.OnlyOneBuff))

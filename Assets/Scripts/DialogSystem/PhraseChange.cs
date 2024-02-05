@@ -1,4 +1,6 @@
+using DG.Tweening;
 using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.DialogSystem
@@ -24,8 +26,10 @@ namespace Assets.Scripts.DialogSystem
 
             for (int i = 0; i < _phrases.Length; i++)
             {
+                var index = i;
+
                 texts[i] = _phrases[i].PlayerText;
-                actions[i] = () => SelectPhrase(i);
+                actions[i] = () => SelectPhrase(index);
             }
 
             _canvas.RenderChose(texts, actions);
@@ -33,10 +37,15 @@ namespace Assets.Scripts.DialogSystem
 
         private void SelectPhrase(int id)
         {
-            foreach(var nextNode in _phrases[id].NextNodes)
-            {
-                nextNode.Select();
-            }
+            DOTween.Sequence()
+                .AppendInterval(_canvas.Duration)
+                .AppendCallback(() => 
+                {
+                    foreach (var nextNode in _phrases[id].NextNodes)
+                    {
+                        nextNode.Select();
+                    }
+                });
         }
     }
 }
