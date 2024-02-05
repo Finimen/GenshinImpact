@@ -363,7 +363,7 @@ GameObject:
   - component: {fileID: 1103135763278736383}
   - component: {fileID: 5266661180244880434}
   m_Layer: 0
-  m_Name: Polygonal Treant Green
+  m_Name: TreantGreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

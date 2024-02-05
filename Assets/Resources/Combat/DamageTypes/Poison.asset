@@ -9,9 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a934941668ba0fc489d44b18c65273a2, type: 3}
-  m_Name: ElecticEmmunity
+  m_Script: {fileID: 11500000, guid: b03f02934325c9448be8071a09eca6ca, type: 3}
+  m_Name: Poison
   m_EditorClassIdentifier: 
-  _damageType: {fileID: 11400000, guid: 3ef9e91b501573e47b7da3fb4868f516, type: 2}
-  _multiplier: 0.5
-  _offset: 0

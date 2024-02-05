@@ -564,7 +564,7 @@ GameObject:
   - component: {fileID: 9060768280409606898}
   - component: {fileID: 8631339260174959236}
   m_Layer: 0
-  m_Name: Polygonal Treasure Chest Monster Brown
+  m_Name: ChestMonsterBrown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

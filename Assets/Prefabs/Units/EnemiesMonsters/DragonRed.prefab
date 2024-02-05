@@ -2721,7 +2721,7 @@ GameObject:
   - component: {fileID: 7877415212654482400}
   - component: {fileID: 8387244419658955172}
   m_Layer: 0
-  m_Name: Polygonal Dragon Red
+  m_Name: DragonRed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

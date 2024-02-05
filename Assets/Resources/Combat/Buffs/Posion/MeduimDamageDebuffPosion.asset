@@ -9,9 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc83f1d3fd92dd94a9a39bdaf89acde3, type: 3}
-  m_Name: ThresholdImmunity
+  m_Script: {fileID: 11500000, guid: 57c5ee35bc288a046973af79ad44ea17, type: 3}
+  m_Name: MeduimDamageDebuffPosion
   m_EditorClassIdentifier: 
-  <DamageType>k__BackingField: {fileID: 11400000, guid: 041a8439309ac2e4984914c9149b0251,
+  <DamageType>k__BackingField: {fileID: 11400000, guid: e664d978432be99408858380bc2342cd,
     type: 2}
-  _value: 3
+  <OnlyOneBuff>k__BackingField: {fileID: 0}
+  _damagePerTick: 10
+  _tickTime: 0.5
+  _ticks: 10

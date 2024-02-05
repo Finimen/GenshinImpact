@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 3585977708657813449}
   - component: {fileID: 7556023259688981658}
   m_Layer: 0
-  m_Name: Demo Polygonal King Cobra Purple
+  m_Name: CobraPurple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

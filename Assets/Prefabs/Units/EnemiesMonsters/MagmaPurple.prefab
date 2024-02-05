@@ -230,7 +230,7 @@ GameObject:
   - component: {fileID: 7313488628954617239}
   - component: {fileID: 8520372841648662676}
   m_Layer: 0
-  m_Name: Demo Polygonal Magma Purple
+  m_Name: MagmaPurple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

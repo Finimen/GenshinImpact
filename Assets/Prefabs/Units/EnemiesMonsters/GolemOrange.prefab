@@ -453,7 +453,7 @@ GameObject:
   - component: {fileID: 4750663113154549151}
   - component: {fileID: 7001240793192242973}
   m_Layer: 0
-  m_Name: Polygonal Golem Orange
+  m_Name: GolemOrange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

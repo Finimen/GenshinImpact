@@ -669,7 +669,7 @@ GameObject:
   - component: {fileID: 7837125107542224990}
   - component: {fileID: 2346238909411545381}
   m_Layer: 0
-  m_Name: Polygonal Wolf Black
+  m_Name: WolfBlack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

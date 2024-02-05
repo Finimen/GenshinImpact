@@ -1652,7 +1652,7 @@ GameObject:
   - component: {fileID: 1868248776871521914}
   - component: {fileID: 4996627633079125416}
   m_Layer: 0
-  m_Name: Demo Polygonal Spiderling Venom Green
+  m_Name: VenomGreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

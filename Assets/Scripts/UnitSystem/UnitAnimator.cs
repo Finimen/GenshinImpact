@@ -26,6 +26,9 @@ namespace Assets.Scripts.UnitSystem
         [SerializeField] private float _walkSpeed = .001f;
         [SerializeField] private float _runSpeed = .01f;
 
+        [Space(25)]
+        [SerializeField] private bool _useRagdoll; 
+
         private Animator _animator;
         private Unit _unit;
 
@@ -92,15 +95,18 @@ namespace Assets.Scripts.UnitSystem
 
         private void UseRagdoll()
         {
-            _animator.transform.parent = null;
-            _animator.runtimeAnimatorController = null;
-
-            var ragdollRig = _animator.GetComponentInChildren<Rigidbody>();
-            
-            if (ragdollRig != null)
+            if (_useRagdoll)
             {
-                ragdollRig.isKinematic = false;
-                ragdollRig.useGravity = true;
+                _animator.transform.parent = null;
+                _animator.runtimeAnimatorController = null;
+
+                var ragdollRig = _animator.GetComponentInChildren<Rigidbody>();
+
+                if (ragdollRig != null)
+                {
+                    ragdollRig.isKinematic = false;
+                    ragdollRig.useGravity = true;
+                }
             }
         }
     }
