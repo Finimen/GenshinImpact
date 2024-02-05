@@ -55,6 +55,7 @@ namespace Assets.Scripts.UnitSystem
             _animator = GetComponentInChildren<Animator>();
 
             _unit = GetComponent<Unit>();
+            _unit.OnDestroyed += UseRagdoll;
         }
 
         private void Update()
@@ -86,6 +87,20 @@ namespace Assets.Scripts.UnitSystem
             else
             {
                 SetAnimation(_idleName);
+            }
+        }
+
+        private void UseRagdoll()
+        {
+            _animator.transform.parent = null;
+            _animator.runtimeAnimatorController = null;
+
+            var ragdollRig = _animator.GetComponentInChildren<Rigidbody>();
+            
+            if (ragdollRig != null)
+            {
+                ragdollRig.isKinematic = false;
+                ragdollRig.useGravity = true;
             }
         }
     }

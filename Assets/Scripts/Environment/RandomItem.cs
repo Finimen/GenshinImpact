@@ -4,11 +4,16 @@ namespace Assets.Scripts.Environment
 {
     public class RandomItem : MonoBehaviour
     {
+        [SerializeField, Range(0, 1)] private float _chanceSpawn = .5f;
         [SerializeField] private Transform[] _templates;
 
         private void Awake()
         {
-            Instantiate(_templates[Random.Range(0, _templates.Length)], transform.position, transform.rotation, transform);
+            if(_chanceSpawn > Random.Range(0f, 1f))
+            {
+                var newItem = Instantiate(_templates[Random.Range(0, _templates.Length)], transform.position, transform.rotation);
+                newItem.transform.parent = transform;
+            }
         }
 
         private void OnDrawGizmos()
