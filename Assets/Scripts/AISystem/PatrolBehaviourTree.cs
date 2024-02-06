@@ -5,10 +5,15 @@ using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    public class PatrolBehaviourTree : DefaultBehaviourTree
+    public class PatrolBehaviourTree : DefaultBehaviourTree, IWaypointsHandler
     {
         [Space(25)]
         [SerializeField] private Waypoint[] _waypoints;
+
+        void IWaypointsHandler.SetWaypoints(Waypoint[] waypoints)
+        {
+            _waypoints = waypoints;
+        }
 
         protected override Node SetupTree()
         {

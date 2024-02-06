@@ -16,11 +16,9 @@ namespace Assets.Scripts.UnitSpawnSystem
             public Unit Template;
         }
 
+        [Space(25)]
         [SerializeField] private UnitTemplate[] _templates;
         [SerializeField] private SpawnPoint[] _spawnPoints;
-
-        [Space(25)]
-        [SerializeField] private Transform _parent;
 
         [SerializeField] private bool _useRayCast = true;
 
@@ -31,6 +29,8 @@ namespace Assets.Scripts.UnitSpawnSystem
         [SerializeField] private RaycastSettings _settings;
 
         private List<Unit> _spawnedUnits = new List<Unit>();
+
+        public override Unit[] CurrentUnits => _spawnedUnits.ToArray();
 
         public override void Tick()
         {

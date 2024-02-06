@@ -30,6 +30,7 @@ namespace Assets.Scripts.TaskSystem
                 if (_currentTask.IsCompleted)
                 {
                     _currentTask = null;
+                    
                     Debug.Log("Completed");
                 }
             }

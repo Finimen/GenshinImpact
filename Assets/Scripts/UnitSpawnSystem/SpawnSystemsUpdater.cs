@@ -8,7 +8,9 @@ namespace Assets.Scripts.UnitSpawnSystem
 
         private void Start()
         {
-            foreach(var spawnSystem in _spawnSystems)
+            _spawnSystems = FindObjectsOfType<BaseSpawnSystem>(true);
+
+            foreach (var spawnSystem in _spawnSystems)
             {
                 spawnSystem.Initialize();
             }
@@ -18,7 +20,10 @@ namespace Assets.Scripts.UnitSpawnSystem
         {
             foreach (var spawnSystem in _spawnSystems)
             {
-                spawnSystem.Tick();
+                if (spawnSystem.UpdateEnabled)
+                {
+                    spawnSystem.Tick();
+                }
             }
         }
     }

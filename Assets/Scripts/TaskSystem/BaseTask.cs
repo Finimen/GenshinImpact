@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace Assets.Scripts.TaskSystem
 {
-    public abstract class BaseTask : ScriptableObject
+    public abstract class BaseTask : MonoBehaviour
     {
-        [field: SerializeField] public bool IsCompleted { get; private set; }
+        [field: SerializeField] public bool IsCompleted { get; protected set; }
 
         [field: SerializeField] public TaskReward Reward { get; private set; } 
 
