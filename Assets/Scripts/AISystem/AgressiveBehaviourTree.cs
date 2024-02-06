@@ -8,7 +8,7 @@ using Zenject;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    public class DefaultBehaviourTree : Tree
+    public class AggressiveBehaviourTree : BaseTree
     {
         [SerializeField] protected float _detectDistance = 25;
         [SerializeField] protected float _randomness = 1;
@@ -46,7 +46,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             var root = new Sequence(ref _dataContext, new List<Node>()
             {
-                new CheckEnemyInRange(ref _dataContext, _detectDistance),
+                new CheckPlayerInRange(ref _dataContext, _detectDistance),
                 attackSelector
             });
 
@@ -56,7 +56,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         protected Node SetupAttack(BaseAttackController attackController, float attackDistance)
         {
             var goToTarget = new TaskGoToTarget(ref _dataContext);
-            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
+            var checkEnemyInRange = new CheckPlayerInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackController(ref _dataContext, attackController);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
@@ -72,7 +72,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         protected Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance, float upOffset)
         {
             var goToTarget = new TaskGoToTarget(ref _dataContext);
-            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
+            var checkEnemyInRange = new CheckPlayerInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness, upOffset);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()

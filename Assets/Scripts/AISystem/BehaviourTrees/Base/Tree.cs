@@ -5,7 +5,7 @@ using UnityEngine.AI;
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public abstract class Tree : MonoBehaviour
+    public abstract class BaseTree : MonoBehaviour
     {
         protected Node _root = null;
 

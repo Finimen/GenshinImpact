@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    public class PatrolBehaviourTree : DefaultBehaviourTree, IWaypointsHandler
+    public class PatrolBehaviourTree : AggressiveBehaviourTree, IWaypointsHandler
     {
         [Space(25)]
         [SerializeField] private Waypoint[] _waypoints;
@@ -33,7 +33,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
             {
-                new CheckEnemyInRange(ref _dataContext, _detectDistance),
+                new CheckPlayerInRange(ref _dataContext, _detectDistance),
                 attackSelector
             });
 

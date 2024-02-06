@@ -225,5 +225,15 @@ namespace Assets.Scripts.UnitSystem
 
             UpdateBuffs(Time.fixedDeltaTime);
         }
+
+        private void OnEnable()
+        {
+            Level.Units.Add(this);
+        }
+
+        private void OnDisable()
+        {
+            Level.Units.Remove(this);
+        }
     }
 }

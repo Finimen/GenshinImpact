@@ -17,6 +17,7 @@ namespace Assets.Scripts.UnitSpawnSystem
             public Waypoint[] Waypoints = new Waypoint[0];
         }
 
+        public event Action OnUnitDestroyed;
         public event Action OnEveryUnitDestroyed;
 
         [Space(25)]
@@ -77,7 +78,9 @@ namespace Assets.Scripts.UnitSpawnSystem
                 {
                     _spawnedUnits.Remove(newUnit);
 
-                    if(_spawnedUnits.Count == 0)
+                    OnUnitDestroyed?.Invoke();
+
+                    if (_spawnedUnits.Count == 0)
                     {
                         OnEveryUnitDestroyed?.Invoke();
                     }
