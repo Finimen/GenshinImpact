@@ -1,5 +1,5 @@
 using Assets.Scripts.Settings;
-using Assets.Scripts.Units;
+using Assets.Scripts.UnitSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.CharacterMovementSystem

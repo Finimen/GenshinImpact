@@ -2,7 +2,7 @@ using Assets.Scripts.BuffSystem;
 using Assets.Scripts.CombatSystem;
 using Assets.Scripts.DamageableSystem;
 using Assets.Scripts.ImmunitySystem;
-using Assets.Scripts.Units;
+using Assets.Scripts.UnitSystem;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -61,6 +61,11 @@ namespace Assets.Scripts.UnitSystem
         public void ChangeStaminaFactor(float amount)
         {
             StaminaFactor = Math.Clamp(SpeedFactor + amount, 0, float.MaxValue);
+        }
+
+        public void SetInfinityStamina(bool isInfinity)
+        {
+            _infinityStamina = isInfinity;
         }
 
         public void AddBuff(BaseBuff buff)
@@ -219,6 +224,16 @@ namespace Assets.Scripts.UnitSystem
             _lastPosition = transform.position;
 
             UpdateBuffs(Time.fixedDeltaTime);
+        }
+
+        private void OnEnable()
+        {
+            Level.Units.Add(this);
+        }
+
+        private void OnDisable()
+        {
+            Level.Units.Remove(this);
         }
     }
 }

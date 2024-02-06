@@ -207,7 +207,7 @@ namespace Assets.Scripts.InventorySystem
 
                 if (movingCell.Data.Count == 0)
                 {
-                    movingCell.CurrentHandler.Reset();
+                    movingCell.CurrentHandler.ResetCell();
                     _items.Remove(movingCell.Data);
                     Destroy(movingCell.gameObject);
                 }

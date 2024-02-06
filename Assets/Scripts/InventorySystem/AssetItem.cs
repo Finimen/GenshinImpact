@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.InventorySystem
 {
-    [CreateAssetMenu(menuName = "Item")]
+    [CreateAssetMenu(menuName = "Inventory/Item")]
     public class AssetItem : ScriptableObject
     {
         [field: SerializeField, Space(25)] public string Name { get; private set; } = "ItemName";
@@ -17,7 +17,5 @@ namespace Assets.Scripts.InventorySystem
 
         [field: SerializeField, Space(25)] public int SellPrice { get; private set; } = 50;
         [field: SerializeField] public int BuyPrice { get; private set; } = 100;
-
-        [field: SerializeField] public ItemType Type { get; private set; } = ItemType.None;
     }
 }

@@ -14,8 +14,11 @@ namespace Assets.Scripts.DamageableSystem
 
         [Space(25)]
         [SerializeField] private float _health = 100;
+        [SerializeField] private Team _team;
 
         private float _maxHealth;
+
+        public Team Team => _team;
 
         public float Health => _health;
 

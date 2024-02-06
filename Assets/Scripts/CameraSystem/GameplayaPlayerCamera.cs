@@ -21,9 +21,11 @@ namespace Assets.Scripts.CameraSystem
 
         [SerializeField] private Transform _camera;
 
+        [Space(25)]
+        [SerializeField] private float _offsetMultiplier = 1;
+
         private Vector3 _currentOffset;
 
-        private float _offsetMultiplier = 1;
         private float _duration = 1;
 
         public void SetOffsetMultiplier(float offsetMultiplier)

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.InteractiveSystem
 {
-    public class Chest : MonoBehaviour
+    public class Chest : InteractiveObject
     {
         public event Action OnOpened;
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Scripts.Units
+namespace Assets.Scripts.UnitSystem
 {
     public interface IStaminaHandler
     {

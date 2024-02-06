@@ -6,8 +6,14 @@ namespace Assets.Scripts.UnitSpawnSystem
 {
     public abstract class BaseSpawnSystem : MonoBehaviour
     {
+        [SerializeField] protected Transform _parent;
+
         [Inject] protected PlayerUnit _player;
         [Inject] protected DiContainer _container;
+       
+        [field: SerializeField] public bool UpdateEnabled { get; set; }
+
+        public abstract Unit[] CurrentUnits { get; }
 
         public virtual void Initialize()
         {
@@ -17,6 +23,11 @@ namespace Assets.Scripts.UnitSpawnSystem
         public virtual void Tick()
         {
 
+        }
+
+        public void SetUpdateEnabled(bool updateEnable)
+        {
+            UpdateEnabled = updateEnable;
         }
     }
 }

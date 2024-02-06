@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f50403b7c88d335418d4bc1c71d7fba5, type: 3}
+  m_Name: TraderCorner
+  m_EditorClassIdentifier: 
+  _phrases:
+  - PlayerText: Hello, who are you?
+    NextNodes:
+    - {fileID: 11400000, guid: d25027c74dbdd2c44af385b768b55bc8, type: 2}
+  - PlayerText: I want to buy an item.
+    NextNodes: []
+  - PlayerText: I want to sell an item.
+    NextNodes: []

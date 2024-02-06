@@ -11,7 +11,6 @@ namespace Assets.Scripts.InventorySystem
         public void MoveToPosition(InventoryCell cell);
         public void RemoveData(ItemData itemData);
         public void AddData(ItemData itemData);
-        public void AddDataAndCreateCell(ItemData itemData);
         public void UpdateRender();
     }
 }
