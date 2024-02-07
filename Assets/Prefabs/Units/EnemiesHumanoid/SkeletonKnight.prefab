@@ -227,6 +227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _invulnerability: 0
   _health: 300
+  _team: 1
   _stamina: 100
   _infinityStamina: 1
   _spawnPoints: []
@@ -268,6 +269,7 @@ MonoBehaviour:
     AnimationName: AttackDefault
   _walkSpeed: 0.001
   _runSpeed: 0.25
+  _useRagdoll: 0
 --- !u!114 &8175174417874976708
 MonoBehaviour:
   m_ObjectHideFlags: 0

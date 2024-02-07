@@ -5,11 +5,11 @@ using UnityEngine.AI;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    public class TaskGoToTarget : Node
+    public class TaskGoToPlayer : Node
     {
         private float _minDistance = .1f;
 
-        public TaskGoToTarget(ref Dictionary<string, object> dataContext,
+        public TaskGoToPlayer(ref Dictionary<string, object> dataContext,
               float minDistance = .1f) : base(ref dataContext)
         {
             _minDistance = minDistance;

@@ -7,7 +7,7 @@ namespace Assets.Scripts.TaskSystem
         [field: SerializeField] public bool IsCompleted { get; protected set; }
         [field: SerializeField] public bool IsFailed { get; protected set; }
 
-        [field: SerializeField] public TaskReward Reward { get; private set; } 
+        [field: SerializeField] public TaskReward Reward { get; private set; }
 
         public virtual void Initialize()
         {

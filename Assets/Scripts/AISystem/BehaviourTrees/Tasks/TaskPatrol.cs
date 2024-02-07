@@ -46,9 +46,17 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 
                 _waitCounter = 0;
 
-                _current = _current.GetNextWaypoint();
+                if (_current.IsEnd)
+                {
+                    _state = NodeState.Success;
+                    return _state;
+                }
+                else
+                {
+                    _current = _current.GetNextWaypoint();
 
-                _waitTime = _current.WaitTime;
+                    _waitTime = _current.WaitTime;
+                }
             }
             else
             {

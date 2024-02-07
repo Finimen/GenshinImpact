@@ -19,10 +19,12 @@ namespace Assets.Scripts.UI
 
         private void Update()
         {
-            if(_mainCamera != null)
+            if(_mainCamera == null)
             {
-                transform.LookAt(_mainCamera.transform.position);
+                throw new System.NullReferenceException();
             }
+
+            transform.LookAt(_mainCamera.transform.position);
 
             if (_isMirrored)
             {

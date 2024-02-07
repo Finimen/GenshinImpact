@@ -1,5 +1,5 @@
 ﻿using Assets.Scripts.CombatSystem;
-using Assets.Scripts.DamageableSystem;
+using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,8 +17,10 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 
         public override NodeState Evaluate()
         {
-            var target = ((DamageableObject)GetData("Player")).transform;
+            var unit = (Unit)GetData("Unit");
             var transform = (Transform)GetData("Transform");
+
+            var target = Level.FindNearestEnemy(unit.Team, transform.position).transform;
 
             if (_attackController.UseAvailable)
             {

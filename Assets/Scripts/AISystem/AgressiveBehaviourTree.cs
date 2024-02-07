@@ -48,7 +48,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
             var root = new Sequence(ref _dataContext, new List<Node>()
             {
-                new CheckPlayerInRange(ref _dataContext, _detectDistance),
+                new CheckEnemyInRange(ref _dataContext, _detectDistance),
                 attackSelector
             });
 
@@ -57,8 +57,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected Node SetupAttack(BaseAttackController attackController, float attackDistance)
         {
-            var goToTarget = new TaskGoToTarget(ref _dataContext);
-            var checkEnemyInRange = new CheckPlayerInRange(ref _dataContext, attackDistance);
+            var goToTarget = new TaskGoToEnemy(ref _dataContext);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackController(ref _dataContext, attackController);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()
@@ -73,8 +73,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
 
         protected Node SetupAttackWithTargets(BaseAttackControllerWithTarget attackController, float attackDistance, float upOffset)
         {
-            var goToTarget = new TaskGoToTarget(ref _dataContext);
-            var checkEnemyInRange = new CheckPlayerInRange(ref _dataContext, attackDistance);
+            var goToTarget = new TaskGoToEnemy(ref _dataContext);
+            var checkEnemyInRange = new CheckEnemyInRange(ref _dataContext, attackDistance);
             var attack = new AttackWithBaseAttackControllerWithTarget(ref _dataContext, attackController, _randomness, upOffset);
 
             var attackSequence = new Sequence(ref _dataContext, new List<Node>()

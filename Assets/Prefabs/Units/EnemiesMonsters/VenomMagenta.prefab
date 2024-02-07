@@ -610,6 +610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _invulnerability: 0
   _health: 325
+  _team: 1
   _stamina: 100
   _infinityStamina: 1
   _spawnPoints: []
