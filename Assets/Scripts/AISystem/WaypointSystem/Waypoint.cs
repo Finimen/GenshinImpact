@@ -6,6 +6,12 @@ namespace Assets.Scripts.AISystem.WaypointSystem
     {
         [SerializeField] private Waypoint[] _nextWaypoints = new Waypoint[0];
 
+        [SerializeField] private float _waitTime = 1;
+
+        public float WaitTime => _waitTime;
+
+        public bool IsEnd => _nextWaypoints.Length == 0;
+
         public Waypoint GetNextWaypoint()
         {
             return _nextWaypoints[Random.Range(0, _nextWaypoints.Length)];

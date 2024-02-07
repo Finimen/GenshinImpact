@@ -14,17 +14,18 @@ namespace Assets.Scripts.UnitSpawnSystem
         {
             public Unit Template;
             public SpawnPoint SpawnPoint;
-            public Waypoint[] Waypoints = new Waypoint[0];
+            public Waypoint Waypoint;
         }
 
         public event Action OnUnitDestroyed;
         public event Action OnEveryUnitDestroyed;
 
+        [SerializeField] private bool _spawnEnabled;
+        
         [Space(25)]
         [SerializeField] private UnitSpawnData[] _unitSpawnData;
 
         [SerializeField] private float _spawnDistance = 50;
-        [SerializeField] private bool _spawnEnabled;
 
         [Space(25)]
         [SerializeField] private List<Unit> _spawnedUnits = new List<Unit>();
@@ -86,9 +87,9 @@ namespace Assets.Scripts.UnitSpawnSystem
                     }
                 };
 
-                if (_unitSpawnData[i].Waypoints.Length > 0)
+                if (_unitSpawnData[i].Waypoint != null)
                 {
-                    newUnit.GetComponent<IWaypointsHandler>().SetWaypoints(_unitSpawnData[i].Waypoints);
+                    newUnit.GetComponent<IWaypointsHandler>().SetCurrentWaypoint(_unitSpawnData[i].Waypoint);
                 }
 
                 _spawnedUnits.Add(newUnit);

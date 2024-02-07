@@ -20,9 +20,11 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         [Inject] protected PlayerUnit _player;
 
         protected NavMeshAgent _agent;
+        protected Unit _unit;
 
         protected virtual void SetupContext()
         {
+            SetData("Unit", _unit);
             SetData("Player", _player);
             SetData("Transform", transform);
             SetData("NavMeshAgent", _agent);
@@ -88,6 +90,8 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
         protected override void Start()
         {
             _agent = GetComponent<NavMeshAgent>();
+
+            _unit = GetComponent<Unit>();
 
             SetupContext();
 

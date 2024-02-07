@@ -23,5 +23,26 @@ namespace Assets.Scripts
 
             return false;
         }
+
+        public static Unit FindNearestEnemy(Team team, Vector3 position)
+        {
+            Unit nearest = null;
+
+            foreach(var unit in Units)
+            {
+                if(unit.Team != team && (nearest == null || Vector3.Distance(nearest.transform.position, position)
+                    > Vector3.Distance(unit.transform.position, position)))
+                {
+                    nearest = unit;
+                }
+            }
+
+            if(nearest == null)
+            {
+                throw new System.InvalidOperationException();
+            }
+
+            return nearest;
+        }
     }
 }

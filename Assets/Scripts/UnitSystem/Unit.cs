@@ -26,6 +26,8 @@ namespace Assets.Scripts.UnitSystem
         public event Action<float> OnStaminaIncreased;
         public event Action<float> OnStaminaChanged;
 
+        [SerializeField] private Team _team;
+
         [Space(25)]
         [SerializeField] private float _stamina = 100;
         [SerializeField] private bool _infinityStamina;
@@ -50,7 +52,9 @@ namespace Assets.Scripts.UnitSystem
 
         public float Stamina => _stamina;
         public bool IsGetting { get; protected set; }
-        
+
+        public Team Team => _team;
+
         public AttackState AttackingState { get; private set; }
 
         public void ChangeSpeedFactor(float amount)

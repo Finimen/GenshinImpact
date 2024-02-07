@@ -7,9 +7,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 {
     public class TaskPatrol : Node
     {
-        private Waypoint[] _waypoints;
-
-        private int _currentWaypoint;
+        private Waypoint _current;
 
         private float _minDistance = 2.5f;
 
@@ -18,9 +16,11 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
 
         private bool _waiting = false;
 
-        public TaskPatrol(ref Dictionary<string, object> dataContext, Waypoint[] waypoints) : base(ref dataContext)
+        public TaskPatrol(ref Dictionary<string, object> dataContext, Waypoint start) : base(ref dataContext)
         {
-            _waypoints = waypoints;
+            _current = start;
+
+            _waitTime = start.WaitTime;
         }
 
         public override NodeState Evaluate()
@@ -40,19 +40,19 @@ namespace Assets.Scripts.AISystem.BehaviourTrees.Tasks
                 _waiting = false;
             }
 
-            var waypoint = _waypoints[_currentWaypoint];
-
-            if (Vector3.Distance(transform.position, waypoint.transform.position) < _minDistance)
+            if (Vector3.Distance(transform.position, _current.transform.position) < _minDistance)
             {
                 _waiting = true;
 
                 _waitCounter = 0;
 
-                _currentWaypoint = (_currentWaypoint + 1) % _waypoints.Length;
+                _current = _current.GetNextWaypoint();
+
+                _waitTime = _current.WaitTime;
             }
             else
             {
-                agent.SetDestination(waypoint.transform.position);
+                agent.SetDestination(_current.transform.position);
             }
 
             _state = NodeState.Running;

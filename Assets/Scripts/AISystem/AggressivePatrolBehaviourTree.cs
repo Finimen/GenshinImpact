@@ -5,14 +5,14 @@ using UnityEngine;
 
 namespace Assets.Scripts.AISystem.BehaviourTrees
 {
-    public class PatrolBehaviourTree : AggressiveBehaviourTree, IWaypointsHandler
+    public class AggressivePatrolBehaviourTree : AggressiveBehaviourTree, IWaypointsHandler
     {
         [Space(25)]
-        [SerializeField] private Waypoint[] _waypoints;
+        [SerializeField] private Waypoint _waypoint;
 
-        void IWaypointsHandler.SetWaypoints(Waypoint[] waypoints)
+        void IWaypointsHandler.SetCurrentWaypoint(Waypoint waypoint)
         {
-            _waypoints = waypoints;
+            _waypoint = waypoint;
         }
 
         protected override Node SetupTree()
@@ -40,7 +40,7 @@ namespace Assets.Scripts.AISystem.BehaviourTrees
             var root = new Selector(ref _dataContext, new List<Node>()
             {
                 attackSequence,
-                new TaskPatrol(ref _dataContext, _waypoints),
+                new TaskPatrol(ref _dataContext, _waypoint),
             });
 
             return root;

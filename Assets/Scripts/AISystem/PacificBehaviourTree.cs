@@ -1,4 +1,6 @@
 using Assets.Scripts.AISystem.BehaviourTrees;
+using Assets.Scripts.AISystem.BehaviourTrees.Tasks;
+using Assets.Scripts.UnitSystem;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -10,23 +12,21 @@ namespace Assets.Scripts.AISystem
         [SerializeField] protected float _detectDistance = 25;
 
         protected NavMeshAgent _agent;
+        protected Unit _unit;
 
         protected virtual void SetupContext()
         {
             SetData("Transform", transform);
             SetData("NavMeshAgent", _agent);
+            SetData("Unit", _unit);
         }
 
         protected override Node SetupTree()
         {
-            var attackNodes = new List<Node>();
-
-            var attackSelector = new Selector(ref _dataContext, attackNodes);
-
             var root = new Sequence(ref _dataContext, new List<Node>()
             {
-                new CheckPlayerInRange(ref _dataContext, _detectDistance),
-                attackSelector
+                new CheckEnemyInRange(ref _dataContext, _detectDistance),
+                new RunAwayFromEnemy(ref _dataContext)
             });
 
             return root;
@@ -35,6 +35,8 @@ namespace Assets.Scripts.AISystem
         protected override void Start()
         {
             _agent = GetComponent<NavMeshAgent>();
+
+            _unit = GetComponent<Unit>();
 
             SetupContext();
 
