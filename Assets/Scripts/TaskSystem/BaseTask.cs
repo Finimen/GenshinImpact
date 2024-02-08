@@ -1,4 +1,7 @@
+using Assets.Scripts.UI;
+using Assets.Scripts.UnitSystem;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.TaskSystem
 {
@@ -8,6 +11,9 @@ namespace Assets.Scripts.TaskSystem
         [field: SerializeField] public bool IsFailed { get; protected set; }
 
         [field: SerializeField] public TaskReward Reward { get; private set; }
+
+        [Inject] protected WaypointsCanvas _waypointsCanvas;
+        [Inject] protected PlayerUnit _player;
 
         public virtual void Initialize()
         {

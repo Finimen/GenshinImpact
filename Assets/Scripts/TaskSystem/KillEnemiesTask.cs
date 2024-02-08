@@ -13,6 +13,8 @@ namespace Assets.Scripts.TaskSystem
             _scriptedSystem.SetSpawnEnabled(true);
 
             _scriptedSystem.OnEveryUnitDestroyed += Complete;
+
+            _waypointsCanvas.CreateLabel(_player.transform, _scriptedSystem.transform, 7.5f);
         }
 
         private void Complete()
