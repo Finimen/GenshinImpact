@@ -11,9 +11,12 @@ namespace Assets.Scripts.TaskSystem
         [field: SerializeField] public bool IsFailed { get; protected set; }
 
         [field: SerializeField] public TaskReward Reward { get; private set; }
+        [field: SerializeField] public TaskData Data { get; private set; }
+
+        [Inject] protected PlayerUnit _player;
 
         [Inject] protected WaypointsCanvas _waypointsCanvas;
-        [Inject] protected PlayerUnit _player;
+        [Inject] protected CurrentTasksCanvas _tasksCanvas;
 
         public virtual void Initialize()
         {
