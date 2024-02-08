@@ -1,3 +1,4 @@
+using Assets.Scripts.UI;
 using Assets.Scripts.UnitSpawnSystem;
 using UnityEngine;
 
@@ -13,7 +14,10 @@ namespace Assets.Scripts.TaskSystem
         [SerializeField] private Transform _targetPoint;
         
         [SerializeField] private float _minDistance;
-
+        
+        private WaypointLabel _label;
+        private TaskInfo _info;
+        
         public override void Initialize()
         {
             _convoyUnits.SetUpdateEnabled(true);
@@ -23,13 +27,20 @@ namespace Assets.Scripts.TaskSystem
             _enemyUnits.SetSpawnEnabled(true);
 
             _convoyUnits.OnUnitDestroyed += Fail;
+
+            _info = _tasksCanvas.CreateInfo(Data.ShortDescription, Data.IconColor);
         }
 
         public override void Tick()
         {
             foreach (var unit in _convoyUnits.CurrentUnits)
             {
-                if(Vector3.Distance(unit.transform.position, _targetPoint.position) < _minDistance)
+                if(_label == null)
+                {
+                    _label = _waypointsCanvas.CreateLabel(_player.transform, unit.transform, 7.5f);
+                }
+
+                if (Vector3.Distance(unit.transform.position, _targetPoint.position) < _minDistance)
                 {
                     Complete();
                 }
@@ -39,11 +50,17 @@ namespace Assets.Scripts.TaskSystem
         private void Complete()
         {
             IsCompleted = true;
+
+            Destroy(_label.gameObject);
+            Destroy(_info.gameObject);
         }
 
         private void Fail()
         {
             IsFailed = true;
+
+            Destroy(_label.gameObject);
+            Destroy(_info.gameObject);
         }
     }
 }

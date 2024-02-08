@@ -43869,7 +43869,7 @@ GameObject:
   - component: {fileID: 6644671325653693620}
   - component: {fileID: 7518885146689361800}
   m_Layer: 0
-  m_Name: LocalHero
+  m_Name: SoldatHeckler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

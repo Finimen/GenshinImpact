@@ -40,7 +40,7 @@ namespace Assets.Scripts.InteractiveSystem
 
                 _onOpened?.Invoke();
 
-                _canvas.Render();
+                _canvas.Show();
             }
             else
             {
